@@ -204,6 +204,9 @@
   .hero { min-height: 0; padding-top: 116px; padding-bottom: 40px; gap: 16px; }
   /* 25% less space between main sections */
   .about { padding-top: 90px; padding-bottom: 120px; }
+  /* space under the big "raft" word: 104px -> 78px (25% less) */
+  .about__giant { padding-bottom: 24px; }
+  .about__grid { margin-top: 36px; padding-top: 18px; }
   .work { padding-block: 72px; }
   .work__note { padding-top: 108px; }
   .offer { padding-top: 60px; padding-bottom: 108px; }

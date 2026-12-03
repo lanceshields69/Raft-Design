@@ -1,0 +1,90 @@
+/* Studio page. Values come from Figma "Studio" (11:3527); desktop sizes are the Figma values, clamp() minimums are mobile. */
+body.page-studio { --bg: #fff; }
+.st-section { padding: 96px var(--gutter); }
+@media (min-width: 50rem) { .st-section { padding-block: 144px; } }
+.st-label { font-size: var(--fs-small); line-height: 1.43; }
+.st-split { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .st-split { grid-template-columns: minmax(0, 571fr) minmax(0, 1143fr); column-gap: 40px; } }
+.st-h2-md { margin-top: 32px; font-size: clamp(36px, 2.64vw, 48px); line-height: 1; letter-spacing: -.04em; font-weight: 400; }
+.st-h2-lg { font-size: clamp(40px, 3.96vw, 72px); line-height: 1; letter-spacing: -.045em; font-weight: 400; }
+.st-h2-xl { font-size: clamp(48px, 4.84vw, 88px); line-height: 1; letter-spacing: -.05em; font-weight: 400; }
+.st-statement { font-size: clamp(26px, 2.31vw, 42px); line-height: 1.25; letter-spacing: -.035em; }
+.st-statement--sm { font-size: clamp(26px, 2.42vw, 44px); line-height: 1.2; }
+.st-statement--md { font-size: clamp(26px, 2.42vw, 44px); line-height: 1.2; max-width: 768px; }
+.st-body-lg { margin-top: 32px; max-width: 768px; font-size: 20px; line-height: 1.625; }
+.st-body { margin-top: 32px; max-width: 672px; font-size: 18px; line-height: 1.625; }
+.st-body-sm { margin-top: 28px; font-size: 18px; line-height: 1.55; }
+.st-split .action { margin-top: 32px; }
+
+/* hero */
+.st-hero__grid { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); padding: 32px var(--gutter) 64px; }
+.st-hero__name { font-size: 20px; font-weight: 700; line-height: 1.14; }
+.st-hero__label p + p, .st-hero__name + p { margin-top: 24px; font-size: 16px; line-height: 1.42; }
+.st-hero h1 { font-size: clamp(52px, 7.04vw, 128px); line-height: .96; letter-spacing: -.06em; font-weight: 400; }
+.st-hero__lead { margin-top: 48px; max-width: 1163px; font-size: clamp(26px, 2.64vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
+@media (min-width: 50rem) {
+  .st-hero__grid { grid-template-columns: minmax(0, calc(var(--projects-left, 639px) - var(--gutter) - 40px)) minmax(0, 1fr); column-gap: 40px; padding-block: 112px; }
+  .st-hero__label { padding-top: 6px; }
+}
+
+/* photo */
+.st-photo { padding-inline: var(--gutter); }
+.st-slides { position: relative; overflow: hidden; aspect-ratio: 2.15 / 1; background: var(--color-press-sand); }
+@media (max-width: 49.99rem) { .st-slides { aspect-ratio: 1.25 / 1; } }
+.st-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.st-slides img.is-active { opacity: 1; }
+.st-photo__cap { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; font-size: var(--fs-small); line-height: 1.14; }
+
+/* 01 studio */
+.st-body-lg + .st-why { margin-top: 48px; }
+.st-why { display: grid; gap: 16px 32px; padding-top: 32px; border-top: 1px solid var(--rule); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .st-why { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
+.st-why h3 { font-size: 24px; font-weight: 700; line-height: 1.17; }
+.st-why p { max-width: 740px; font-size: 18px; line-height: 1.625; }
+.st-why p + p { margin-top: 20px; }
+
+/* 02 people */
+.st-people { padding-top: 0; border-top: 0; }
+.st-people__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.st-people__head .st-label { padding-bottom: 8px; }
+.st-people__grid { display: grid; gap: 48px 32px; padding-top: 48px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .st-people__grid { grid-template-columns: minmax(0, 939fr) minmax(0, 783fr); align-items: start; } .st-cooper { padding-top: 96px; } }
+.st-people__grid img { display: block; width: 100%; height: auto; object-fit: cover; }
+.st-lance img { aspect-ratio: .95 / 1; object-position: center; }
+.st-cooper img { aspect-ratio: 1.1 / 1; }
+.st-people figcaption { display: flex; flex-direction: column; padding-top: 20px; }
+.st-name { font-size: 24px; line-height: 1.33; letter-spacing: -.035em; }
+.st-role { padding-top: 8px; font-size: var(--fs-small); line-height: 1.43; }
+.st-note { padding-top: 16px; max-width: 384px; font-size: 18px; line-height: 1.55; }
+.st-founder { margin-top: 64px; }
+
+/* 03 clients */
+.st-clients__list { list-style: none; margin: 64px 0 0; padding: 48px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 40px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 24px; font-weight: 500; line-height: 1.33; letter-spacing: -.04em; }
+@media (min-width: 50rem) { .st-clients__list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* cards (principles + build) */
+.st-cards { display: grid; gap: 40px 48px; padding-top: 56px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .st-cards--6, .st-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .st-cards--3 { column-gap: 32px; padding-top: 64px; } .st-cards--6 { row-gap: 0; } }
+.st-card { padding-top: 24px; padding-bottom: 48px; border-top: 1px solid var(--rule); }
+.st-cards--3 .st-card { padding-bottom: 0; }
+.st-num { display: block; font-size: 12px; line-height: 1.33; }
+.st-card h3 { padding-top: 32px; font-size: 24px; font-weight: 400; line-height: 1.33; letter-spacing: -.035em; }
+.st-card h3.st-card__lg { padding-top: 28px; }
+.st-card p { padding-top: 20px; font-size: 18px; line-height: 1.625; }
+.st-split--head { align-items: start; }
+
+/* 05 awards */
+.st-awards__list { list-style: none; margin: 56px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.st-award { display: grid; gap: 4px 12px; padding: 24px 0; border-bottom: 1px solid var(--rule); font-size: var(--fs-small); line-height: 1.43; grid-template-columns: minmax(0, 1fr); }
+.st-award[hidden] { display: none; }
+.st-award__name { font-size: 24px; line-height: 1.33; letter-spacing: -.035em; }
+@media (min-width: 50rem) { .st-award { grid-template-columns: 165fr 471fr 612fr 471fr; align-items: baseline; } }
+.st-awards__toggle { margin-top: 32px; }
+
+/* 06 build */
+.st-build { padding-top: 96px; padding-bottom: 96px; }
+@media (min-width: 50rem) { .st-build { padding-top: 144px; padding-bottom: 0; } }
+.st-label--stack { margin-top: 24px; }
+.st-h2-build { margin-top: 0; font-size: clamp(36px, 3.74vw, 68px); line-height: 1.06; letter-spacing: -.045em; }
+.st-build .st-body-lg { margin-top: 32px; max-width: none; }
+

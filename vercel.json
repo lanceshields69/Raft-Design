@@ -1,28 +1,115 @@
 {
   "redirects": [
-    { "source": "/projects", "destination": "/work", "permanent": true },
-    { "source": "/projects/", "destination": "/work/", "permanent": true },
-    { "source": "/projects/:slug", "destination": "/work/:slug", "permanent": true },
-    { "source": "/projects/:slug/", "destination": "/work/:slug/", "permanent": true },
-    { "source": "/ja/projects", "destination": "/ja/work", "permanent": true },
-    { "source": "/ja/projects/", "destination": "/ja/work/", "permanent": true },
-    { "source": "/ja/projects/:slug", "destination": "/ja/work/:slug", "permanent": true },
-    { "source": "/ja/projects/:slug/", "destination": "/ja/work/:slug/", "permanent": true },
-    { "source": "/about.html", "destination": "/about/", "permanent": true },
-    { "source": "/ja/about.html", "destination": "/ja/about/", "permanent": true },
-    { "source": "/design-foundation.html", "destination": "/design-foundation/", "permanent": true },
-    { "source": "/ja/design-foundation.html", "destination": "/ja/design-foundation/", "permanent": true },
-    { "source": "/design-system.html", "destination": "/design-system/", "permanent": true },
-    { "source": "/ja/design-system.html", "destination": "/ja/design-system/", "permanent": true }
+    {
+      "source": "/work",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/work/",
+      "destination": "/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/work/:slug",
+      "destination": "/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/work/:slug/",
+      "destination": "/projects/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/studio",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/studio/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/studio/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/offerings",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "destination": "/offerings/",
+      "permanent": true
+    },
+    {
+      "source": "/design-foundation.html",
+      "destination": "/design-foundation/",
+      "permanent": true
+    },
+    {
+      "source": "/design-system.html",
+      "destination": "/design-system/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/llms-full.txt", "destination": "/ai.md" },
-    { "source": "/ja/llms-full.txt", "destination": "/ja/ai.md" }
+    {
+      "source": "/llms-full.txt",
+      "destination": "/ai.md"
+    },
+    {
+      "source": "/ja/llms-full.txt",
+      "destination": "/ja/ai.md"
+    }
   ],
   "headers": [
-    { "source": "/ai.md", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/ja/ai.md", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
-    { "source": "/llms-full.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }, { "key": "X-Robots-Tag", "value": "noindex" }] },
-    { "source": "/ja/llms-full.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }, { "key": "X-Robots-Tag", "value": "noindex" }] }
+    {
+      "source": "/ai.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/ja/ai.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/ja/llms-full.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

@@ -85,6 +85,13 @@
   --ease-ui: 300ms;
 }
 
+/* --rule and --muted must resolve against the body's --fg (set per section by the scroll theme).
+   Declared only on :root they resolve against the default ink and stay dark on black sections. */
+body {
+  --rule: color-mix(in srgb, var(--fg) 30%, transparent);
+  --muted: color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
 @media (min-width: 50rem) {
   :root { --fs-action: 30px; --fs-quote: clamp(30px, 2.65vw, 48px); }
 }

@@ -1,0 +1,215 @@
+(() => {
+  const root = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sections = [...document.querySelectorAll('[data-bg]')];
+  let frame = 0;
+  let current = null;
+
+  // Scroll-driven page color: the last section whose top has passed 52% of the viewport.
+  function update() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      let active = sections[0];
+      sections.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.52) active = s; });
+      if (active !== current) {
+        current = active;
+        const bg = active.dataset.bg, fg = active.dataset.fg || '#171916';
+        document.body.style.setProperty('--bg', bg);
+        document.body.style.setProperty('--fg', fg);
+      }
+    });
+  }
+  // Header color, one rule for every page: look at what is under the bar and pick how to read against it.
+  //   [data-nav-blend] image/artwork -> white text with mix-blend-mode: difference, so it inverts per pixel
+  //   [data-nav-fg]                  -> that flat color (dark video, etc.)
+  //   [data-bg]                      -> the section's own ink
+  const header = document.querySelector('[data-site-header]');
+  function updateNav() {
+    if (!header) return;
+    const stack = document.elementsFromPoint(innerWidth / 2, 55).filter(el => !header.contains(el));
+    let hit = null;
+    for (const el of stack) { hit = el.closest('[data-nav-blend],[data-nav-fg],[data-bg]'); if (hit) break; }
+    if (!hit) hit = sections[0];
+    const blend = hit.hasAttribute('data-nav-blend');
+    header.classList.toggle('is-blend', blend);
+    header.style.setProperty('--nav-fg', blend ? '#ffffff' : (hit.dataset.navFg || hit.dataset.fg || '#171916'));
+  }
+  addEventListener('scroll', updateNav, { passive: true });
+  addEventListener('resize', updateNav);
+  updateNav();
+
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // Expose where the "Projects" nav link starts so page headlines can line up with it.
+  const mainNav = document.querySelector('.nav-main');
+  if (mainNav) {
+    const align = () => {
+      const r = mainNav.getBoundingClientRect();
+      if (r.width > 0) {
+        root.style.setProperty('--projects-left', r.left + 'px');
+        const off = mainNav.children[1];
+        if (off) root.style.setProperty('--offerings-left', off.getBoundingClientRect().left + 'px');
+      }
+    };
+    if (window.ResizeObserver) new ResizeObserver(align).observe(mainNav);
+    addEventListener('resize', align);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    align();
+  }
+
+  // Pause / play the looping reel video
+  const video = document.querySelector('[data-reel-video]');
+  const pause = document.querySelector('[data-pause]');
+  if (video && reduced.matches) video.pause();
+  const syncPause = () => {
+    const paused = video.paused;
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+    pause.querySelector('[data-pause-label]').textContent = paused ? 'Play' : 'Pause';
+  };
+  if (pause && video) {
+    pause.addEventListener('click', () => { video.paused ? video.play() : video.pause(); });
+    video.addEventListener('play', syncPause);
+    video.addEventListener('pause', syncPause);
+    syncPause();
+  }
+
+  // Audio toggle: the video always starts muted; the visitor opts in.
+  const audio = document.querySelector('[data-audio]');
+  if (audio && video) {
+    const syncAudio = () => {
+      const on = !video.muted;
+      audio.setAttribute('aria-pressed', String(on));
+      audio.setAttribute('aria-label', on ? 'Turn audio off' : 'Turn audio on');
+    };
+    video.muted = true;
+    audio.addEventListener('click', () => { video.muted = !video.muted; if (!video.muted && video.paused && !reduced.matches) video.play(); syncAudio(); });
+    video.addEventListener('volumechange', syncAudio);
+    syncAudio();
+  }
+
+  // Showreel: the reel morphs into a fullscreen Vimeo player (ported from the current site)
+  const VIDEO_URL = 'https://player.vimeo.com/video/1228470639?h=9fcbf52f7b&badge=0&autopause=0&player_id=showreel&app_id=58479&muted=0&autoplay=1&loop=0&title=0&byline=0&portrait=0&controls=0';
+  const PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="currentColor"/></svg>';
+  const PAUSE = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1" fill="currentColor"/><rect x="9" y="2" width="4" height="12" rx="1" fill="currentColor"/></svg>';
+  const SOUND = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5H6L10 4V16L6 12.5H3V7.5Z"/><path d="M13 6.5C14 7.5 14.5 8.7 14.5 10C14.5 11.3 14 12.5 13 13.5"/><path d="M15.3 4.2C17 5.8 18 7.8 18 10C18 12.2 17 14.2 15.3 15.8"/></svg>';
+  const MUTE = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5H6L10 4V16L6 12.5H3V7.5Z"/><path d="M14 7.5L18 13.5"/><path d="M18 7.5L14 13.5"/></svg>';
+
+  const launch = document.querySelector('[data-showreel-open]');
+  const overlay = document.getElementById('showreel-overlay');
+  if (launch && overlay) {
+    const morph = document.getElementById('showreel-morph');
+    const iframe = document.getElementById('showreel-iframe');
+    const playBtn = document.getElementById('showreel-playpause');
+    const muteBtn = document.getElementById('showreel-mute');
+    const progress = document.getElementById('showreel-progress');
+    const bar = document.getElementById('showreel-progress-bar');
+    const frameEl = launch.parentElement; // the reel frame
+    let player = null, isOpen = false, closeTimer = null, wasPlaying = false;
+    const setPlay = playing => { playBtn.innerHTML = playing ? PAUSE : PLAY; playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); };
+    const setMute = muted => { muteBtn.innerHTML = muted ? MUTE : SOUND; muteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute'); };
+    setPlay(true); setMute(false);
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    const boxFrom = r => { morph.style.top = r.top + 'px'; morph.style.left = r.left + 'px'; morph.style.width = r.width + 'px'; morph.style.height = r.height + 'px'; };
+
+    function open() {
+      if (isOpen) return;
+      isOpen = true;
+      clearTimeout(closeTimer);
+      wasPlaying = video && !video.paused;
+      if (video) { video.pause(); video.muted = true; }
+      morph.style.transition = 'none';
+      boxFrom(frameEl.getBoundingClientRect());
+      overlay.classList.add('active');
+      overlay.setAttribute('aria-hidden', 'false');
+      iframe.src = VIDEO_URL;
+      void morph.offsetHeight;
+      requestAnimationFrame(() => {
+        morph.style.transition = 'top .6s var(--showreel-ease), left .6s var(--showreel-ease), width .6s var(--showreel-ease), height .6s var(--showreel-ease)';
+        morph.style.top = '0px'; morph.style.left = '0px'; morph.style.width = '100vw'; morph.style.height = '100vh';
+      });
+      document.body.style.overflow = 'hidden';
+      document.addEventListener('keydown', onKey);
+      if (window.Vimeo) {
+        player = new Vimeo.Player(iframe);
+        player.on('timeupdate', d => { bar.style.width = (d.percent * 100) + '%'; });
+        player.on('play', () => setPlay(true));
+        player.on('pause', () => setPlay(false));
+        player.on('ended', () => { player.getDuration().then(d => player.setCurrentTime(Math.max(0, d - 0.05))); setPlay(false); });
+      }
+      playBtn.focus({ preventScroll: true });
+    }
+
+    function close() {
+      if (!isOpen) return;
+      isOpen = false;
+      morph.style.transition = 'top .5s var(--showreel-ease), left .5s var(--showreel-ease), width .5s var(--showreel-ease), height .5s var(--showreel-ease)';
+      boxFrom(frameEl.getBoundingClientRect());
+      overlay.classList.remove('active');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      launch.focus({ preventScroll: true });
+      closeTimer = setTimeout(() => {
+        if (isOpen) return;
+        iframe.src = ''; player = null; bar.style.width = '0%'; setPlay(true); setMute(false);
+        if (video && wasPlaying && !reduced.matches) video.play();
+      }, 500);
+    }
+
+    launch.addEventListener('click', open);
+    document.getElementById('showreel-close').addEventListener('click', close);
+    playBtn.addEventListener('click', () => { if (player) player.getPaused().then(p => p ? player.play() : player.pause()); });
+    muteBtn.addEventListener('click', () => { if (player) player.getVolume().then(v => { player.setVolume(v > 0 ? 0 : 1); setMute(v > 0); }); });
+    progress.addEventListener('click', e => {
+      if (!player) return;
+      const r = progress.getBoundingClientRect();
+      player.getDuration().then(d => player.setCurrentTime(((e.clientX - r.left) / r.width) * d));
+    });
+  }
+
+  // Latest articles carousel
+  const track = document.querySelector('[data-press-track]');
+  if (track) {
+    const prev = document.querySelector('[data-press-prev]'), next = document.querySelector('[data-press-next]');
+    const step = () => { const s = track.firstElementChild; return s ? s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+    const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; };
+    prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduced.matches ? 'auto' : 'smooth' }));
+    next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduced.matches ? 'auto' : 'smooth' }));
+    track.addEventListener('scroll', sync, { passive: true });
+    addEventListener('resize', sync);
+    sync();
+  }
+
+  // Mobile menu
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-nav');
+  if (toggle && menu) {
+    const set = open => {
+      menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (header) header.classList.toggle('is-menu-open', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    };
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) set(false); });
+    addEventListener('resize', () => { if (innerWidth >= 800 && !menu.hidden) set(false); });
+    toggle.addEventListener('click', () => set(menu.hidden));
+    menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  }
+
+  // Offerings accordion (one open at a time)
+  document.querySelectorAll('[data-accordion] .accordion__button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      document.querySelectorAll('[data-accordion] .accordion__button').forEach(b => {
+        b.setAttribute('aria-expanded', 'false');
+        document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+      });
+      if (open) {
+        btn.setAttribute('aria-expanded', 'true');
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+  });
+})();

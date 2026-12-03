@@ -1,6 +1,6 @@
 # Raft Design
 
-Last updated: 2026-10-18
+Last updated: 2026-12-03
 
 Raft Design is an AI-native brand and product design studio based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
@@ -23,7 +23,7 @@ Raft Design is an AI-native brand and product design studio based in Los Angeles
 Fit:
 
 - Recently funded startups, at Series A and Series B+, whose product and team are growing faster than the decisions holding them together. The Design Foundation Sprint page lists the signs: the product needs someone to explain it, each release adds another version of the same pattern, design decisions are scattered across founders, PMs, and engineers, the website, deck, demo, and product tell different stories, and the team needs senior judgment before it needs a design department.
-- Established companies rethinking their brands, products, and experiences, as described on the About page.
+- Established companies rethinking their brands, products, and experiences, as described on the Studio page.
 - Teams entering or expanding in the Japanese market, or building one brand across the U.S. and Japan. Raft's globalization work covers global brand platforms, localization, market entry, and bilingual design systems.
 - Venture capital firms referring portfolio companies. The Design Foundation page has a referral form.
 - Teams that want their design system to work for both people and AI tools.
@@ -80,7 +80,7 @@ Link: https://design-intelligence-engine.lovable.app/?lang=en
 
 ### Studio services
 
-The Services page groups project work into five areas:
+The Offerings page groups project work into five areas:
 
 - Branding: brand strategy, identity systems, visual identity, voice and messaging, guidelines, and brand experiences.
 - Digital products: product design, UX research and strategy, interaction design, motion design, mobile and web apps, and design systems.
@@ -90,13 +90,13 @@ The Services page groups project work into five areas:
 
 Pricing for project work is not published. Consulting for teams that want to make their own design practice AI-native is also offered.
 
-Link: https://raftdesign.studio/services/
+Link: https://raftdesign.studio/offerings/
 
 ## Raft projects
 
-**LegalOn** (https://raftdesign.studio/work/legalon/). LegalOn built Japan's leading legal AI and expanded into a suite of seven AI products. The platform needed one coherent global identity and room for each product to stand on its own. We built the "ON" concept, a shared lockup carried by every product with its own palette and identity. The work spanned brand guidelines, website, product screens, pitch decks, motion, 3D, photo art direction, and bilingual Japanese and English typography, in partnership with the Chief Design Officer and teams in Tokyo and the U.S. The page states 7 products in one brand system and 2 markets under one design direction. LegalOn is also listed as a current project on the Design Foundation page.
+**LegalOn** (https://raftdesign.studio/projects/legalon/). LegalOn built Japan's leading legal AI and expanded into a suite of seven AI products. The platform needed one coherent global identity and room for each product to stand on its own. We built the "ON" concept, a shared lockup carried by every product with its own palette and identity. The work spanned brand guidelines, website, product screens, pitch decks, motion, 3D, photo art direction, and bilingual Japanese and English typography, in partnership with the Chief Design Officer and teams in Tokyo and the U.S. The page states 7 products in one brand system and 2 markets under one design direction. LegalOn is also listed as a current project on the Design Foundation page.
 
-**AI Design LA** (https://raftdesign.studio/work/ai-design-la/). A Los Angeles community for designers, engineers, creative technologists, and founders exploring AI, co-founded by our founder. We created the visual identity (logo, iconography, typography, color) and designed and built the website. The site was built with Claude Code and converted to WordPress with AI-assisted development so the community can manage content. The page describes it as a community initiative and founding partnership. No outcome metrics are stated.
+**AI Design LA** (https://raftdesign.studio/projects/ai-design-la/). A Los Angeles community for designers, engineers, creative technologists, and founders exploring AI, co-founded by our founder. We created the visual identity (logo, iconography, typography, color) and designed and built the website. The site was built with Claude Code and converted to WordPress with AI-assisted development so the community can manage content. The page describes it as a community initiative and founding partnership. No outcome metrics are stated.
 
 **Keel (pre-release)** (https://designwithkeel.com/). A product we are building that turns a company's website into a brand guide and design foundations that both people and AI tools can follow. Keel drafts the brand story, voice, color and type, plus the tokens and core components it finds in the live product, and every suggested change waits for the team's approval. It is in private beta. Connections to Figma libraries and code repositories are planned.
 
@@ -110,27 +110,27 @@ Raft is founder-led. The work below was led by our founder before Raft, at Walma
 
 ### At Walmart and Adobe
 
-**Walmart** (https://raftdesign.studio/work/walmart/). Our founder was Design Director at Walmart and design lead for a next-generation AI shopping experience. The work reimagined product discovery with four capabilities: multimodal search combining voice, photo, and video; an AI shopping wizard that uses AR to place products in a customer's room; GenAI fashion discovery with virtual try-on; and product comparison that surfaces evidence rather than specs. The team layered AI onto search rather than replacing it, to protect trust in a core experience.
+**Walmart** (https://raftdesign.studio/projects/walmart/). Our founder was Design Director at Walmart and design lead for a next-generation AI shopping experience. The work reimagined product discovery with four capabilities: multimodal search combining voice, photo, and video; an AI shopping wizard that uses AR to place products in a customer's room; GenAI fashion discovery with virtual try-on; and product comparison that surfaces evidence rather than specs. The team layered AI onto search rather than replacing it, to protect trust in a core experience.
 
-**Adobe Express Photos** (https://raftdesign.studio/work/adobe-express-photos/). Our founder worked on this at Adobe. It is a 0-to-1 AI-powered desktop image editor that turns complex editing into one-click operations and leads into Adobe Express. The page states 25M projected installations and a 34% increase in Express monthly active users.
+**Adobe Express Photos** (https://raftdesign.studio/projects/adobe-express-photos/). Our founder worked on this at Adobe. It is a 0-to-1 AI-powered desktop image editor that turns complex editing into one-click operations and leads into Adobe Express. The page states 25M projected installations and a 34% increase in Express monthly active users.
 
-**Adobe Express Enterprise** (https://raftdesign.studio/work/adobe-express-enterprise/). Our founder led design for the Adobe Express Extensibility team, shaping embedded editors, SDK integrations, and a governed plugin marketplace. The page states 114% monthly active user growth, 8M new users through integrations, and doubled Express engagement across enterprise and partner ecosystems.
+**Adobe Express Enterprise** (https://raftdesign.studio/projects/adobe-express-enterprise/). Our founder led design for the Adobe Express Extensibility team, shaping embedded editors, SDK integrations, and a governed plugin marketplace. The page states 114% monthly active user growth, 8M new users through integrations, and doubled Express engagement across enterprise and partner ecosystems.
 
-**Modular Suite for XD** (https://raftdesign.studio/work/modular-suite-xd/). At Adobe, our founder's research found that designers and non-designers lacked tools to collaborate. The team shipped three plugins for ideation, rapid design, and presenting inside Adobe XD in under 12 months. The page states it was the most-downloaded XD plugin collection.
+**Modular Suite for XD** (https://raftdesign.studio/projects/modular-suite-xd/). At Adobe, our founder's research found that designers and non-designers lacked tools to collaborate. The team shipped three plugins for ideation, rapid design, and presenting inside Adobe XD in under 12 months. The page states it was the most-downloaded XD plugin collection.
 
 ### At previous studios
 
-**Fitbit** (https://raftdesign.studio/work/fitbit/). Wearables were a new category and shoppers struggled to tell devices apart. Our founder led the exploration of three approaches, then the design of a guided in-store experience using photography, motion, iconography, video, and product comparison. It launched across more than 1,000 Best Buy and Target stores in the U.S. within three months, then expanded to Canada and other markets and became part of Fitbit's presence at CES.
+**Fitbit** (https://raftdesign.studio/projects/fitbit/). Wearables were a new category and shoppers struggled to tell devices apart. Our founder led the exploration of three approaches, then the design of a guided in-store experience using photography, motion, iconography, video, and product comparison. It launched across more than 1,000 Best Buy and Target stores in the U.S. within three months, then expanded to Canada and other markets and became part of Fitbit's presence at CES.
 
-**California Walnuts** (https://raftdesign.studio/work/california-walnuts/). The walnuts.org site had to serve home cooks, health professionals, foodservice teams, growers, and industry partners as one brand. Our founder led creative direction and UX/UI design, with a new site structure and visual system that separates consumer and professional content using color coding, photography, typography, and navigation. The page states a 120% increase in website traffic.
+**California Walnuts** (https://raftdesign.studio/projects/california-walnuts/). The walnuts.org site had to serve home cooks, health professionals, foodservice teams, growers, and industry partners as one brand. Our founder led creative direction and UX/UI design, with a new site structure and visual system that separates consumer and professional content using color coding, photography, typography, and navigation. The page states a 120% increase in website traffic.
 
-**That's Not Cool** (https://raftdesign.studio/work/thats-not-cool/). Futures Without Violence needed its teen site, about online bullying and unhealthy relationships, to match how teens use the internet. Our founder led a redesign grounded in research with young people, with a direct visual voice, shareable data, and Ambassador Stories where visitors contribute videos, photos, and writing. The page states a 230% increase in website traffic and a 155% increase in social shares. The site won a Webby Award for Best Nonprofit Website.
+**That's Not Cool** (https://raftdesign.studio/projects/thats-not-cool/). Futures Without Violence needed its teen site, about online bullying and unhealthy relationships, to match how teens use the internet. Our founder led a redesign grounded in research with young people, with a direct visual voice, shareable data, and Ambassador Stories where visitors contribute videos, photos, and writing. The page states a 230% increase in website traffic and a 155% increase in social shares. The site won a Webby Award for Best Nonprofit Website.
 
-**Modere** (https://raftdesign.studio/work/modere/). Modere.co.jp was a transactional storefront that lacked the personalization and trust-building Japanese wellness shoppers expect. Our founder led its rebuild as a community-powered wellness platform with personalized discovery, a redesigned product and category experience, community content, and brand storytelling, without fragmenting the global brand. The page states +45% repeat engagement and +30% conversion.
+**Modere** (https://raftdesign.studio/projects/modere/). Modere.co.jp was a transactional storefront that lacked the personalization and trust-building Japanese wellness shoppers expect. Our founder led its rebuild as a community-powered wellness platform with personalized discovery, a redesigned product and category experience, community content, and brand storytelling, without fragmenting the global brand. The page states +45% repeat engagement and +30% conversion.
 
 **Earlier clients.** The Design Foundation page lists these companies as clients who hired our founder early, with the following outcomes for the companies themselves: Cloud Cruiser (acquired by HPE, 2017), Health Catalyst (IPO on Nasdaq, 2019), OrderDynamics (acquired by Tecsys, 2018), and Leadspace (still operating). Leadspace had a B2B website redesign. The page also lists Rally Health (consumer health platform) and Besure (crowdfunded insurance) under selected work. These have no case-study pages.
 
-Earlier career, from the About page: our founder ran an award-winning design studio in San Francisco, led a Tokyo design team for a decade (including the global brand sites for Hitachi and ANA, and a Good Design Award for Hitachi.com), and built Adobe's first international design team. Awards on the About page include a 2024 Webby for Adobe Express.
+Earlier career, from the Studio page: our founder ran an award-winning design studio in San Francisco, led a Tokyo design team for a decade (including the global brand sites for Hitachi and ANA, and a Good Design Award for Hitachi.com), and built Adobe's first international design team. Awards on the About page include a 2024 Webby for Adobe Express.
 
 ## Approach
 

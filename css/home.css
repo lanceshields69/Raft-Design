@@ -192,3 +192,23 @@
 
 /* Desktop-only line breaks: let text reflow naturally on small screens */
 @media (max-width: 49.99rem) { .br-d { display: none; } }
+
+/* ---- Mobile vertical rhythm (tightened) ---- */
+@media (max-width: 49.99rem) {
+  /* header: logo 20% smaller, bar 20px shorter so logo and menu icon sit higher */
+  .header { height: 80px; padding-top: 0; }
+  .header-spacer { height: 80px; }
+  .header .logo { font-size: calc(var(--fs-logo) * .8); }
+  .nav-mobile { padding-top: 90px; }
+  /* hero: 25% less space above the headline, tighter headline-to-subhead, video lands mid-screen */
+  .hero { min-height: 0; padding-top: 116px; padding-bottom: 40px; gap: 16px; }
+  /* 25% less space between main sections */
+  .about { padding-top: 90px; padding-bottom: 120px; }
+  .work { padding-block: 72px; }
+  .work__note { padding-top: 108px; }
+  .offer { padding-top: 60px; padding-bottom: 108px; }
+  .clients { padding-bottom: 72px; }
+  .press { padding-block: 72px; }
+  .quote { margin-top: 72px; }
+  .footer__cta { padding-block: 48px; }
+}

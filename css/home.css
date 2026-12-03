@@ -42,7 +42,7 @@
   overflow-y: auto; transition: none;
 }
 .nav-mobile .nav-link {
-  font-size: clamp(48px, 15vw, 76px); font-weight: 500; line-height: 1.02; letter-spacing: -.05em;
+  font-size: clamp(48px, 15vw, 76px); font-weight: 400; line-height: 1.02; letter-spacing: -.05em;
   min-height: 0; padding: .06em 0;
 }
 .nav-mobile .nav-link::after { display: none; }  /* no current-page underline in the sheet */

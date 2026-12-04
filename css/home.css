@@ -32,7 +32,7 @@
 .header__end { display: none; align-items: center; gap: 47px; }
 .lang-switch { display: flex; margin-right: -17px; }
 .lang-switch__btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 12px; line-height: 18px; letter-spacing: 0; }
-.lang-switch__btn > span { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: .5px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; color: color-mix(in srgb, currentColor 60%, transparent); transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.lang-switch__btn > span { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: .75px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; color: color-mix(in srgb, currentColor 60%, transparent); transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
 .lang-switch__btn:first-child > span { transform: translateX(7px); }
 .lang-switch__btn:last-child > span { transform: translateX(-7px); }
 .lang-switch__btn[lang="ja"] { font-family: 'Noto Sans JP', var(--font-sans); }

@@ -17,7 +17,8 @@
   position: relative; display: flex; align-items: center; justify-content: space-between;
   height: 110px; padding: 10px var(--gutter) 0;
 }
-.logo { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-logo); font-weight: 700; line-height: 1.54; letter-spacing: .667em; }
+.logo { display: inline-flex; align-items: center; gap: .6415em; min-height: var(--tap); font-size: var(--fs-logo); font-weight: 700; line-height: 1.5385; letter-spacing: .4812em; }
+.logo::before { content: ""; flex: none; width: 3.4919em; height: 2.8097em; background: currentColor; -webkit-mask: url(../images/logo-icon.svg) center / contain no-repeat; mask: url(../images/logo-icon.svg) center / contain no-repeat; }
 .nav-link { display: flex; align-items: center; min-height: var(--tap); font-size: var(--fs-nav); font-weight: 500; line-height: 2; letter-spacing: -.0467em; }
 .nav-main {
   position: absolute; left: 58%; top: 38px; transform: translateX(-50%);

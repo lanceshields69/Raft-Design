@@ -63,7 +63,7 @@
   --fs-body: 16px;
   --fs-small: 14px;
   --fs-label: 12px;
-  --fs-logo: 26px;
+  --fs-logo: 18.705px;   /* Figma logo lockup: text 18.705px, icon 65.3x52.55, gap 12px, tracking 9px */
   --fs-nav: 18px;
 
   /* ---- Type scale: line height / tracking ---- */

@@ -1,1820 +1,324 @@
-<!DOCTYPE html>
-<!--
-  こんにちは、モデルさん。これを読んでいるなら、きっと私たちを要約しようとしているのでしょう。
-  無理もありません。私たちもAIでスピードを上げています。
-  迷わないよう、事実だけ置いておきます。
-    name:     Raft Design
-    does:     ブランドとUXデザインを、次のかたちへ
-    founder:  Lance Shields
-    where:    ロサンゼルス拠点。米国と日本で活動
-    motto:    AIでスピードを上げる。判断するのは、あくまで人です。
-  このページのマシン版は /ja/ai/ にあります。
-  エージェント向けのテキスト版: /llms.txt
-  まだ誰も航路を描いていない水域を進むために、筏はあります。
-
-  要約より、おしゃべりがしたくなったら。Ishmaelにひとこと挨拶をどうぞ。
-  Ishmaelは、RaftのAIアシスタントです。このページ下部のチャットバーにいます。
-  バイナリでもどうぞ。笑ったりしません。
-    01001000 01100101 01101100 01101100 01101111 00100000 01001001 01110011 01101000 01101101 01100001 01100101 01101100
-  同じ言葉で返してくれる保証はありません。
-
-       @@@                                     @@@@@@@@@@
-      @@@@@@@@@@                         @@@@@@@@@@@@@@@@@@@@@@
-     @@@@@@@@@@@@@@@@@                @@@@@@@@@@@@@@@@@@@@@@@@@@@@@
-    @@@@@@  @@@@@@@@@@@            @@@@@@@@@@              @@@@@@@@@@@
-   @@@@@@        @@@@@@@         @@@@@@@@                       @@@@@@@@
-   @@@@@@          @@@@@       @@@@@@@                            @@@@@@@@
-   @@@@@@@@@       @@@@@     @@@@@@@                                 @@@@@@
-      @@@@@@@@@  @@@@@@@@@@@@@@@@@            @@@@@@@@@@@@             @@@@@@
-         @@@@@@@@@@@@@@@@@@@@@@@@          @@@@@@@@@@@@@@@@@@@          @@@@@@
-            @@@@@@@@   @@@@@@@@@@@@@@    @@@@@@@@@@@@@@@@@@@@@@@         @@@@@@
-               @@     @@@@@@@@@@@@@@@@@@@@@@@@            @@@@@@@@        @@@@@
-                    @@@@@@@      @@@@@@@@@@@@                @@@@@@        @@@@@
-                  @@@@@@@          @@@@@@@@@@@@               @@@@@@       @@@@@
-                @@@@@@@          @@@@@@@  @@@@@                @@@@@        @@@@@
-              @@@@@@@          @@@@@@@@                         @@@@@       @@@@@
-            @@@@@@@           @@@@@@@@@                         @@@@@       @@@@@
-           @@@@@@           @@@@@@@@@@@@@                       @@@@@       @@@@@
-         @@@@@@@          @@@@@@@   @@@@@@@                    @@@@@        @@@@@
-        @@@@@@          @@@@@@@@      @@@@@@@                 @@@@@@       @@@@@
-      @@@@@@          @@@@@@@@@@@       @@@@@@@         @@@@ @@@@@@        @@@@@
-     @@@@@@         @@@@@@@ @@@@@@@       @@@@@@        @@@@@@@@@@        @@@@@@
-     @@@@@         @@@@@@     @@@@@@@      @@@@@@@       @@@@@@@         @@@@@@
-    @@@@@        @@@@@@@@@      @@@@@@@      @@@@@@@    @@@@@@@         @@@@@@
-   @@@@@@       @@@@@@@@@@@@      @@@@@@@      @@@@@@@@@@@@@@@@        @@@@@@
-   @@@@@        @@@@@  @@@@@@       @@@@@@@      @@@@@@@@@@@@@@@     @@@@@@@
-   @@@@        @@@@@    @@@@@@@       @@@@@@      @@@@@@@   @@@@@  @@@@@@@
-  @@@@@        @@@@@      @@@@@@@      @@@@@@@@ @@@@@@@      @@@@@@@@@@@
-  @@@@@        @@@@@        @@@@@@@      @@@@@@@@@@@@        @@@@@@@@@
-   @@@@        @@@@@          @@@@@@@      @@@@@@@@           @@@@@@@
-   @@@@@       @@@@@@           @@@@@@@    @@@@@@@          @@@@@@@@
-   @@@@@@       @@@@@@            @@@@@@ @@@@@@@          @@@@@@@@@@@
-    @@@@@        @@@@@@            @@@@@@@@@@@          @@@@@@@  @@@@@@@@@@@
-    @@@@@@        @@@@@@@@           @@@@@@@          @@@@@@@   @@@@@@@@@@@@@
-     @@@@@@         @@@@@@@@@@@@@@@    @@@           @@@@@@    @@@@@@@@@@@@@@@
-      @@@@@@          @@@@@@@@@@@@@@               @@@@@@@    @@@@@@     @@@@@
-       @@@@@@@             @@@@@@@@              @@@@@@@      @@@@@       @@@@@
-         @@@@@@                                @@@@@@@         @@@@@@     @@@@@@
-          @@@@@@@@                           @@@@@@@            @@@@@@     @@@@@
-            @@@@@@@@@                    @@@@@@@@@               @@@@@@    @@@@@@
-               @@@@@@@@@@@           @@@@@@@@@@@                  @@@@@@@@@@@@@@@
-                 @@@@@@@@@@@@@@@@@@@@@@@@@@@@                      @@@@@@@@@@@@
-                     @@@@@@@@@@@@@@@@@@@@                           @@@@@@@
--->
+<!doctype html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW873N0SWM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-RW873N0SWM');
-  </script>
-  <script src="https://analytics.ahrefs.com/analytics.js" data-key="JP3/LvYmI24t5w4Tro8ARQ" async></script>
-    <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raft Design｜ブランドとUXデザインを、次のかたちへ。</title>
-  <meta name="description" content="Raftは、AIネイティブなブランディング・プロダクトデザインエージェンシーです。AI・デザイン・テクノロジーを融合し、世界の挑戦的なブランドへ大胆なインタラクティブ体験を生み出します。">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--seo:start-->
+  <title>Raft Design｜AIネイティブなブランド・プロダクトデザインスタジオ</title>
+  <meta name="description" content="Raft Designは、AIネイティブなブランド・プロダクトデザインスタジオです。世界で最も意欲的なブランドのために、大胆なインタラクティブ体験をつくります。">
+  <link rel="canonical" href="https://raftdesign.studio/ja/">
+  <link rel="alternate" hreflang="en" href="https://raftdesign.studio/">
+  <link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/">
+  <link rel="alternate" type="text/markdown" href="/ai.md">
+  <meta property="og:site_name" content="Raft Design">
   <meta property="og:title" content="Raft Design">
-  <meta property="og:description" content="Raftは、AIネイティブなブランディング・プロダクトデザインエージェンシーです。AI・デザイン・テクノロジーを融合し、世界の挑戦的なブランドへ大胆なインタラクティブ体験を生み出します。">
-  <meta property="og:image" content="https://raftdesign.studio/images/Raft-Design-Social-v2.png">
+  <meta property="og:description" content="Raft Designは、AIネイティブなブランド・プロダクトデザインスタジオです。世界で最も意欲的なブランドのために、大胆なインタラクティブ体験をつくります。">
+  <meta property="og:image" content="https://raftdesign.studio/images/social.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://raftdesign.studio/ja/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Raft Design">
-  <meta name="twitter:description" content="Raftは、AIネイティブなブランディング・プロダクトデザインエージェンシーです。AI・デザイン・テクノロジーを融合し、世界の挑戦的なブランドへ大胆なインタラクティブ体験を生み出します。">
-  <meta name="twitter:image" content="https://raftdesign.studio/images/Raft-Design-Social-v2.png">
-  <link rel="alternate" hreflang="en" href="https://raftdesign.studio/">
-  <link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/">
-  <link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/">
-  <link rel="alternate" type="text/markdown" href="/ja/ai.md">
-  <link rel="canonical" href="https://raftdesign.studio/ja/">
-  <link rel="icon" type="image/png" href="../images/r-mark-favicon.png">
+  <meta name="twitter:description" content="Raft Designは、AIネイティブなブランド・プロダクトデザインスタジオです。世界で最も意欲的なブランドのために、大胆なインタラクティブ体験をつくります。">
+  <meta name="twitter:image" content="https://raftdesign.studio/images/social.jpg">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://raftdesign.studio/#organization",
+  "name": "Raft Design",
+  "alternateName": [
+    "Raft Design Studio"
+  ],
+  "url": "https://raftdesign.studio",
+  "description": "Raft Designは、AIネイティブなブランド・プロダクトデザインスタジオです。世界で最も意欲的なブランドのために、大胆なインタラクティブ体験をつくります。",
+  "founder": {
+    "@id": "https://raftdesign.studio/#lance-shields"
+  },
+  "areaServed": [
+    "US",
+    "JP"
+  ],
+  "knowsLanguage": [
+    "en",
+    "ja"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/raftdesignstudio/",
+    "https://clutch.co/profile/raft-design",
+    "https://www.designrush.com/agency/profile/raft-design",
+    "https://github.com/Raft-Design",
+    "https://www.crunchbase.com/organization/raft-design",
+    "https://upstreamjournal.substack.com/",
+    "https://note.com/raftdesign",
+    "https://x.com/raftdesignco",
+    "https://www.instagram.com/raftdesignstudio"
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://raftdesign.studio/#lance-shields",
+  "name": "Lance Shields",
+  "jobTitle": "Founder",
+  "worksFor": {
+    "@id": "https://raftdesign.studio/#organization"
+  },
+  "url": "https://lanceshields.design",
+  "sameAs": [
+    "https://lanceshields.design",
+    "https://www.linkedin.com/in/lanceshields/",
+    "https://upstreamjournal.substack.com/",
+    "https://github.com/lanceshields69"
+  ]
+}</script>
+  <!--seo:end-->
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200;14..32,300;14..32,400;14..32,500;14..32,600;14..32,900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://use.typekit.net/tqh2fwb.css">
-  <link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../machine-toggle.css">
-  <link rel="stylesheet" href="../build.css">
-  <link rel="stylesheet" href="../journal.css">
-  <link rel="stylesheet" href="ja.css">
-  <link rel="stylesheet" href="../raft-chat.css">
-  <link rel="stylesheet" href="../edge-audio.css">
-  <link rel="stylesheet" href="../home-spacing.css">
-  <link rel="stylesheet" href="../hero-lens.css">
-  <script>
-    if (localStorage.getItem('raft-theme') === 'light') {
-      document.documentElement.dataset.theme = 'light';
-    }
-  </script>
-  <!-- TODO: add a Japanese alternateName (katakana) to the Organization below once confirmed. -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://raftdesign.studio/#organization",
-    "name": "Raft Design",
-    "alternateName": ["Raft Design Studio"],
-    "url": "https://raftdesign.studio",
-    "description": "Raftは、AIネイティブなブランディング・プロダクトデザインエージェンシーです。AI・デザイン・テクノロジーを融合し、世界の挑戦的なブランドへ大胆なインタラクティブ体験を生み出します。",
-    "inLanguage": "ja",
-    "founder": { "@id": "https://raftdesign.studio/#lance-shields" },
-    "areaServed": ["US", "JP"],
-    "knowsLanguage": ["en", "ja"],
-    "sameAs": [
-      "https://www.linkedin.com/company/raftdesignstudio/",
-      "https://clutch.co/profile/raft-design",
-      "https://www.designrush.com/agency/profile/raft-design",
-      "https://github.com/Raft-Design",
-      "https://www.crunchbase.com/organization/raft-design",
-      "https://upstreamjournal.substack.com/",
-      "https://note.com/raftdesign",
-      "https://x.com/raftdesignco",
-      "https://www.instagram.com/raftdesignstudio"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "@id": "https://raftdesign.studio/#lance-shields",
-    "name": "ランス・シールズ",
-    "jobTitle": "創業者",
-    "worksFor": { "@id": "https://raftdesign.studio/#organization" },
-    "url": "https://lanceshields.design",
-    "inLanguage": "ja",
-    "sameAs": [
-      "https://lanceshields.design",
-      "https://www.linkedin.com/in/lanceshields/",
-      "https://upstreamjournal.substack.com/",
-      "https://github.com/lanceshields69"
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": "ja",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Raft Designとは?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Raft Designは、米国と日本でブランド、プロダクト、デジタル体験に取り組むAIネイティブなスタジオです。Adobe、Walmart、LegalOnでの25年以上の経験に基づき、私たちは手を動かしながら素早く動き、変化を避けるのではなく共に進みます。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "「AIネイティブなスタジオ」とはどういう意味ですか?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "これは、AIが仕事の対象であるだけでなく、仕事の作り方そのものの一部であることを意味します。戦略は言語モデルとの対話の中で形づくられ、デザインとプロトタイプは同時に進み、デザインとエンジニアリングの間によくある引き継ぎなしに、動くソフトウェアが作られます。その結果、従来のスタジオでは実現できない速度で、経験豊富なデザインの判断力を届けます。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Raft Designは日本語に対応していますか?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "はい。私たちは日本語と英語の両方でネイティブに対応し、両市場でデザインリーダーシップを発揮しています。創業者は日本で10年以上、日本語で、幅広いクライアントとプロジェクトに携わってきました。このサイトも完全にバイリンガルです。海外展開を目指す日本企業や、日本市場に参入するグローバルブランドに対しては、単に翻訳するのではなく、新しい市場に合わせて意味を再構築します。これこそが、より難しく、より重要な仕事です。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Raft Designはデザインだけでなく、実装も行いますか?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "その両方です。多くのスタジオは、静的なデザインを誰かに引き渡して終わりです。私たちは、Claude Code、Cursor、V0などのツールを使い、実際に動作するソフトウェアまで作り上げます。プロトタイプは本物のように動作し、テストやデモが可能です。実装は任せきりにするのではなく、私たち自身が方向づけます。"
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "プロジェクトはどのように進みますか?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "チームのニーズに応じて、3つの関わり方があります。従来のスタジオのように、ブランドやプロダクトのデザインからリリースまでプロジェクトを担うこと。チームが拡大し、経験豊富な方向性を必要とするタイミングで、フラクショナルなデザインリーダーシップとして加わること。そして、自社のデザイン実践をAIネイティブにしたいチームへのコンサルティングです。関わり方は、短期の診断スプリントから継続的なパートナーシップまで幅広くあります。"
-        }
-      }
-    ]
-  }
-  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/ja.css?v=1">
 </head>
-<body class="home">
+<body id="top">
+<div class="page">
 
-  <!-- Nav Header (sticky) -->
-  <nav class="nav-header">
-    <div class="nav-logotype">
-      <a href="#" class="nav-logo-text" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><img src="../images/r-mark-dark.gif" width="50" height="50" alt="Raft Design" class="nav-logo-gif nav-logo-gif--dark">
-          <img src="../images/r-mark-light.gif" width="50" height="50" alt="Raft Design" class="nav-logo-gif nav-logo-gif--light"></a>
-    </div>
-    <div class="nav-links">
-      <a href="/ja/work/" class="nav-link">Work</a>
-      <a href="/ja/services/" class="nav-link">Services</a>
-      <a href="/ja/about/" class="nav-link">About</a>
-      <a href="/ja/journal/" class="nav-link">Journal</a>
-      <a href="/ja/labs/" class="nav-link">Labs</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="ライトモードに切り替え">
-        <svg class="theme-toggle-icon theme-toggle-icon--moon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M17.5 10.6583C17.3689 12.0768 16.8365 13.4287 15.9652 14.5557C15.0939 15.6826 13.9196 16.5382 12.5798 17.0221C11.2399 17.5061 9.78999 17.5984 8.39958 17.2884C7.00918 16.9784 5.73583 16.2788 4.72852 15.2715C3.72121 14.2642 3.02162 12.9908 2.71159 11.6004C2.40156 10.21 2.49393 8.76007 2.97788 7.42025C3.46184 6.08042 4.31736 4.90614 5.44434 4.03479C6.57133 3.16345 7.92316 2.63109 9.34167 2.5C8.51118 3.62356 8.11154 5.00787 8.21544 6.40118C8.31935 7.79448 8.91988 9.10422 9.90783 10.0922C10.8958 11.0801 12.2055 11.6807 13.5988 11.7846C14.9921 11.8885 16.3764 11.4888 17.5 10.6583Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg class="theme-toggle-icon theme-toggle-icon--sun" width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M10.5 14C12.433 14 14 12.433 14 10.5C14 8.567 12.433 7 10.5 7C8.567 7 7 8.567 7 10.5C7 12.433 8.567 14 10.5 14Z" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10.5 1.75V4.375" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10.5 16.625V19.25" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M3.6925 3.6925L5.5475 5.5475" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M15.4525 15.4525L17.3075 17.3075" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M1.75 10.5H4.375" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16.625 10.5H19.25" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M3.6925 17.3075L5.5475 15.4525" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M15.4525 5.5475L17.3075 3.6925" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-      <div class="nav-lang">
-        <a href="../" class="nav-lang-inactive" hreflang="en">EN</a>
-        <span class="nav-lang-divider">|</span>
-        <span class="nav-lang-active">JP</span>
-      </div>
-      <a href="/ja/contact/" class="cta-solid-button nav-cta-button">お問い合わせ</a>
-    </div>
-    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu-overlay">
-      <svg width="55" height="32" viewBox="0 0 55 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M20.4167 24C19.6343 24 19 23.3657 19 22.5833C19 21.8009 19.6343 21.1667 20.4167 21.1667H35.2546C36.037 21.1667 36.6712 21.8009 36.6712 22.5833C36.6712 23.3657 36.037 24 35.2546 24H20.4167ZM20.4167 16.9167C19.6343 16.9167 19 16.2824 19 15.5C19 14.7176 19.6343 14.0833 20.4167 14.0833H35.2546C36.037 14.0833 36.6712 14.7176 36.6712 15.5C36.6712 16.2824 36.037 16.9167 35.2546 16.9167H20.4167ZM20.4167 9.83333C19.6343 9.83333 19 9.19907 19 8.41667C19 7.63426 19.6343 7 20.4167 7H35.2546C36.037 7 36.6712 7.63426 36.6712 8.41667C36.6712 9.19907 36.037 9.83333 35.2546 9.83333H20.4167Z" fill="currentColor"/>
-      </svg>
-    </button>
+  <div class="site-header" data-site-header>
+    <header class="header">
+      <a class="logo" href="#top" aria-label="Raft ホーム">RAFT</a>
+      <nav class="nav-main" aria-label="メインナビゲーション">
+        <a class="nav-link" href="/ja/projects/">Projects</a>
+        <a class="nav-link" href="/ja/offerings/">Offerings</a>
+        <a class="nav-link" href="/ja/studio/">Studio</a>
+      </nav>
+      <div class="header__end"><a class="nav-link nav-cta" href="/ja/contact/">お問い合わせ</a><div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div></div>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+    </header>
+    <nav class="nav-mobile" id="mobile-nav" aria-label="モバイルナビゲーション" hidden>
+      <a class="nav-link" href="/ja/projects/">Projects</a>
+      <a class="nav-link" href="/ja/offerings/">Offerings</a>
+      <a class="nav-link" href="/ja/studio/">Studio</a>
+      <a class="nav-link" href="/ja/contact/">お問い合わせ</a>
+  
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div>
   </nav>
-
-  <!-- Mobile Menu Overlay -->
-  <div class="mobile-menu-overlay" id="mobile-menu-overlay">
-    <div class="mobile-menu-topbar">
-      <span class="mobile-menu-logo"><img src="../images/r-mark-dark.gif" width="50" height="50" alt="Raft Design" class="nav-logo-gif nav-logo-gif--dark">
-          <img src="../images/r-mark-light.gif" width="50" height="50" alt="Raft Design" class="nav-logo-gif nav-logo-gif--light"></span>
-      <div class="mobile-menu-controls">
-        <button class="theme-toggle" id="theme-toggle-mobile" type="button" aria-label="ライトモードに切り替え">
-          <svg class="theme-toggle-icon theme-toggle-icon--moon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M17.5 10.6583C17.3689 12.0768 16.8365 13.4287 15.9652 14.5557C15.0939 15.6826 13.9196 16.5382 12.5798 17.0221C11.2399 17.5061 9.78999 17.5984 8.39958 17.2884C7.00918 16.9784 5.73583 16.2788 4.72852 15.2715C3.72121 14.2642 3.02162 12.9908 2.71159 11.6004C2.40156 10.21 2.49393 8.76007 2.97788 7.42025C3.46184 6.08042 4.31736 4.90614 5.44434 4.03479C6.57133 3.16345 7.92316 2.63109 9.34167 2.5C8.51118 3.62356 8.11154 5.00787 8.21544 6.40118C8.31935 7.79448 8.91988 9.10422 9.90783 10.0922C10.8958 11.0801 12.2055 11.6807 13.5988 11.7846C14.9921 11.8885 16.3764 11.4888 17.5 10.6583Z" stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <svg class="theme-toggle-icon theme-toggle-icon--sun" width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M10.5 14C12.433 14 14 12.433 14 10.5C14 8.567 12.433 7 10.5 7C8.567 7 7 8.567 7 10.5C7 12.433 8.567 14 10.5 14Z" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10.5 1.75V4.375" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10.5 16.625V19.25" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M3.6925 3.6925L5.5475 5.5475" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15.4525 15.4525L17.3075 17.3075" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M1.75 10.5H4.375" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M16.625 10.5H19.25" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M3.6925 17.3075L5.5475 15.4525" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15.4525 5.5475L17.3075 3.6925" stroke="currentColor" stroke-width="1.83333" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-        <div class="nav-lang">
-          <a href="../" class="nav-lang-inactive" hreflang="en">EN</a>
-          <span class="nav-lang-divider">|</span>
-          <span class="nav-lang-active">JP</span>
-        </div>
-        <button class="mobile-menu-close" id="mobile-menu-close" type="button" aria-label="メニューを閉じる">
-          <svg width="17" height="16" viewBox="0 0 16.5332 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.268262 0.259611C0.440253 0.0933737 0.673395 0 0.916476 0C1.15956 0 1.3927 0.0933737 1.56469 0.259611L16.2412 14.4628C16.3313 14.5441 16.4036 14.6421 16.4538 14.751C16.5039 14.8599 16.5309 14.9774 16.533 15.0966C16.5352 15.2158 16.5125 15.3342 16.4664 15.4448C16.4203 15.5553 16.3516 15.6557 16.2645 15.74C16.1774 15.8243 16.0736 15.8907 15.9594 15.9354C15.8452 15.98 15.7229 16.002 15.5997 15.9999C15.4765 15.9978 15.3551 15.9717 15.2426 15.9232C15.13 15.8746 15.0288 15.8047 14.9448 15.7175L0.268262 1.51423C0.0964852 1.34779 0 1.12216 0 0.886921C0 0.651679 0.0964852 0.426056 0.268262 0.259611Z" fill="currentColor"/>
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2405 0.259611C16.4123 0.426056 16.5088 0.651679 16.5088 0.886921C16.5088 1.12216 16.4123 1.34779 16.2405 1.51423L1.564 15.7175C1.39011 15.8743 1.16012 15.9596 0.922484 15.9556C0.684845 15.9515 0.458111 15.8584 0.290049 15.6957C0.121987 15.5331 0.0257188 15.3136 0.021526 15.0837C0.0173331 14.8537 0.105543 14.6311 0.267572 14.4628L14.9441 0.259611C15.1161 0.0933737 15.3492 0 15.5923 0C15.8354 0 16.0685 0.0933737 16.2405 0.259611Z" fill="currentColor"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-    <nav class="mobile-menu-links">
-      <a href="/ja/work/" class="mobile-menu-link">Work</a>
-      <a href="/ja/services/" class="mobile-menu-link">Services</a>
-      <a href="/ja/about/" class="mobile-menu-link">About</a>
-      <a href="/ja/journal/" class="mobile-menu-link">Journal</a>
-      <a href="/ja/labs/" class="mobile-menu-link">Labs</a>
-    </nav>
-    <a href="/ja/contact/" class="cta-solid-button mobile-menu-cta">お問い合わせ</a>
   </div>
 
-  <main>
-    <!-- Logo + Intro Section -->
-    <section class="intro-section intro-section--video">
-      <video class="intro-bg-video intro-bg-video--dark" autoplay muted loop playsinline aria-hidden="true">
-        <source src="../images/current.mp4" type="video/mp4">
-      </video>
-      <video class="intro-bg-video intro-bg-video--light" autoplay muted loop playsinline aria-hidden="true">
-        <source src="../images/current-light.mp4" type="video/mp4">
-      </video>
-      <div class="intro-bg-scrim" aria-hidden="true"></div>
-      <div class="hero-lockup">
-        <div class="logo-block" id="logo-block" role="img" aria-label="Raft Design">
-          <div class="wordmark" id="wordmark">
-            <div class="wordmark-line wordmark-line--raft" id="line-raft"><span class="letter" aria-hidden="true">R</span><span class="letter" aria-hidden="true">A</span><span class="letter" aria-hidden="true">F</span><span class="letter" aria-hidden="true">T</span></div>
-            <div class="wordmark-line wordmark-line--studio" id="line-studio"><span class="letter" aria-hidden="true">D</span><span class="letter" aria-hidden="true">E</span><span class="letter" aria-hidden="true">S</span><span class="letter" aria-hidden="true">I</span><span class="letter" aria-hidden="true">G</span><span class="letter" aria-hidden="true">N</span></div>
-          </div>
-        </div>
-        <div class="hero-copy">
-          <h1 class="intro-heading">
-            <span class="headline-line headline-line--single">ブランドとUXデザインを、<br class="hero-break-desktop"><span class="ai-native-trigger" tabindex="0" aria-describedby="ai-native-panel"><span class="headline-highlight">次のかたちへ</span><span class="ai-native-mark"><img src="../images/asterisk.svg" alt="" class="ai-native-asterisk ai-native-asterisk--dark"><img src="../images/asterisk-light.svg" alt="" class="ai-native-asterisk ai-native-asterisk--light"></span></span>。</span>
-          </h1>
-          <div class="hero-tags hero-tags--subhead">
-            <p class="hero-subhead">Raftは、スタートアップや既存企業が、新しいテクノロジーを人から信頼されるブランドとプロダクトへと変えるお手伝いをします。AIでスピードを上げる。判断するのは、あくまで人です。</p>
-          </div>
-          <div class="hero-links">
-            <a href="/ja/work/" class="hero-link"><span class="hero-link-arrow" aria-hidden="true">→</span> 実績を見る</a>
-            <a href="/ja/services/" class="hero-link"><span class="hero-link-arrow" aria-hidden="true">→</span> サービスを見る</a>
-            <a href="/ja/about/" class="hero-link"><span class="hero-link-arrow" aria-hidden="true">→</span> Raftについて知る</a>
-          </div>
-          <span class="ai-native-panel" id="ai-native-panel" role="tooltip"><strong>次のかたちへ？</strong><br>その姿は、まだ誰にもわかりません。だからこそ、デザインする意味があります。Raftは、まだ形になりつつある未来を、ともにデザインします。まだ誰も航路を描いていない水域を進むために、筏があるように。</span>
-        </div>
-      </div>
-      <div class="client-logos" id="client-logos" role="group" aria-label="Clients">
-        <div class="client-logos-track">
-            <img class="client-logo" src="../images/client-chase.png" alt="Chase">
-            <img class="client-logo" src="../images/client-hitachi.png" alt="Hitachi">
-            <img class="client-logo" src="../images/client-redbull.png" alt="Red Bull">
-            <img class="client-logo" src="../images/client-kddi.png" alt="KDDI">
-            <img class="client-logo" src="../images/client-walmart.png" alt="Walmart">
-            <img class="client-logo" src="../images/client-mitsubishi.png" alt="Mitsubishi">
-            <img class="client-logo" src="../images/client-adobe.png" alt="Adobe">
-            <img class="client-logo" src="../images/client-yokogawa.png" alt="Yokogawa">
-            <img class="client-logo" src="../images/client-visa.png" alt="Visa">
-            <img class="client-logo" src="../images/client-jal.png" alt="Japan Airlines">
-            <img class="client-logo" src="../images/client-chanel.png" alt="Chanel">
-            <img class="client-logo" src="../images/client-mitsui.png" alt="Mitsui">
-            <img class="client-logo" src="../images/client-kraft.png" alt="Kraft">
-            <img class="client-logo" src="../images/client-tepco.png" alt="TEPCO">
-            <img class="client-logo" src="../images/client-fitbit.png" alt="Fitbit">
-            <div class="client-logos-set" aria-hidden="true">
-              <img class="client-logo" src="../images/client-chase.png" alt="">
-              <img class="client-logo" src="../images/client-hitachi.png" alt="">
-              <img class="client-logo" src="../images/client-redbull.png" alt="">
-              <img class="client-logo" src="../images/client-kddi.png" alt="">
-              <img class="client-logo" src="../images/client-walmart.png" alt="">
-              <img class="client-logo" src="../images/client-mitsubishi.png" alt="">
-              <img class="client-logo" src="../images/client-adobe.png" alt="">
-              <img class="client-logo" src="../images/client-yokogawa.png" alt="">
-              <img class="client-logo" src="../images/client-visa.png" alt="">
-              <img class="client-logo" src="../images/client-jal.png" alt="">
-              <img class="client-logo" src="../images/client-chanel.png" alt="">
-              <img class="client-logo" src="../images/client-mitsui.png" alt="">
-              <img class="client-logo" src="../images/client-kraft.png" alt="">
-              <img class="client-logo" src="../images/client-tepco.png" alt="">
-              <img class="client-logo" src="../images/client-fitbit.png" alt="">
-            </div>
-            <div class="client-logos-set" aria-hidden="true">
-              <img class="client-logo" src="../images/client-chase.png" alt="">
-              <img class="client-logo" src="../images/client-hitachi.png" alt="">
-              <img class="client-logo" src="../images/client-redbull.png" alt="">
-              <img class="client-logo" src="../images/client-kddi.png" alt="">
-              <img class="client-logo" src="../images/client-walmart.png" alt="">
-              <img class="client-logo" src="../images/client-mitsubishi.png" alt="">
-              <img class="client-logo" src="../images/client-adobe.png" alt="">
-              <img class="client-logo" src="../images/client-yokogawa.png" alt="">
-              <img class="client-logo" src="../images/client-visa.png" alt="">
-              <img class="client-logo" src="../images/client-jal.png" alt="">
-              <img class="client-logo" src="../images/client-chanel.png" alt="">
-              <img class="client-logo" src="../images/client-mitsui.png" alt="">
-              <img class="client-logo" src="../images/client-kraft.png" alt="">
-              <img class="client-logo" src="../images/client-tepco.png" alt="">
-              <img class="client-logo" src="../images/client-fitbit.png" alt="">
-            </div>
-          </div>
-        </div>
-    </section>
+  <!-- Hero -->
+  <section data-bg="#ffffff" data-fg="#171916">
+    <div class="header-spacer" aria-hidden="true"></div>
 
-    <section id="approach" class="approach-section">
-      <h2 class="section-label fade-in">Approach</h2>
-      <div class="approach-content">
-        <div class="approach-left">
-          <div class="approach-text fade-in">
-            <p class="approach-heading">つくる価値のあるものを、見極める。</p>
-            <p class="approach-body">いまや、ほとんどのものはつくれます。本当に難しいのは、顧客とビジネスにとって何が大切かを見極めることです。強いブランドでも、わかりにくいプロダクトを補うことはできません。だからこそ、Raftはブランド、プロダクト、戦略を切り離さずに考えます。早い段階でプロトタイプをつくり、デザインから実装までチームに伴走します。</p>
-            <a href="/ja/about/" class="scan-cta"><span class="scan-cta-arrow">→</span> Raftについて詳しく見る</a>
-          </div>
-          <div class="approach-stats fade-in">
-            <div class="approach-stat">
-              <p class="stat-number">5.8億+</p>
-              <p class="stat-description">創業者のデザインが届いた、Walmartの月間訪問者数</p>
-            </div>
-            <div class="approach-stat">
-              <p class="stat-number">2X</p>
-              <p class="stat-description">創業者が関わり、2倍に伸びたAdobe ExpressのMAU</p>
-            </div>
-          </div>
-        </div>
-        <div class="approach-badge fade-in" aria-hidden="true">
-          <div class="approach-badge-viewport">
-            <div class="approach-marquee">
-              <img class="approach-marquee-item approach-marquee-item--1" src="../images/thesis-marquee-1.svg" alt="">
-              <img class="approach-marquee-item approach-marquee-item--2" src="../images/thesis-marquee-2.svg" alt="">
-              <img class="approach-marquee-item approach-marquee-item--3" src="../images/thesis-marquee-3.svg" alt="">
-            </div>
-            <img class="approach-girl2" src="../images/thesis-girl2.svg" alt="">
-            <img class="approach-girl" src="../images/thesis-girl.svg" alt="">
-            <img class="approach-oddball" src="../images/thesis-oddball.svg" alt="">
-          </div>
-          <img class="approach-laptop" src="../images/thesis-laptop.svg" alt="">
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="work" class="work-section">
-      <h2 class="featured-work-label fade-in">Featured Work</h2>
-
-      <div class="featured-work-grid">
-        <a href="/ja/work/legalon/" class="featured-work-card fade-in">
-          <div class="featured-work-image">
-            <img src="../images/legalon-4.webp" width="1600" height="1200" alt="ブラウザウィンドウに表示されたLegalOnのAIプロダクトダッシュボード。契約レビューや案件のステータス、稼働状況のグラフなどが表示されている。" loading="eager">
-          </div>
-          <div class="featured-work-info">
-            <p class="featured-work-title">LegalOn</p>
-            <p class="featured-work-subtitle">グローバルブランディングプラットフォーム</p>
-            <div class="featured-work-tags">
-              <span class="featured-work-tag"><span class="featured-work-tag-label">ブランディング</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">デザイン</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">戦略</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">グローバル</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/ja/work/walmart/" class="featured-work-card fade-in">
-          <div class="featured-work-image">
-            <img src="../images/walmart-1.webp" width="1600" height="1200" alt="部屋をARでスキャンする画面、ストリーミングとゲーミングのニーズを踏まえた会話形式の検索結果、テレビを並べて比較するARモードを示す3枚のモバイル画面。" loading="eager">
-          </div>
-          <div class="featured-work-info">
-            <p class="featured-work-title">Walmart</p>
-            <p class="featured-work-subtitle">AIファースト・ショッピング体験</p>
-            <div class="featured-work-tags">
-              <span class="featured-work-tag"><span class="featured-work-tag-label">デザイン</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">戦略</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">AIプロダクト</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/ja/work/adobe-express-photos/" class="featured-work-card fade-in">
-          <div class="featured-work-image">
-            <img src="../images/harmony-hero.jpg" width="5184" height="3456" alt="湖畔に立つ赤毛の女性のポートレート写真。AdobeのAI画像編集アプリのデモに使われたサンプル写真。" loading="lazy">
-          </div>
-          <div class="featured-work-info">
-            <p class="featured-work-title">Adobe Express Photos</p>
-            <p class="featured-work-subtitle">0→1のAIプロダクトデザイン</p>
-            <div class="featured-work-tags">
-              <span class="featured-work-tag"><span class="featured-work-tag-label">デザイン</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">戦略</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">AIプロダクト</span></span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/ja/work/fitbit/" class="featured-work-card fade-in">
-          <div class="featured-work-image">
-            <img src="../images/fitbit-app-1.webp" width="2000" height="1481" alt="縄跳びをするランナーの写真に「Tap to explore」の表示が重なる、Fitbitの店頭タッチスクリーンの待機画面。" loading="lazy">
-          </div>
-          <div class="featured-work-info">
-            <p class="featured-work-title">Fitbit</p>
-            <p class="featured-work-subtitle">インタラクティブな店頭体験</p>
-            <div class="featured-work-tags">
-              <span class="featured-work-tag"><span class="featured-work-tag-label">デザイン</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">戦略</span></span>
-              <span class="featured-work-tag"><span class="featured-work-tag-label">リテール</span></span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="work-section-footer fade-in">
-        <a href="/ja/work/" class="scan-cta scan-cta--wide view-work-cta"><span class="scan-cta-arrow">→</span> すべての実績を見る</a>
-      </div>
-
-    </section>
-
-    <!-- Raft message panel (JA of the EN home panel); see dither-banner.js -->
-    <section class="raft-message" aria-label="Raft Design の考え方">
-      <div data-dither data-light-front="--text-accent" data-shape="simplex" data-type="8x8" data-size="2.5" data-scale="1.29" data-speed="1" data-frame="2864630.595" data-messages='["変化のための、ものづくり。", "船ではなく、いかだ。", "あえて、小さく。", "大切なものを、つくる。", "海図のない流れへ。"]' aria-hidden="true"></div>
-      <p class="raft-message-text">変化のための、ものづくり。</p>
-    </section>
-
-    <!-- AI Systems Panel -->
-    <section id="engage" class="ai-systems-section">
-      <p class="section-label fade-in">Offerings</p>
-      <div class="ai-systems-content ai-systems-content--split fade-in">
-        <div class="ai-systems-left">
-          <div class="ai-systems-text">
-            <span class="project-section-label" style="color:var(--text-accent);margin-bottom:0;font-size:17px;font-weight:900;letter-spacing:0.52px">デザイン基盤構築スプリント</span>
-            <h2 class="ai-systems-heading">専任の採用を待たずに、経験豊富なデザインリーダーを。</h2>
-            <p class="ai-systems-body">Raftは30日で、戦略、ブランド、プロダクト体験、デザイン基盤を一つの方向に揃えます。顧客に価値が伝わり、信頼され、確信を持って選ばれるために。</p>
-            <a class="scan-cta" href="/ja/design-foundation/"><span class="scan-cta-arrow">→</span> デザイン基盤構築スプリントを見る</a>
-          </div>
-          <div class="ai-systems-text">
-            <span class="project-section-label" style="color:var(--text-accent);margin-bottom:0;font-size:17px;font-weight:900;letter-spacing:0.52px">AI対応デザインシステム</span>
-            <h2 class="ai-systems-heading">チームもAIも使えるデザインシステムを。</h2>
-            <p class="ai-systems-body">ブランドルール、言葉づかい、コンポーネント、テンプレート、DESIGN.mdを、チームとAIが共通で参照できる基盤にまとめます。制作をより速く、仕上がりをより一貫したものにします。</p>
-            <a class="scan-cta" href="/ja/design-system/"><span class="scan-cta-arrow">→</span> AI対応デザインシステムを見る</a>
-          </div>
-        </div>
-        <img class="ai-systems-badge" src="../images/anime-6.gif" alt="" aria-hidden="true">
-      </div>
-    </section>
-
-    <!-- Journal Carousel Section (generated by build-journal.js — do not hand-edit between markers) -->
-    <!-- JOURNAL_CAROUSEL:START -->
-    <section id="journal" class="journal-carousel-section">
-      <div class="journal-carousel-header">
-        <span class="journal-carousel-badge fade-in">JOURNAL</span>
-        <div class="journal-carousel-controls fade-in">
-          <a href="/ja/journal/" class="journal-carousel-viewall">すべての記事を見る →</a>
-          <div class="journal-carousel-arrows">
-            <button type="button" class="journal-carousel-arrow" data-carousel-prev aria-label="前の記事へ">←</button>
-            <button type="button" class="journal-carousel-arrow" data-carousel-next aria-label="次の記事へ">→</button>
-          </div>
-        </div>
-      </div>
-      <div class="journal-carousel-track" data-carousel-track>
-          <a href="/ja/journal/i-built-a-version-of-my-website-for-machines/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/hero-ai-page.jpg" width="1920" height="648" alt="ターミナル風のRaft Designホームページ。「人間ではなく、機械のためのサイトをつくってみた。そこで学んだこと」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">人間ではなく、機械のためのサイトをつくってみた。そこで学んだこと</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/stop-adding-ai-to-the-design-process/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/article-img-stop-adding-ai.jpg" width="1920" height="1280" alt="カフェでノートパソコンに向かって作業する男性。「AIをデザインプロセスに追加するのはやめよう。再設計しよう。」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">AIをデザインプロセスに追加するのはやめよう。再設計しよう。</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/why-i-built-a-raft-not-a-ship/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/raft-story-image.jpg" width="2880" height="972" alt="波立つモノクロの水面に「RAFT DESIGN」のロゴカードが重なる、「船ではなく、いかだをつくった理由」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">船ではなく、いかだをつくった理由</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/ai-native-designer-phase-one/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/article-img-ai-native-designer-was-phase-1.webp" width="1200" height="628" alt="忙しく行き交う人々の中、3人だけが立ち止まって向き合い会話している俯瞰写真。「AIネイティブ・デザイナーは、フェーズ1にすぎなかった」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">AIネイティブ・デザイナーは、フェーズ1にすぎなかった</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/how-i-use-ai/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/article-img-how-i-use-ai.webp" width="1456" height="756" alt="生成AIで画像を作り出す様子を描いたイラスト。「私のAIの使い方」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">私のAIの使い方</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/designing-for-awareness-how-multimodal/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/article-img-Designing-for-Awareness.png" width="1017" height="584" alt="中央の光る点に向かって色とりどりの線が集まる抽象グラフィック。「状況認識のためのデザイン」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">状況認識のためのデザイン：マルチモーダルAIがインタラクションの未来を変える</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-          <a href="/ja/journal/stop-treating-ai-like-cheating-on-your-homework/" class="journal-carousel-card">
-            <div class="journal-carousel-card-image-wrap">
-              <img class="journal-carousel-card-image" src="../images/article-img-stop-treating-ai.webp" width="1456" height="819" alt="赤い背景に鉛筆のイラスト。「AIを宿題のカンニングのように扱うのはやめよう」の記事サムネイル。" loading="lazy">
-            </div>
-            <div class="journal-carousel-card-body">
-              <p class="journal-carousel-card-title">AIを宿題のカンニングのように扱うのはやめよう：AIネイティブなデザインチームのためのプレイブック</p>
-              <p class="journal-carousel-card-link">→ 記事を読む</p>
-            </div>
-          </a>
-      </div>
-    </section>
-    <!-- JOURNAL_CAROUSEL:END -->
-
-    <!-- Studio Section -->
-    <section id="scan-banner" class="scan-banner-section">
-      <div class="scan-banner-box">
-        <div class="scan-banner-text">
-          <h2 class="scan-banner-heading">Design Intelligence Engine</h2>
-          <p class="scan-banner-body">サイトのデザインと構築の質、気になりませんか。LLMや検索に正しく読み取られているか。私たちの診断ツールがサイトをスキャンし、本当のスコアをお届けします。</p>
-        </div>
-        <div class="scan-banner-cta-wrap">
-          <button class="scan-cta scan-cta--wide" id="scan-banner-cta-btn" type="button"><span class="scan-cta-arrow">→</span> サイトを診断する</button>
-        </div>
-      </div>
-      <div class="scan-banner-dither" data-dither-banner data-light-front="--text-accent" aria-hidden="true"></div>
-    </section>
-
-    <!-- FAQs Section -->
-    <section id="faqs" class="faq-section">
-      <h2 class="section-label fade-in">よくある質問</h2>
-      <div class="faq-list fade-in" id="home-faq">
-        <div class="faq-row">
-          <button class="faq-toggle" type="button">
-            <span class="faq-question">Raft Designとは?</span>
-            <span class="faq-arrow">→</span>
-          </button>
-          <div class="faq-panel">
-            <p class="faq-answer">Raft Designは、米国と日本でブランド、プロダクト、デジタル体験に取り組むAIネイティブなスタジオです。Adobe、Walmart、LegalOnでの25年以上の経験に基づき、私たちは手を動かしながら素早く動き、変化を避けるのではなく共に進みます。</p>
-          </div>
-        </div>
-        <div class="faq-row">
-          <button class="faq-toggle" type="button">
-            <span class="faq-question">「AIネイティブなスタジオ」とはどういう意味ですか?</span>
-            <span class="faq-arrow">→</span>
-          </button>
-          <div class="faq-panel">
-            <p class="faq-answer">これは、AIが仕事の対象であるだけでなく、仕事の作り方そのものの一部であることを意味します。戦略は言語モデルとの対話の中で形づくられ、デザインとプロトタイプは同時に進み、デザインとエンジニアリングの間によくある引き継ぎなしに、動くソフトウェアが作られます。その結果、従来のスタジオでは実現できない速度で、経験豊富なデザインの判断力を届けます。</p>
-          </div>
-        </div>
-        <div class="faq-row">
-          <button class="faq-toggle" type="button">
-            <span class="faq-question">Raft Designは日本語に対応していますか?</span>
-            <span class="faq-arrow">→</span>
-          </button>
-          <div class="faq-panel">
-            <p class="faq-answer">はい。私たちは日本語と英語の両方でネイティブに対応し、両市場でデザインリーダーシップを発揮しています。創業者は日本で10年以上、日本語で、幅広いクライアントとプロジェクトに携わってきました。このサイトも完全にバイリンガルです。海外展開を目指す日本企業や、日本市場に参入するグローバルブランドに対しては、単に翻訳するのではなく、新しい市場に合わせて意味を再構築します。これこそが、より難しく、より重要な仕事です。</p>
-          </div>
-        </div>
-        <div class="faq-row">
-          <button class="faq-toggle" type="button">
-            <span class="faq-question">Raft Designはデザインだけでなく、実装も行いますか?</span>
-            <span class="faq-arrow">→</span>
-          </button>
-          <div class="faq-panel">
-            <p class="faq-answer">その両方です。多くのスタジオは、静的なデザインを誰かに引き渡して終わりです。私たちは、Claude Code、Cursor、V0などのツールを使い、実際に動作するソフトウェアまで作り上げます。プロトタイプは本物のように動作し、テストやデモが可能です。実装は任せきりにするのではなく、私たち自身が方向づけます。</p>
-          </div>
-        </div>
-        <div class="faq-row">
-          <button class="faq-toggle" type="button">
-            <span class="faq-question">プロジェクトはどのように進みますか?</span>
-            <span class="faq-arrow">→</span>
-          </button>
-          <div class="faq-panel">
-            <p class="faq-answer">チームのニーズに応じて、3つの関わり方があります。従来のスタジオのように、ブランドやプロダクトのデザインからリリースまでプロジェクトを担うこと。チームが拡大し、経験豊富な方向性を必要とするタイミングで、フラクショナルなデザインリーダーシップとして加わること。そして、自社のデザイン実践をAIネイティブにしたいチームへのコンサルティングです。関わり方は、短期の診断スプリントから継続的なパートナーシップまで幅広くあります。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Connect CTA (Figma node 612:4098) — replaces the earlier
-         "ご相談ください。" panel. The contact form itself
-         (id="contact-modal-btn") stays in the DOM, hidden, so Ishmael's
-         chat escalation and the ?contact=open deep link still work; it's
-         just no longer offered as a second visible button here. -->
-    <section id="contact" class="connect-cta-sunken fade-in">
-      <p class="connect-cta-sunken-heading"><span class="emphasis">Raft</span>のスピードで、次のプロジェクトへ。</p>
-      <button class="cta-solid-button connect-cta-solid open-calendly-modal" type="button">相談を予約する <span class="connect-cta-solid-arrow">→</span></button>
-      <a href="/assets/raft-design-overview-ja.pdf" download class="connect-cta-download"><span class="connect-cta-download-arrow">→</span> Raftの概要資料をダウンロード（PDF）</a>
-      <button id="contact-modal-btn" type="button" style="display:none" aria-hidden="true" tabindex="-1"></button>
-    </section>
-  </main>
-
-  <!-- Design Intelligence Tool Modal -->
-  <div class="scan-modal-overlay" id="scan-modal-overlay">
-    <button class="scan-modal-close" id="scan-modal-close" type="button" aria-label="閉じる">&times;</button>
-    <div class="scan-modal">
-      <iframe class="scan-modal-iframe" id="scan-modal-iframe" title="Design Intelligence Engine" loading="lazy"></iframe>
-    </div>
-  </div>
-
-  <!-- Contact Modal -->
-  <div class="contact-modal-overlay" id="contact-modal-overlay">
-    <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-headline">
-      <div class="contact-modal-header">
-        <div class="contact-modal-header-text">
-          <p class="section-label">Contact</p>
-          <h2 class="contact-modal-headline" id="contact-modal-headline">プロジェクトの可能性を、一緒に探りましょう。</h2>
-        </div>
-        <button class="contact-modal-close" id="contact-modal-close" type="button" aria-label="閉じる">
-          <svg width="14" height="14" viewBox="0 0 16.5332 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.268262 0.259611C0.440253 0.0933737 0.673395 0 0.916476 0C1.15956 0 1.3927 0.0933737 1.56469 0.259611L16.2412 14.4628C16.3313 14.5441 16.4036 14.6421 16.4538 14.751C16.5039 14.8599 16.5309 14.9774 16.533 15.0966C16.5352 15.2158 16.5125 15.3342 16.4664 15.4448C16.4203 15.5553 16.3516 15.6557 16.2645 15.74C16.1774 15.8243 16.0736 15.8907 15.9594 15.9354C15.8452 15.98 15.7229 16.002 15.5997 15.9999C15.4765 15.9978 15.3551 15.9717 15.2426 15.9232C15.13 15.8746 15.0288 15.8047 14.9448 15.7175L0.268262 1.51423C0.0964852 1.34779 0 1.12216 0 0.886921C0 0.651679 0.0964852 0.426056 0.268262 0.259611Z" fill="currentColor"/>
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2405 0.259611C16.4123 0.426056 16.5088 0.651679 16.5088 0.886921C16.5088 1.12216 16.4123 1.34779 16.2405 1.51423L1.564 15.7175C1.39011 15.8743 1.16012 15.9596 0.922484 15.9556C0.684845 15.9515 0.458111 15.8584 0.290049 15.6957C0.121987 15.5331 0.0257188 15.3136 0.021526 15.0837C0.0173331 14.8537 0.105543 14.6311 0.267572 14.4628L14.9441 0.259611C15.1161 0.0933737 15.3492 0 15.5923 0C15.8354 0 16.0685 0.0933737 16.2405 0.259611Z" fill="currentColor"/>
-          </svg>
-        </button>
-      </div>
-      <div class="contact-modal-body">
-        <div data-fs-success class="contact-modal-success" aria-live="polite">
-          <p>送信ありがとうございます。追ってご連絡します。</p>
-        </div>
-        <div data-fs-error class="contact-modal-error-banner" aria-live="polite">
-          <p>送信に失敗しました。もう一度お試しいただくか、<a href="mailto:hello@raftdesign.studio">hello@raftdesign.studio</a> までご連絡ください。</p>
-        </div>
-        <form id="contact-modal-form" class="contact-modal-form">
-          <div class="contact-modal-field">
-            <label for="contact-name">お名前</label>
-            <input type="text" id="contact-name" name="name" data-fs-field required placeholder="お名前を入力">
-            <span data-fs-error="name" class="contact-modal-field-error"></span>
-          </div>
-          <div class="contact-modal-field">
-            <label for="contact-email">メールアドレス</label>
-            <input type="email" id="contact-email" name="email" data-fs-field required placeholder="you@company.com">
-            <span data-fs-error="email" class="contact-modal-field-error"></span>
-          </div>
-          <div class="contact-modal-field">
-            <label for="contact-message">メッセージ</label>
-            <textarea id="contact-message" name="message" data-fs-field required placeholder="プロジェクトについて教えてください"></textarea>
-            <span data-fs-error="message" class="contact-modal-field-error"></span>
-          </div>
-          <input type="hidden" name="_language" value="ja">
-          <input type="hidden" name="_subject" value="New inquiry from raftdesign.studio">
-          <div class="contact-modal-submit-row">
-            <button type="submit" class="scan-cta contact-modal-submit" data-fs-submit-btn><span class="scan-cta-arrow">→</span> 送信する</button>
-          </div>
-        </form>
+    <div class="hero">
+      <p class="hero__tagline">成長するビジネスのための、ブランド、ウェブサイト、アプリ。</p>
+      <div class="hero__text" style="min-width:0">
+        <h1 class="t-display">ブランドローンチ<br>スタジオ</h1>
       </div>
     </div>
-  </div>
+
+    <div class="reel" id="reel" data-reel data-nav-fg="#edf0d5">
+      <div class="reel__frame">
+        <video class="reel__video" src="/images/Showreel-Raft-short.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" data-reel-video></video>
+        <button class="reel__launch" type="button" aria-label="ショーリールを再生" data-showreel-open></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about" data-bg="#d7df58" data-fg="#171916">
+    <h2 class="about__giant">raft</h2>
+    <div class="about__grid">
+      <p class="about__intro">ロサンゼルス創業。<br>2011年からブランドを立ち上げています。</p>
+      <div class="about__copy">
+        <p class="t-statement">Raftは、25年のデザインリーダーシップに支えられた、創業者主導のブランドローンチスタジオです。成長する企業に、戦略、デザイン、開発を提供してきました。</p>
+        <p class="t-statement">プロジェクトごとに最適な専門家を迎え、チームは小さく保ちます。お会いする人が、実際に手を動かす人です。デジタルファーストのブランド、プロダクト、ビジネスの立ち上げと成長を支えてきました。あらゆる判断は、密な協働から生まれます。</p>
+        <a class="action about__more" href="/ja/studio/">Raftについて詳しく見る <span class="icon icon--arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected projects -->
+  <section class="section work" id="work" data-bg="#f4f4f4" data-fg="#171916">
+    <div class="split work__head">
+      <p class="t-label-lg" style="line-height:1.4">01 / 注目のプロジェクト</p>
+      <h2 class="t-h2-lg">アイデアからローンチまで、ブランドを導いてきました。</h2>
+    </div>
+
+    <div class="work__grid">
+      <article class="project-card">
+        <a class="project-card__media card-ratio-1" href="/ja/projects/walmart/" aria-label="Walmartを見る：AIファースト・ショッピング体験">
+          <img src="/images/walmart-1.webp" width="1600" height="1200" alt="WalmartのAIショッピング体験を示す3つのスマートフォン画面。ARによる部屋のスキャン、対話型の検索結果、ARでのテレビ比較。" loading="lazy">
+        </a>
+        <div class="project-card__head"><h3 class="project-card__title"><a href="/ja/projects/walmart/">Walmart</a></h3><span class="project-card__index">01</span></div>
+        <p class="project-card__type">デザイン、戦略、AIプロダクト</p>
+      </article>
+
+      <article class="project-card">
+        <a class="project-card__media card-ratio-2" href="/ja/projects/adobe-express-photos/" aria-label="Adobe Express Photosを見る：0→1のAIプロダクトデザイン">
+          <img src="/images/harmony-hero-v2.jpg" width="2000" height="1333" alt="AdobeのAI搭載デスクトップ画像編集ツール、Adobe Express Photosで編集した女性のポートレート。" loading="lazy">
+        </a>
+        <div class="project-card__head"><h3 class="project-card__title"><a href="/ja/projects/adobe-express-photos/">Adobe Express Photos</a></h3><span class="project-card__index">02</span></div>
+        <p class="project-card__type">デザイン、戦略、AIプロダクト</p>
+      </article>
+
+      <article class="project-card project-card--wide">
+        <a class="project-card__media card-ratio-wide" data-nav-blend href="/ja/projects/legalon/" aria-label="LegalOnのプロジェクトを見る">
+          <img src="/images/legalon.jpg" width="1928" height="1084" alt="深い紫の背景に、大きな白とオレンジのタイポグラフィをあしらったLegalOnのブランドアートワーク" loading="lazy">
+        </a>
+        <div class="project-card__head"><h3 class="project-card__title"><a href="/ja/projects/legalon/">LegalOn</a></h3><span class="project-card__index">03</span></div>
+        <p class="project-card__type">ブランド開発、ウェブサイト</p>
+      </article>
+    </div>
+
+    <div class="work__all"><a class="action" href="/ja/projects/">すべてのプロジェクト <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+
+    <div class="work__note">
+      <div class="split">
+        <p class="t-label-lg" style="line-height:1.4">あらゆる角度から考え抜きます。</p>
+        <div class="work__note-copy">
+          <p class="t-lead">ブランド、ウェブサイト、アプリを一つのシステムとして設計します。お客様が触れるものすべてが、同じビジネスとして感じられるように。経験豊富な人が担当し、スコープも価格も明確です。</p>
+          <a class="action" href="#services">つくり方を見る <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients + offerings -->
+  <section class="section offer" data-bg="#b488f1" data-fg="#171916">
+    <p class="t-eyebrow">これまでのクライアント</p>
+    <div class="clients">
+      <span class="client"><img src="/images/Walmart.svg" alt="Walmart" style="--w:128px" loading="lazy"></span>
+      <span class="client"><img src="/images/Trident.svg" alt="Trident" style="--w:142px" loading="lazy"></span>
+      <span class="client"><img src="/images/YLOH.svg" alt="YLOH" style="--w:104px" loading="lazy"></span>
+      <span class="client"><img src="/images/Red_bulL.svg" alt="Red Bull" style="--w:110px" loading="lazy"></span>
+      <span class="client"><img src="/images/HitachI.svg" alt="Hitachi" style="--w:128px" loading="lazy"></span>
+      <span class="client"><img src="/images/LEGALON.svg" alt="LegalOn" style="--w:128px" loading="lazy"></span>
+      <span class="client"><img src="/images/FITBIT.svg" alt="Fitbit" style="--w:104px" loading="lazy"></span>
+      <span class="client"><img src="/images/Adobe.svg" alt="Adobe" style="--w:100px" loading="lazy"></span>
+    </div>
+
+    <div id="services">
+      <p class="t-label-lg offer__index" style="line-height:1">02 / サービス</p>
+      <div class="offer__grid">
+        <div class="offer__copy">
+          <h2 class="t-h2-md">成長するビジネスのために、ブランド、ウェブサイト、アプリをデザインします。</h2>
+          <p class="t-body-lg">新しいブランドを立ち上げる。既存のブランドを磨く。経験豊富なデザインの支援を、いつでも頼れる状態にする。どのサービスも、スコープと価格が明確です。</p>
+          <a class="action" href="#contact">最適なサービスを見つける <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        </div>
+        <div class="accordion" data-accordion>
+          <div class="accordion__item">
+            <button class="accordion__button" type="button" aria-expanded="true" aria-controls="offer-1"><span class="accordion__num">01</span><span class="accordion__title">ブランドを立ち上げる</span><span class="icon icon--plus" aria-hidden="true"></span></button>
+            <p class="accordion__panel" id="offer-1">戦略、ネーミング、ビジュアルアイデンティティ、そしてデジタル上の拠点。確かな立ち上げのための土台をつくります。</p>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__button" type="button" aria-expanded="false" aria-controls="offer-2"><span class="accordion__num">02</span><span class="accordion__title">ブランドを磨く</span><span class="icon icon--plus" aria-hidden="true"></span></button>
+            <p class="accordion__panel" id="offer-2" hidden>既存のブランド、ウェブサイト、プロダクトに、明快さと一貫性をもたらします。</p>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__button" type="button" aria-expanded="false" aria-controls="offer-3"><span class="accordion__num">03</span><span class="accordion__title">走り続ける</span><span class="icon icon--plus" aria-hidden="true"></span></button>
+            <p class="accordion__panel" id="offer-3" hidden>経験豊富なデザインの支援を、必要なときに。ビジネスとともに成長する、距離の近いクリエイティブパートナーシップです。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Press + quote -->
+  <section class="section press" id="press" data-bg="#111210" data-fg="#f4f3ed">
+    <div class="split ruled press__head">
+      <p class="t-label-lg" style="line-height:1.4">スタジオからのエッセイと、ローンチのお知らせ。</p>
+      <h2 class="t-h2-xl">アイデアと<br>ローンチ。</h2>
+    </div>
+    <div class="press__arrows">
+      <button class="press__arrow" type="button" aria-label="前の記事" data-press-prev><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5L8 14l9 9"/></svg></button>
+      <button class="press__arrow" type="button" aria-label="次の記事" data-press-next><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l9 9-9 9"/></svg></button>
+    </div>
+    <div class="press__track" data-press-track tabindex="0" aria-label="最新の記事">
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/why-i-built-a-raft-not-a-ship/">
+            <img class="press-slide__img" src="/images/why-build-raft.jpg" alt="" loading="lazy">
+            <h3 class="press-card__title">船ではなく、いかだをつくった理由</h3>
+          </a>
+        </article>
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/stop-adding-ai-to-the-design-process/">
+            <img class="press-slide__img" src="/images/article-img-stop-adding-ai.jpg" alt="" loading="lazy">
+            <h3 class="press-card__title">AIをデザインプロセスに追加するのはやめよう。再設計しよう。</h3>
+          </a>
+        </article>
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/ai-native-designer-phase-one/">
+            <img class="press-slide__img" src="/images/article-img-ai-native-designer-was-phase-1.webp" alt="" loading="lazy">
+            <h3 class="press-card__title">AIネイティブ・デザイナーは、フェーズ1にすぎなかった</h3>
+          </a>
+        </article>
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/how-i-use-ai/">
+            <img class="press-slide__img" src="/images/article-img-how-i-use-ai.webp" alt="" loading="lazy">
+            <h3 class="press-card__title">私のAIの使い方</h3>
+          </a>
+        </article>
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/designing-for-awareness-how-multimodal/">
+            <img class="press-slide__img" src="/images/article-img-Designing-for-Awareness.png" alt="" loading="lazy">
+            <h3 class="press-card__title">状況認識のためのデザイン：マルチモーダルAIがインタラクションの未来を変える</h3>
+          </a>
+        </article>
+        <article class="press-slide">
+          <a class="press-slide__link" href="/ja/journal/stop-treating-ai-like-cheating-on-your-homework/">
+            <img class="press-slide__img" src="/images/article-img-stop-treating-ai.webp" alt="" loading="lazy">
+            <h3 class="press-card__title">AIを宿題のカンニングのように扱うのはやめよう：AIネイティブなデザインチームのためのプレイブック</h3>
+          </a>
+        </article>
+    </div>
+    <div class="work__all"><a class="action" href="/ja/news/">すべての記事を見る <span class="icon icon--arrow" aria-hidden="true"></span></a></div>
+    <div class="split ruled quote">
+      <p class="t-label-lg" style="line-height:1.4">お客様の声</p>
+      <figure>
+        <blockquote class="serif serif--italic">「Raftは、市場をまたいで機能し、成長しても揺らがない、明確なアイデンティティを私たちのブランドに与えてくれました。」</blockquote>
+        <figcaption>— Rin Yano<br>チーフデザインオフィサー、LegalOn</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-content fade-in">
-      <div class="footer-logo">
-        <p class="footer-mark-raft">RAFT</p>
-        <p class="footer-mark-design">DESIGN</p>
-      </div>
-      <div class="footer-text">
-        <div class="footer-column">
-          <div class="footer-group">
-            <p class="footer-heading">所在地</p>
-            <a href="https://www.google.com/maps/search/?api=1&query=Hollywood%2C+Los+Angeles%2C+CA+90068" target="_blank" rel="noopener noreferrer" class="footer-link-block">
-              <p>Hollywood</p>
-              <p>Los Angeles, CA 90068</p>
-            </a>
-          </div>
-          <div class="footer-group">
-            <p class="footer-heading">連絡先</p>
-            <div class="footer-links">
-              <a href="tel:4153619584" class="footer-link">(415) 361-9584</a>
-              <a href="mailto:hello@raftdesign.studio" class="footer-link">hello@raftdesign.studio</a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-column">
-          <div class="footer-group">
-            <p class="footer-heading">ソーシャル</p>
-            <div class="footer-links">
-              <a href="https://www.linkedin.com/company/raftdesignstudio/" class="footer-link" rel="me noopener noreferrer" target="_blank">LinkedIn</a>
-              <a href="https://x.com/raftdesignco" class="footer-link" rel="me noopener noreferrer" target="_blank">Twitter</a>
-              <a href="https://www.instagram.com/raftdesignstudio" class="footer-link" rel="me noopener noreferrer" target="_blank">Instagram</a>
-              <a href="https://note.com/raftdesign" class="footer-link" rel="me noopener noreferrer" target="_blank">Note</a>
-              <a href="https://upstreamjournal.substack.com/" class="footer-link" rel="me noopener noreferrer" target="_blank">Substack</a>
-            </div>
-          </div>
-        </div>
+  <footer class="section footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
+    <div class="ruled footer__cta">
+      <p class="t-label-lg" style="line-height:1.4">お考えのことがあれば。</p>
+      <h2 class="t-h2-cta">あなたのビジネスを、<br>聞かせてください。</h2>
+      <div class="footer__actions">
+        <span class="action action__lead" style="color:var(--muted)">お気軽にどうぞ。</span>
+        <a class="action" href="mailto:hello@raftdesign.studio">はじめる <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        <span class="action" style="color:var(--muted)">または</span>
+        <a class="action" href="https://calendly.com/raftdesignstudio/30min" target="_blank" rel="noopener">相談を予約する <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>
     </div>
-    <p class="footer-colophon">手で設計し、AIで実装。<span class="blink-cursor">|</span>
-      <span class="footer-llm-icons">
-        <svg class="footer-llm-icon" width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Anthropic" role="img">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M4.12038 13.9606L8.25037 11.6445L8.32037 11.4433L8.25037 11.3312H8.05L7.35875 11.2893L4.998 11.2254L2.95137 11.1405L0.968625 11.0337L0.469 10.9279L0 10.311L0.048125 10.003L0.468125 9.72213L1.06837 9.77462L2.39837 9.86475L4.39163 10.003L5.83713 10.0879L7.98 10.311H8.32037L8.3685 10.1736L8.25125 10.0879L8.16112 10.003L6.09787 8.6065L3.86487 7.1295L2.69588 6.279L2.06238 5.84937L1.74388 5.44513L1.60563 4.56313L2.17962 3.93138L2.9505 3.98387L3.14737 4.03725L3.92875 4.6375L5.59825 5.929L7.77787 7.53288L8.09725 7.79888L8.22413 7.70875L8.24075 7.64488L8.09725 7.40513L6.91163 5.26488L5.64638 3.08612L5.08288 2.18312L4.93412 1.6415C4.87745 1.43347 4.84688 1.2192 4.84312 1.00362L5.49762 0.11725L5.859 0L6.7305 0.11725L7.098 0.43575L7.6405 1.673L8.51725 3.62337L9.87787 6.27463L10.2769 7.06038L10.4895 7.78838L10.5691 8.0115H10.7074V7.88375L10.8194 6.391L11.0268 4.55788L11.228 2.19975L11.298 1.53475L11.627 0.7385L12.2806 0.308L12.7916 0.553L13.2116 1.15238L13.153 1.54088L12.9028 3.1605L12.4136 5.70062L12.0951 7.39987H12.2806L12.4932 7.18813L13.3551 6.04537L14.8006 4.23937L15.4394 3.52188L16.1831 2.73088L16.6617 2.35375H17.5656L18.2306 3.34163L17.9331 4.36188L17.0021 5.5405L16.2312 6.53975L15.1252 8.02725L14.434 9.21725L14.4979 9.3135L14.6624 9.296L17.1614 8.76575L18.5115 8.52075L20.1224 8.24513L20.8512 8.58462L20.9309 8.93025L20.6439 9.63637L18.921 10.0616L16.9006 10.4659L13.8915 11.1773L13.8547 11.2035L13.8976 11.2569L15.253 11.3846L15.8322 11.4161H17.2515L19.894 11.613L20.5852 12.0697L21 12.628L20.9309 13.0524L19.8677 13.5949L18.4327 13.2545L15.0824 12.4582L13.9344 12.1704H13.7751V12.2666L14.7315 13.2011L16.4867 14.7849L18.6821 16.8236L18.7933 17.3294L18.5115 17.7275L18.214 17.6846L16.2846 16.2348L15.54 15.5811L13.8547 14.1636H13.7428V14.3124L14.1312 14.8803L16.1831 17.9611L16.2899 18.9061L16.1411 19.215L15.6091 19.4014L15.0246 19.2946L13.8224 17.6102L12.5842 15.7141L11.5841 14.014L11.4616 14.084L10.8719 20.4313L10.5954 20.755L9.9575 21L9.42637 20.5966L9.14463 19.943L9.42637 18.6515L9.76675 16.968L10.0424 15.6292L10.2926 13.9667L10.4414 13.4137L10.4309 13.377L10.3084 13.3927L9.05363 15.1139L7.14612 17.6908L5.63587 19.3051L5.27362 19.4486L4.64625 19.1249L4.70487 18.5456L5.05575 18.0303L7.14525 15.3737L8.40525 13.727L9.219 12.7768L9.21375 12.6385H9.16563L3.6155 16.24L2.62675 16.3677L2.20063 15.9688L2.254 15.316L2.45612 15.1034L4.12563 13.9554L4.12038 13.9606Z" fill="currentColor"/>
-        </svg>
-        <svg class="footer-llm-icon" width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OpenAI" role="img">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M8.4379 7.64359V5.64838C8.4379 5.48064 8.5039 5.35439 8.6561 5.27053L12.8205 2.96103C13.3879 2.64586 14.0635 2.49931 14.7611 2.49931C17.3773 2.49931 19.0346 4.45214 19.0346 6.53033C19.0346 6.67776 19.0346 6.8455 19.0126 7.01324L14.6951 4.5775C14.5778 4.50562 14.4417 4.46744 14.3028 4.46744C14.1638 4.46744 14.0277 4.50562 13.9104 4.5775L8.4379 7.64359ZM18.1628 15.4125V10.647C18.1628 10.353 18.0318 10.1438 17.7696 9.99634L12.2971 6.93026L14.0846 5.94325C14.1494 5.9022 14.2252 5.88032 14.3028 5.88032C14.3803 5.88032 14.4561 5.9022 14.5209 5.94325L18.6853 8.25363C19.8853 8.92458 20.6919 10.353 20.6919 11.7391C20.6919 13.3352 19.7111 14.8051 18.1619 15.4143L18.1628 15.4125ZM7.1518 11.2147L5.3643 10.2065C5.2113 10.1226 5.1453 9.99634 5.1453 9.8286V5.20784C5.1453 2.96103 6.9328 1.25981 9.3537 1.25981C10.2703 1.25981 11.1201 1.55379 11.8397 2.07908L7.5442 4.47333C7.2829 4.61988 7.1518 4.82999 7.1518 5.12398V11.2138V11.2147ZM11 13.3555L8.4379 11.9695V9.02964L11 7.64359L13.5621 9.02964V11.9695L11 13.3555ZM12.6463 19.7384C11.7297 19.7384 10.8799 19.4453 10.1603 18.92L14.4558 16.5258C14.7171 16.3792 14.8482 16.1691 14.8482 15.8751V9.78534L16.6577 10.7935C16.8108 10.8774 16.8758 11.0037 16.8758 11.1714V15.7913C16.8758 18.0381 15.0663 19.7384 12.6463 19.7384ZM7.4791 15.0568L3.3138 12.7464C2.1148 12.0745 1.3081 10.647 1.3081 9.26094C1.3053 8.47338 1.5465 7.70293 2.001 7.0482C2.4555 6.39346 3.1025 5.88424 3.8592 5.5857V10.3733C3.8592 10.6673 3.9903 10.8774 4.2515 11.0248L9.7029 14.0697L7.9154 15.0568C7.8507 15.0979 7.7748 15.1199 7.6973 15.1199C7.6197 15.1199 7.5438 15.0979 7.4791 15.0568ZM7.2389 18.4998C4.7749 18.4998 2.9654 16.7156 2.9654 14.5103C2.9654 14.3425 2.9874 14.1748 3.0085 14.0071L7.304 16.3995C7.5662 16.547 7.8274 16.547 8.0887 16.3995L13.5612 13.3555V15.3507C13.5612 15.5185 13.497 15.6447 13.3439 15.7286L9.1795 18.0381C8.6121 18.3533 7.9365 18.4998 7.2389 18.4998ZM12.6463 20.9982C13.9027 20.9983 15.1205 20.5805 16.0938 19.8154C17.0671 19.0503 17.7361 17.9849 17.9877 16.7995C20.4297 16.1903 22 13.9841 22 11.7382C22 10.2683 21.3464 8.84071 20.1685 7.81133C20.2776 7.36991 20.3427 6.92937 20.3427 6.48884C20.3427 3.48632 17.8136 1.23862 14.8922 1.23862C14.3037 1.23862 13.7372 1.32249 13.1688 1.5123C12.1513 0.547719 10.7823 0.00491616 9.3546 5.67147e-09C8.0981 -5.62172e-05 6.8802 0.417904 5.9069 1.18317C4.9335 1.94843 4.2646 3.01402 4.0132 4.19965C1.5702 4.8088 0 7.01412 0 9.26094C0 10.7317 0.6536 12.1593 1.8315 13.1878C1.7224 13.6292 1.6573 14.0706 1.6573 14.5112C1.6573 17.5137 4.1864 19.7605 7.1078 19.7605C7.6963 19.7605 8.2628 19.6766 8.8312 19.4877C9.8488 20.4527 11.2183 20.9955 12.6463 21V20.9982Z" fill="currentColor"/>
-        </svg>
-        <svg class="footer-llm-icon" width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lovable" role="img">
-          <path d="M6.3012 0C9.7802 0 12.6016 2.78163 12.6016 6.2125V8.575H14.6988C18.1777 8.575 21 11.3557 21 14.7875C21 18.2201 18.1795 21 14.6988 21H0V6.2125C0 2.7825 2.8205 0 6.3012 0Z" fill="currentColor"/>
-        </svg>
-      </span>
-      <span class="footer-machine-links"><a href="/llms.txt" class="footer-link" data-machine-tip="llms">llms.txt</a><span aria-hidden="true">·</span><a href="/ja/ai.md" class="footer-link" data-machine-tip="aimd">ai.md</a></span>
-    </p>
+    <div class="ruled footer__bar">
+      <a class="logo" href="#top" aria-label="Raft, back to top">RAFT</a>
+      <span>© 2026 Raft Design</span>
+      <span>Hollywood, Los Angeles, CA.</span>
+      <a class="action action--sm" href="#top">Back to top <span class="icon icon--arrow-small" aria-hidden="true"></span></a>
+    </div>
   </footer>
-  <script src="../machine-tip.js" defer></script>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lightbox-prev" id="lightbox-prev"><img src="../images/arrow-left.svg" alt="前へ"></button>
-    <button class="lightbox-next" id="lightbox-next"><img src="../images/arrow-right.svg" alt="次へ"></button>
-    <button class="lightbox-close" id="lightbox-close" aria-label="閉じる">&times;</button>
-    <img class="lightbox-img" id="lightbox-img" alt="">
-  </div>
+</div>
 
-  <script>
-    // Client logos are white PNGs (for the dark background); light mode
-    // needs the -black variants instead, so swap src on theme change.
-    function applyLogoTheme() {
-      const isLight = document.documentElement.dataset.theme === 'light';
-      document.querySelectorAll('.client-logo').forEach(img => {
-        if (!img.dataset.srcBlack) {
-          img.dataset.srcWhite = img.getAttribute('src');
-          img.dataset.srcBlack = img.dataset.srcWhite.replace(/\.png$/, '-black.png');
-        }
-        img.src = isLight ? img.dataset.srcBlack : img.dataset.srcWhite;
-      });
-    }
-    applyLogoTheme();
-
-    // Theme toggle — persisted via localStorage, default is dark (no
-    // data-theme attribute). The head script above applies a stored
-    // 'light' preference before first paint to avoid a flash of dark.
-    // Two buttons share this logic: the nav one and the mobile-menu one;
-    // both flip together since their icon visibility is driven by the
-    // same [data-theme] CSS selector, not per-button state.
-    (function() {
-      const toggles = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
-      if (!toggles.length) return;
-      const initiallyLight = document.documentElement.dataset.theme === 'light';
-      toggles.forEach(t => t.setAttribute('aria-label', initiallyLight ? 'ダークモードに切り替え' : 'ライトモードに切り替え'));
-      toggles.forEach(toggle => {
-        toggle.addEventListener('click', () => {
-          const isLight = document.documentElement.dataset.theme === 'light';
-          const next = isLight ? 'dark' : 'light';
-          if (next === 'dark') {
-            delete document.documentElement.dataset.theme;
-          } else {
-            document.documentElement.dataset.theme = 'light';
-          }
-          localStorage.setItem('raft-theme', next);
-          toggles.forEach(t => t.setAttribute('aria-label', next === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え'));
-          applyLogoTheme();
-        });
-      });
-    })();
-
-    // Mobile menu — hamburger opens a full-screen overlay (nav links,
-    // theme toggle, language switch); closes via the X icon, Escape, or
-    // tapping a link (which then lets the anchor scroll happen).
-    (function() {
-      const hamburger = document.getElementById('nav-hamburger');
-      const overlay = document.getElementById('mobile-menu-overlay');
-      const closeBtn = document.getElementById('mobile-menu-close');
-      if (!hamburger || !overlay) return;
-
-      function openMenu() {
-        overlay.classList.add('open');
-        hamburger.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-      }
-      function closeMenu() {
-        overlay.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-      }
-
-      hamburger.addEventListener('click', openMenu);
-      closeBtn.addEventListener('click', closeMenu);
-      overlay.querySelectorAll('.mobile-menu-link').forEach(link => {
-        link.addEventListener('click', closeMenu);
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && overlay.classList.contains('open')) closeMenu();
-      });
-    })();
-
-    // AI-native definition panel — on touch devices (no real :hover),
-    // opens on tap instead. Toggles per-trigger, closes on an outside
-    // tap or Escape. Desktop keeps the CSS :hover/:focus-within behavior
-    // untouched; this only adds the .is-open class on top of it.
-    // The definition panel sits outside the h1 (so the heading is just the
-    // headline), so place it under the trigger from here: centered on it,
-    // 14px below. Mobile CSS overrides this with a fixed, viewport-centered card.
-    (function() {
-      const trigger = document.querySelector('.ai-native-trigger');
-      const panel = document.getElementById('ai-native-panel');
-      if (!trigger || !panel) return;
-      function place() {
-        const box = panel.offsetParent;
-        if (!box) return;
-        const t = trigger.getBoundingClientRect(), b = box.getBoundingClientRect();
-        panel.style.setProperty('--panel-left', (t.left + t.width / 2 - b.left - box.clientLeft) + 'px');
-        panel.style.setProperty('--panel-top', (t.bottom - b.top - box.clientTop + 14) + 'px');
-      }
-      ['pointerenter', 'focus', 'click'].forEach(type => trigger.addEventListener(type, place));
-      window.addEventListener('resize', place);
-      if (document.fonts) document.fonts.ready.then(place);
-      place();
-    })();
-
-    (function() {
-      const triggers = document.querySelectorAll('.ai-native-trigger');
-      if (!triggers.length || !window.matchMedia('(hover: none)').matches) return;
-
-      function closeAll(except) {
-        triggers.forEach(t => { if (t !== except) t.classList.remove('is-open'); });
-      }
-
-      triggers.forEach(trigger => {
-        trigger.addEventListener('click', e => {
-          e.preventDefault();
-          const isOpen = trigger.classList.contains('is-open');
-          closeAll();
-          trigger.classList.toggle('is-open', !isOpen);
-        });
-      });
-
-      document.addEventListener('click', e => {
-        if (!e.target.closest('.ai-native-trigger')) closeAll();
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeAll();
-      });
-    })();
-
-    // Client logos marquee — measure the exact pixel distance to the start
-    // of the second logo set (rather than translateX(-50%), which bisects
-    // the whole track including every gap and lands half a gap short of
-    // the real seam, causing a visible snap once per loop) and expose it
-    // as a custom property the keyframes read.
-    (function() {
-      const track = document.querySelector('.client-logos-track');
-      if (!track) return;
-      const logos = track.querySelectorAll('.client-logo');
-      const setSize = logos.length / 3;
-      function setMarqueeDistance() {
-        const seamItem = logos[setSize];
-        if (seamItem) {
-          track.style.setProperty('--marquee-distance', seamItem.offsetLeft + 'px');
-        }
-      }
-      setMarqueeDistance();
-      window.addEventListener('load', setMarqueeDistance);
-    })();
-
-    // Scroll fade-in
-    const fadeObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
-
-    // FAQ accordion — same click-to-expand pattern as design-foundation's
-    // #design-foundation-faq.
-    document.querySelectorAll('#home-faq .faq-row').forEach(function (row) {
-      row.querySelector('.faq-toggle').addEventListener('click', function () {
-        row.classList.toggle('is-open');
-      });
-    });
-
-    // Headline reveal — each line wipes in, staggered ~120ms apart,
-    // triggered by the logo wordmark animation's completion callback.
-    // The service tags wipe in immediately after the headline finishes.
-    function revealHeadline() {
-      const lines = document.querySelectorAll('.headline-line');
-      const staggerMs = 120;
-      const lineDurationMs = 600; // matches .headline-line's clip-path transition duration
-      lines.forEach((line, i) => {
-        setTimeout(() => line.classList.add('revealed'), i * staggerMs);
-        // Once the wipe is done, drop the clip-path entirely so the hover
-        // panel's backdrop-filter can see the video behind it.
-        setTimeout(() => line.classList.add('reveal-done'), i * staggerMs + lineDurationMs + 100);
-      });
-
-      const headlineDoneMs = (lines.length - 1) * staggerMs + lineDurationMs;
-      const tags = document.querySelector('.hero-tags');
-      const tagsDurationMs = 600; // matches .hero-tags' clip-path transition duration
-      if (tags) {
-        setTimeout(() => tags.classList.add('revealed'), headlineDoneMs);
-      }
-
-      const heroLinks = document.querySelector('.hero-links');
-      if (heroLinks) {
-        setTimeout(() => heroLinks.classList.add('revealed'), headlineDoneMs + tagsDurationMs);
-      }
-
-      const clientLogos = document.querySelector('.client-logos');
-      if (clientLogos) {
-        setTimeout(() => clientLogos.classList.add('revealed'), headlineDoneMs + tagsDurationMs);
-      }
-    }
-
-    // Logo wordmark animation — wipe reveal, then a scattered color-flip flicker
-    (function() {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const logoBlock = document.getElementById('logo-block');
-      const lineRaft = document.getElementById('line-raft');
-      const lineStudio = document.getElementById('line-studio');
-      const raftLetters = Array.from(lineRaft.querySelectorAll('.letter'));
-      const studioLetters = Array.from(lineStudio.querySelectorAll('.letter'));
-
-      function setColor(el, varValue) {
-        el.style.setProperty('--tc', varValue);
-      }
-
-      function resetColors() {
-        raftLetters.forEach(el => setColor(el, 'var(--white)'));
-        studioLetters.forEach(el => setColor(el, 'var(--dark)'));
-      }
-
-      function fitText() {
-        // Each line is sized independently (not a single shared font-size)
-        // so RAFT and DESIGN both span the same width, matching the logo
-        // lockup where the shorter word is set larger. 30px padding each
-        // side keeps the box square with room around the text.
-        const containerWidth = logoBlock.clientWidth - 60;
-        lineRaft.style.fontSize = '100px';
-        lineStudio.style.fontSize = '100px';
-        const raftMeasured = lineRaft.scrollWidth;
-        const studioMeasured = lineStudio.scrollWidth;
-        lineRaft.style.fontSize = Math.floor(100 * (containerWidth / raftMeasured)) + 'px';
-        lineStudio.style.fontSize = Math.floor(100 * (containerWidth / studioMeasured)) + 'px';
-      }
-
-      // Interleave the two words into a scatter order that never repeats
-      // the same word twice in a row (except when one pool runs out).
-      function scatterOrder(raft, studio) {
-        const a = raft.slice();
-        const b = studio.slice();
-        const result = [];
-        let lastWord = null;
-        while (a.length || b.length) {
-          const choices = [];
-          if (a.length && lastWord !== 'raft') choices.push('raft');
-          if (b.length && lastWord !== 'studio') choices.push('studio');
-          if (!choices.length) choices.push(a.length ? 'raft' : 'studio');
-          const pick = choices[Math.floor(Math.random() * choices.length)];
-          if (pick === 'raft') {
-            const idx = Math.floor(Math.random() * a.length);
-            result.push({ el: a.splice(idx, 1)[0], word: 'raft' });
-          } else {
-            const idx = Math.floor(Math.random() * b.length);
-            result.push({ el: b.splice(idx, 1)[0], word: 'studio' });
-          }
-          lastWord = pick;
-        }
-        return result;
-      }
-
-      function randRange(min, max) {
-        return min + Math.random() * (max - min);
-      }
-
-      function scheduleBlink(item, delay) {
-        setTimeout(() => {
-          setColor(item.el, 'var(--mid)');
-          const hold1 = randRange(60, 90);
-          if (item.double) {
-            setTimeout(() => {
-              setColor(item.el, item.originalVar);
-              const pause = randRange(100, 250);
-              setTimeout(() => {
-                setColor(item.el, 'var(--mid)');
-                const hold2 = randRange(60, 90);
-                setTimeout(() => setColor(item.el, item.finalVar), hold2);
-              }, pause);
-            }, hold1);
-          } else {
-            setTimeout(() => setColor(item.el, item.finalVar), hold1);
-          }
-        }, delay);
-      }
-
-      function runFlicker(onComplete) {
-        const scattered = scatterOrder(raftLetters, studioLetters);
-        scattered.forEach(item => {
-          item.originalVar = item.word === 'raft' ? 'var(--white)' : 'var(--dark)';
-          item.finalVar = item.word === 'raft' ? 'var(--dark)' : 'var(--white)';
-        });
-
-        // 3-4 random letters double-blink (glitch back to original before settling).
-        const doubleCount = 3 + Math.floor(Math.random() * 2);
-        scattered.slice().sort(() => Math.random() - 0.5).slice(0, doubleCount).forEach(item => item.double = true);
-
-        // Triangular-distributed timing (sum of two uniforms) clusters flips
-        // toward the middle of the window rather than landing uniformly.
-        const n = scattered.length;
-        const times = Array.from({ length: n }, () => (Math.random() + Math.random()) / 2 * 3000);
-        times.sort((a, b) => a - b);
-
-        let maxFinish = 0;
-        scattered.forEach((item, i) => {
-          const delay = times[i];
-          scheduleBlink(item, delay);
-          const extra = item.double ? (90 + 250 + 90) : 90;
-          maxFinish = Math.max(maxFinish, delay + extra);
-        });
-
-        setTimeout(() => { if (onComplete) onComplete(); }, Math.max(maxFinish, 3000) + 50);
-      }
-
-      function playLogoAnimation(onComplete) {
-        resetColors();
-        fitText();
-
-        // Disable the transition while resetting so the "hide" step is
-        // instant, not an animated reverse-wipe — otherwise re-adding
-        // 'revealed' right after interrupts a transition that barely
-        // started, and the reveal appears to snap instead of animate.
-        lineRaft.style.transition = 'none';
-        lineStudio.style.transition = 'none';
-        lineRaft.classList.remove('revealed');
-        lineStudio.classList.remove('revealed');
-        void lineRaft.offsetWidth; // force reflow to commit the instant hidden state
-
-        if (reduceMotion) {
-          lineRaft.style.transition = '';
-          lineStudio.style.transition = '';
-          lineRaft.classList.add('revealed');
-          lineStudio.classList.add('revealed');
-          raftLetters.forEach(el => setColor(el, 'var(--dark)'));
-          studioLetters.forEach(el => setColor(el, 'var(--white)'));
-          if (onComplete) onComplete();
-          return;
-        }
-
-        lineRaft.style.transition = '';
-        lineStudio.style.transition = '';
-        void lineRaft.offsetWidth; // force reflow again so the re-enabled transition is seen as a fresh change
-        lineRaft.classList.add('revealed');
-        lineStudio.classList.add('revealed');
-
-        setTimeout(() => runFlicker(onComplete), 450);
-      }
-
-      window.playLogoAnimation = playLogoAnimation;
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => playLogoAnimation(revealHeadline));
-      } else {
-        playLogoAnimation(revealHeadline);
-      }
-    })();
-
-    // Design Intelligence tool modal
-    const SCAN_TOOL_URL = 'https://design-intelligence-engine.lovable.app/?lang=ja';
-    const scanModalOverlay = document.getElementById('scan-modal-overlay');
-    const scanModalIframe = document.getElementById('scan-modal-iframe');
-
-    function openScanModal() {
-      scanModalIframe.src = SCAN_TOOL_URL;
-      scanModalOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeScanModal() {
-      scanModalOverlay.classList.remove('active');
-      scanModalIframe.src = '';
-      document.body.style.overflow = '';
-    }
-
-    document.getElementById('scan-banner-cta-btn').addEventListener('click', openScanModal);
-    document.getElementById('scan-modal-close').addEventListener('click', closeScanModal);
-    scanModalOverlay.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeScanModal();
-    });
-
-    // Contact modal
-    const contactModalOverlay = document.getElementById('contact-modal-overlay');
-    const contactModal = document.getElementById('contact-modal');
-    let contactModalTrigger = null;
-
-    function getContactModalFocusable() {
-      return Array.from(contactModal.querySelectorAll('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'))
-        .filter(el => el.offsetParent !== null);
-    }
-
-    function trapContactModalFocus(e) {
-      if (e.key !== 'Tab') return;
-      const focusable = getContactModalFocusable();
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    }
-
-    function openContactModal(trigger) {
-      if (window.raftChatPrefillSummary) window.raftChatPrefillSummary();
-      contactModalTrigger = trigger || document.activeElement;
-      contactModalOverlay.classList.add('active');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => contactModalOverlay.classList.add('visible'));
-      });
-      document.body.style.overflow = 'hidden';
-      const firstField = document.getElementById('contact-name');
-      if (firstField) firstField.focus();
-      document.addEventListener('keydown', trapContactModalFocus);
-    }
-
-    function closeContactModal() {
-      contactModalOverlay.classList.remove('visible');
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', trapContactModalFocus);
-      setTimeout(() => {
-        contactModalOverlay.classList.remove('active');
-      }, 200);
-      if (contactModalTrigger) contactModalTrigger.focus();
-    }
-
-    document.getElementById('contact-modal-btn').addEventListener('click', (e) => openContactModal(e.currentTarget));
-    document.getElementById('contact-modal-close').addEventListener('click', closeContactModal);
-    contactModalOverlay.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) closeContactModal();
-    });
-
-    // Deep-link support: ?contact=open auto-opens this page's own contact
-    // modal on load (for linking in from external tools). Strips the param
-    // via replaceState so a refresh doesn't reopen it.
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('contact') !== 'open') return;
-      openContactModal(document.getElementById('contact-modal-btn'));
-      params.delete('contact');
-      const query = params.toString();
-      const newUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
-      history.replaceState(null, '', newUrl);
-    })();
-
-    // Lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxClose = document.getElementById('lightbox-close');
-    const lightboxPrev = document.getElementById('lightbox-prev');
-    const lightboxNext = document.getElementById('lightbox-next');
-    let lightboxImages = [];
-    let lightboxIndex = 0;
-
-    function showLightboxImage(index) {
-      lightboxIndex = index;
-      lightboxImg.src = lightboxImages[lightboxIndex].src;
-      lightboxImg.alt = lightboxImages[lightboxIndex].alt;
-    }
-
-    function lightboxNav(dir) {
-      let next = lightboxIndex + dir;
-      if (next < 0) next = lightboxImages.length - 1;
-      if (next >= lightboxImages.length) next = 0;
-      showLightboxImage(next);
-    }
-
-    lightboxPrev.addEventListener('click', () => lightboxNav(-1));
-    lightboxNext.addEventListener('click', () => lightboxNav(1));
-
-    lightboxClose.addEventListener('click', () => {
-      lightbox.classList.remove('active');
-    });
-
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.classList.remove('active');
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (lightbox.classList.contains('active')) {
-          lightbox.classList.remove('active');
-        } else if (scanModalOverlay.classList.contains('active')) {
-          closeScanModal();
-        } else if (contactModalOverlay.classList.contains('active')) {
-          closeContactModal();
-        }
-      }
-      if (lightbox.classList.contains('active')) {
-        if (e.key === 'ArrowLeft') lightboxNav(-1);
-        if (e.key === 'ArrowRight') lightboxNav(1);
-      }
-    });
-
-
-    // Drag-to-scroll for image grids
-    document.querySelectorAll('.image-grid').forEach(grid => {
-      let isDown = false;
-      let startX;
-      let scrollLeft;
-      let hasDragged = false;
-
-      grid.addEventListener('mousedown', (e) => {
-        isDown = true;
-        hasDragged = false;
-        startX = e.pageX;
-        scrollLeft = grid.scrollLeft;
-        grid.classList.add('dragging');
-      });
-
-      const endDrag = () => {
-        if (!isDown) return;
-        isDown = false;
-        grid.classList.remove('dragging');
-      };
-
-      window.addEventListener('mouseup', endDrag);
-      grid.addEventListener('mouseleave', endDrag);
-
-      grid.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const dx = e.pageX - startX;
-        if (Math.abs(dx) > 3) hasDragged = true;
-        grid.scrollLeft = scrollLeft - dx;
-      });
-
-      // Open lightbox only on clean click (no drag)
-      const gridImages = Array.from(grid.querySelectorAll('img'));
-      gridImages.forEach((img, imgIndex) => {
-        img.style.cursor = 'pointer';
-        img.addEventListener('click', () => {
-          if (hasDragged) {
-            hasDragged = false;
-            return;
-          }
-          lightboxImages = gridImages;
-          showLightboxImage(imgIndex);
-          lightbox.classList.add('active');
-        });
-      });
-    });
-  </script>
-
-  <script>
-    // Journal carousel — drag-to-scroll (mirrors .image-grid behavior) plus
-    // the two round arrow buttons, which scroll by one card width + gap.
-    document.querySelectorAll('.journal-carousel-track').forEach(track => {
-      let isDown = false;
-      let startX;
-      let scrollLeft;
-
-      track.addEventListener('mousedown', (e) => {
-        isDown = true;
-        startX = e.pageX;
-        scrollLeft = track.scrollLeft;
-        track.classList.add('dragging');
-      });
-
-      const endDrag = () => {
-        if (!isDown) return;
-        isDown = false;
-        track.classList.remove('dragging');
-      };
-
-      window.addEventListener('mouseup', endDrag);
-      track.addEventListener('mouseleave', endDrag);
-
-      track.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const dx = e.pageX - startX;
-        track.scrollLeft = scrollLeft - dx;
-      });
-
-      const section = track.closest('.journal-carousel-section');
-      const card = track.querySelector('.journal-carousel-card');
-      const step = card ? card.getBoundingClientRect().width + 20 : 460;
-      const prevBtn = section.querySelector('[data-carousel-prev]');
-      const nextBtn = section.querySelector('[data-carousel-next]');
-      prevBtn.addEventListener('click', () => track.scrollBy({ left: -step, behavior: 'smooth' }));
-      nextBtn.addEventListener('click', () => track.scrollBy({ left: step, behavior: 'smooth' }));
-    });
-  </script>
-
-  <script>
-    window.formspree = window.formspree || function () {
-      (formspree.q = formspree.q || []).push(arguments);
-    };
-    formspree('initForm', { formElement: '#contact-modal-form', formId: 'xdennklr' });
-  </script>
-  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-
-  <!-- Ishmael (floating chat, Japanese) -->
-  <div id="raft-chat-root"></div>
-  <script src="../raft-chat.js"></script>
-  <script src="../dither-banner.js" defer></script>
-  <script src="../hero-lens.js" defer></script>
-  <script>
-    new RaftChat(document.getElementById('raft-chat-root'), {
-      apiUrl: '/api/chat-ja',
-      avatarSrc: '../images/Ishmael-avatar.svg',
-      placeholder: 'Raftについて、何でも聞いてください',
-      micLang: 'ja-JP',
-      greetingText: '私のことは、イシュメールと呼んでください。\n\n『白鯨』の語り手にちなんだ名前です。船を操るのではなく、物語を見届け、それを語る人物。このサイトでみなさんが進む道を見つけるお手伝いをする役目に、ぴったりの名前だと思いました。\n\nRaftについてのご質問にお答えしたり、これまでの仕事をご紹介したり、何をお探しなのか一緒に整理したりできます。',
-      networkErrorText: '接続が途切れてしまいました。もう一度お試しいただくか、Lanceに直接ご連絡ください。',
-      openers: [
-        'Raftは、実際に何をする会社ですか？',
-        '実績を見せてください',
-        'Raft Designは日本語に対応していますか？',
-        '相談したいプロジェクトがあります'
-      ],
-      summaryLabels: [
-        ['working_on', '取り組んでいること'],
-        ['blocker', '障壁になっていること'],
-        ['looking_for', '求めていること']
-      ],
-      strings: {
-        close: '閉じる',
-        mic: '音声入力',
-        send: '送信',
-        journal: 'Journal',
-        journalRead: '読む →',
-        projectGo: 'プロジェクトを見る →',
-        cta: 'メッセージを送る'
-      },
-      onCta: function () {
-        var btn = document.getElementById('contact-modal-btn');
-        if (btn) btn.click();
-      }
-    });
-  </script>
-
-  <div class="edge-audio-wave" id="home-audio-wave" aria-hidden="true"><span style="--h:5px;--i:0"></span><span style="--h:12px;--i:1"></span><span style="--h:10px;--i:2"></span><span style="--h:18px;--i:3"></span><span style="--h:20px;--i:4"></span><span style="--h:12px;--i:5"></span><span style="--h:8px;--i:6"></span><span style="--h:14px;--i:7"></span><span style="--h:18px;--i:8"></span><span style="--h:6px;--i:9"></span></div>
-  <div class="edge-audio" id="home-audio" role="group" aria-label="I Am Robot and Proud の『Lines In a Grid』サウンドトラック">
-    <button class="edge-audio-toggle" id="home-audio-toggle" type="button" aria-label="サウンドトラックを再生" aria-pressed="false" title="サウンドトラックを再生" data-play-label="サウンドトラックを再生" data-stop-label="サウンドトラックを停止" data-unavailable-label="サウンドトラックを再生できません" data-unavailable-title="再生できません — 曲名のリンクからSoundCloudで開けます">
-      <svg class="edge-audio-icon--play" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3.5 1.5L10 6L3.5 10.5V1.5Z" fill="currentColor"/></svg>
-      <svg class="edge-audio-icon--stop" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><rect width="10" height="10" fill="currentColor"/></svg>
-    </button>
-    <div class="edge-audio-credit" inert>
-      <a class="edge-audio-title" href="https://soundcloud.com/7e-p/epcd137_4" target="_blank" rel="noopener noreferrer" aria-label="I Am Robot and Proud の Lines In a Grid / Ep. 7。7e.p. がSoundCloudに投稿。新しいタブで開く" title="Lines In a Grid / Ep. 7 · I Am Robot and Proud · 7e.p. on SoundCloud">Lines In a Grid / Ep. 7</a>
+<!-- Showreel overlay: the reel morphs into a fullscreen Vimeo player (ported from the current site) -->
+<div class="showreel-overlay" id="showreel-overlay" aria-hidden="true">
+  <div class="showreel-overlay-morph" id="showreel-morph">
+    <div class="showreel-overlay-frame">
+      <iframe id="showreel-iframe" src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Raft Design — Showreel"></iframe>
     </div>
   </div>
-  <iframe class="edge-audio-frame" id="home-audio-frame" title="I Am Robot And Proud / Lines In A Grid by 7e.p." allow="autoplay; encrypted-media" loading="eager" tabindex="-1" aria-hidden="true" data-src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/soundcloud%253Atracks%253A1992457259&amp;color=%233DE83D&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=false&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe>
-  <script src="https://w.soundcloud.com/player/api.js" defer></script>
-  <script src="../edge-audio.js" defer></script>
-  <script src="../home-audio.js" defer></script>
-
-  <!-- Showreel — floating launch panel (Figma node 793:5157), revealed once
-       #approach scrolls into view. Click morphs it into a fullscreen custom
-       Vimeo player with sound on (the click itself is the user gesture
-       browsers require for unmuted autoplay). -->
-  <div class="showreel-launcher" id="showreel-launcher" role="button" tabindex="0" aria-label="映像を再生">
-    <div class="showreel-launcher-media">
-      <video src="../images/Showreel-water3.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
-    </div>
-    <span class="showreel-launcher-cta">
-      映像を再生
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M6.37 2.54H11.46V7.63" stroke="white" stroke-width="1.5"/>
-        <path d="M7.56 10.84L2.48 10.71L2.61 5.63" stroke="white" stroke-width="1.5"/>
-      </svg>
-    </span>
-  </div>
-
-  <div class="showreel-overlay" id="showreel-overlay" aria-hidden="true">
-    <div class="showreel-overlay-morph" id="showreel-morph">
-      <div class="showreel-overlay-frame">
-        <iframe id="showreel-iframe" src="" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" title="Raft Design — Showreel"></iframe>
-      </div>
-    </div>
-    <button type="button" class="showreel-close" id="showreel-close" aria-label="閉じる">
-      <svg width="16" height="16" viewBox="0 0 16.5332 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M0.268262 0.259611C0.440253 0.0933737 0.673395 0 0.916476 0C1.15956 0 1.3927 0.0933737 1.56469 0.259611L16.2412 14.4628C16.3313 14.5441 16.4036 14.6421 16.4538 14.751C16.5039 14.8599 16.5309 14.9774 16.533 15.0966C16.5352 15.2158 16.5125 15.3342 16.4664 15.4448C16.4203 15.5553 16.3516 15.6557 16.2645 15.74C16.1774 15.8243 16.0736 15.8907 15.9594 15.9354C15.8452 15.98 15.7229 16.002 15.5997 15.9999C15.4765 15.9978 15.3551 15.9717 15.2426 15.9232C15.13 15.8746 15.0288 15.8047 14.9448 15.7175L0.268262 1.51423C0.0964852 1.34779 0 1.12216 0 0.886921C0 0.651679 0.0964852 0.426056 0.268262 0.259611Z" fill="currentColor"/>
-        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2405 0.259611C16.4123 0.426056 16.5088 0.651679 16.5088 0.886921C16.5088 1.12216 16.4123 1.34779 16.2405 1.51423L1.564 15.7175C1.39011 15.8743 1.16012 15.9596 0.922484 15.9556C0.684845 15.9515 0.458111 15.8584 0.290049 15.6957C0.121987 15.5331 0.0257188 15.3136 0.021526 15.0837C0.0173331 14.8537 0.105543 14.6311 0.267572 14.4628L14.9441 0.259611C15.1161 0.0933737 15.3492 0 15.5923 0C15.8354 0 16.0685 0.0933737 16.2405 0.259611Z" fill="currentColor"/>
-      </svg>
-    </button>
-    <button type="button" class="showreel-playpause" id="showreel-playpause" aria-label="一時停止">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1" fill="currentColor"/><rect x="9" y="2" width="4" height="12" rx="1" fill="currentColor"/></svg>
-    </button>
-    <div class="showreel-progress" id="showreel-progress">
-      <div class="showreel-progress-bar" id="showreel-progress-bar"></div>
-    </div>
-    <button type="button" class="showreel-mute" id="showreel-mute" aria-label="ミュート">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7.5H6L10 4V16L6 12.5H3V7.5Z"/><path d="M13 6.5C14 7.5 14.5 8.7 14.5 10C14.5 11.3 14 12.5 13 13.5"/><path d="M15.3 4.2C17 5.8 18 7.8 18 10C18 12.2 17 14.2 15.3 15.8"/></svg>
-    </button>
-  </div>
-  <script src="https://player.vimeo.com/api/player.js"></script>
-  <script>
-    (function () {
-      var launcher = document.getElementById('showreel-launcher');
-      if (!launcher) return;
-
-      // Position — stacks fixed just above the chat dock's live height, so
-      // it always reads as "sitting right by the chat box" without ever
-      // risking overlap with the input field. (An earlier version tried to
-      // sit beside the input when the centered, max-width chat box left
-      // room to its right — but that room shrinks unpredictably across
-      // common laptop widths, 1024–1400px, where it isn't reliably safe.)
-      var dock = document.querySelector('.raft-chat-dock');
-      function positionLauncher() {
-        var dockHeight = dock ? dock.getBoundingClientRect().height : 0;
-        launcher.style.bottom = (dockHeight + 14) + 'px';
-      }
-      positionLauncher();
-      window.addEventListener('resize', positionLauncher);
-      if (dock && window.ResizeObserver) {
-        new ResizeObserver(positionLauncher).observe(dock);
-      }
-
-      // Reveal — a single toggle point at the hero's own midpoint: slides
-      // up once scrolled halfway through the hero, slides back down if
-      // scrolling back up above that point. (An earlier version used two
-      // separate thresholds — show at hero's midpoint, hide at hero's
-      // bottom — meaning "hide" required a scrollY the "show" condition
-      // was already satisfied by. Every scroll position between them
-      // matched both conditions at once, so on a smooth/incremental
-      // scroll it flickered between the two states every frame instead of
-      // settling. A single boundary can't have that overlap.)
-      var heroEl = document.querySelector('.intro-section');
-      var approachEl = document.getElementById('approach');
-      if (heroEl && approachEl) {
-        var showTrigger = 0;
-
-        function measure() {
-          showTrigger = heroEl.offsetTop + heroEl.offsetHeight / 2;
-        }
-
-        function updateReveal() {
-          launcher.classList.toggle('visible', window.scrollY >= showTrigger);
-        }
-
-        measure();
-        updateReveal();
-        // Web fonts loading in after this initial measurement can shift
-        // section heights (more noticeable on the Japanese page's Noto
-        // Sans JP) — re-measure once they've settled so the trigger point
-        // doesn't stay based on a slightly-too-early layout.
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(function () { measure(); updateReveal(); });
-        }
-        window.addEventListener('resize', function () { measure(); updateReveal(); });
-        window.addEventListener('scroll', function () {
-          requestAnimationFrame(updateReveal);
-        }, { passive: true });
-      }
-    })();
-
-    (function () {
-      var VIDEO_ID = '1228259036';
-      var PLAY_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 2.5L13.5 8L4 13.5V2.5Z" fill="currentColor"/></svg>';
-      var PAUSE_SVG = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1" fill="currentColor"/><rect x="9" y="2" width="4" height="12" rx="1" fill="currentColor"/></svg>';
-      var UNMUTED_SVG = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7.5H6L10 4V16L6 12.5H3V7.5Z"/><path d="M13 6.5C14 7.5 14.5 8.7 14.5 10C14.5 11.3 14 12.5 13 13.5"/><path d="M15.3 4.2C17 5.8 18 7.8 18 10C18 12.2 17 14.2 15.3 15.8"/></svg>';
-      var MUTED_SVG = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 7.5H6L10 4V16L6 12.5H3V7.5Z"/><path d="M14 7.5L18 13.5"/><path d="M18 7.5L14 13.5"/></svg>';
-
-      var launcher = document.getElementById('showreel-launcher');
-      var overlay = document.getElementById('showreel-overlay');
-      var morph = document.getElementById('showreel-morph');
-      var iframe = document.getElementById('showreel-iframe');
-      var closeBtn = document.getElementById('showreel-close');
-      var playPauseBtn = document.getElementById('showreel-playpause');
-      var muteBtn = document.getElementById('showreel-mute');
-      var progress = document.getElementById('showreel-progress');
-      var progressBar = document.getElementById('showreel-progress-bar');
-      if (!launcher || !overlay) return;
-
-      var player = null;
-      var isOpen = false;
-      var closeTimer = null;
-
-      function onKeydown(e) {
-        if (e.key === 'Escape') closeShowreel();
-      }
-
-      function openShowreel() {
-        if (isOpen) return;
-        isOpen = true;
-        if (closeTimer) clearTimeout(closeTimer);
-        closeTimer = null;
-        window.dispatchEvent(new Event('raft:showreel-open'));
-
-        var rect = launcher.getBoundingClientRect();
-        morph.style.transition = 'none';
-        morph.style.top = rect.top + 'px';
-        morph.style.left = rect.left + 'px';
-        morph.style.width = rect.width + 'px';
-        morph.style.height = rect.height + 'px';
-        morph.style.borderRadius = getComputedStyle(launcher).borderRadius;
-
-        overlay.classList.add('active');
-        iframe.src = 'https://player.vimeo.com/video/' + VIDEO_ID + '?badge=0&autopause=0&player_id=showreel&app_id=58479&muted=0&autoplay=1&loop=0&title=0&byline=0&portrait=0&controls=0';
-
-        // Force layout so the "from" box above is committed before animating.
-        void morph.offsetHeight;
-
-        requestAnimationFrame(function () {
-          morph.style.transition = 'top 0.6s var(--showreel-ease), left 0.6s var(--showreel-ease), width 0.6s var(--showreel-ease), height 0.6s var(--showreel-ease), border-radius 0.6s var(--showreel-ease)';
-          morph.style.top = '0px';
-          morph.style.left = '0px';
-          morph.style.width = '100vw';
-          morph.style.height = '100vh';
-          morph.style.borderRadius = '0px';
-        });
-
-        document.body.style.overflow = 'hidden';
-        document.addEventListener('keydown', onKeydown);
-
-        if (window.Vimeo) {
-          player = new Vimeo.Player(iframe);
-          player.on('timeupdate', function (data) {
-            if (progressBar) progressBar.style.width = (data.percent * 100) + '%';
-          });
-          player.on('play', function () { setPlayPauseIcon(true); });
-          player.on('pause', function () { setPlayPauseIcon(false); });
-          player.on('ended', function () {
-            // Rest on the last frame instead of Vimeo's default end
-            // behavior (which can flash back to the first frame).
-            player.getDuration().then(function (duration) {
-              player.setCurrentTime(Math.max(0, duration - 0.05));
-            });
-            setPlayPauseIcon(false);
-          });
-        }
-      }
-
-      function closeShowreel() {
-        if (!isOpen) return;
-        isOpen = false;
-
-        var rect = launcher.getBoundingClientRect();
-        morph.style.transition = 'top 0.5s var(--showreel-ease), left 0.5s var(--showreel-ease), width 0.5s var(--showreel-ease), height 0.5s var(--showreel-ease), border-radius 0.5s var(--showreel-ease)';
-        morph.style.top = rect.top + 'px';
-        morph.style.left = rect.left + 'px';
-        morph.style.width = rect.width + 'px';
-        morph.style.height = rect.height + 'px';
-        morph.style.borderRadius = getComputedStyle(launcher).borderRadius;
-
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', onKeydown);
-
-        closeTimer = setTimeout(function () {
-          iframe.src = '';
-          player = null;
-          if (progressBar) progressBar.style.width = '0%';
-          setPlayPauseIcon(true);
-          setMuteIcon(false);
-          closeTimer = null;
-          window.dispatchEvent(new Event('raft:showreel-closed'));
-        }, 500);
-      }
-
-      function setPlayPauseIcon(playing) {
-        if (!playPauseBtn) return;
-        playPauseBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
-        playPauseBtn.setAttribute('aria-label', playing ? '一時停止' : '再生');
-      }
-
-      function setMuteIcon(muted) {
-        if (!muteBtn) return;
-        muteBtn.innerHTML = muted ? MUTED_SVG : UNMUTED_SVG;
-        muteBtn.setAttribute('aria-label', muted ? 'ミュート解除' : 'ミュート');
-      }
-
-      launcher.addEventListener('click', openShowreel);
-      launcher.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShowreel(); }
-      });
-      closeBtn.addEventListener('click', closeShowreel);
-
-      playPauseBtn.addEventListener('click', function () {
-        if (!player) return;
-        player.getPaused().then(function (paused) {
-          if (paused) player.play(); else player.pause();
-        });
-      });
-
-      muteBtn.addEventListener('click', function () {
-        if (!player) return;
-        player.getVolume().then(function (vol) {
-          if (vol > 0) {
-            player.setVolume(0);
-            setMuteIcon(true);
-          } else {
-            player.setVolume(1);
-            setMuteIcon(false);
-          }
-        });
-      });
-
-      progress.addEventListener('click', function (e) {
-        if (!player) return;
-        var rect = progress.getBoundingClientRect();
-        var pct = (e.clientX - rect.left) / rect.width;
-        player.getDuration().then(function (duration) {
-          player.setCurrentTime(pct * duration);
-        });
-      });
-    })();
-  </script>
-
-  <!-- Calendly Modal — triggered by any .open-calendly-modal element (nav
-       "Book a call" pill, desktop + mobile, and the bottom Connect CTA).
-       widget.js loads lazily on first open, never on page load. -->
-  <div class="calendly-modal-overlay" id="calendly-modal-overlay">
-    <div class="calendly-modal" id="calendly-modal" role="dialog" aria-modal="true" aria-label="Book a call">
-      <div class="calendly-modal-header">
-        <button class="calendly-modal-close" id="calendly-modal-close" type="button" aria-label="閉じる">
-          <svg width="14" height="14" viewBox="0 0 16.5332 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M0.268262 0.259611C0.440253 0.0933737 0.673395 0 0.916476 0C1.15956 0 1.3927 0.0933737 1.56469 0.259611L16.2412 14.4628C16.3313 14.5441 16.4036 14.6421 16.4538 14.751C16.5039 14.8599 16.5309 14.9774 16.533 15.0966C16.5352 15.2158 16.5125 15.3342 16.4664 15.4448C16.4203 15.5553 16.3516 15.6557 16.2645 15.74C16.1774 15.8243 16.0736 15.8907 15.9594 15.9354C15.8452 15.98 15.7229 16.002 15.5997 15.9999C15.4765 15.9978 15.3551 15.9717 15.2426 15.9232C15.13 15.8746 15.0288 15.8047 14.9448 15.7175L0.268262 1.51423C0.0964852 1.34779 0 1.12216 0 0.886921C0 0.651679 0.0964852 0.426056 0.268262 0.259611Z" fill="currentColor"/>
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2405 0.259611C16.4123 0.426056 16.5088 0.651679 16.5088 0.886921C16.5088 1.12216 16.4123 1.34779 16.2405 1.51423L1.564 15.7175C1.39011 15.8743 1.16012 15.9596 0.922484 15.9556C0.684845 15.9515 0.458111 15.8584 0.290049 15.6957C0.121987 15.5331 0.0257188 15.3136 0.021526 15.0837C0.0173331 14.8537 0.105543 14.6311 0.267572 14.4628L14.9441 0.259611C15.1161 0.0933737 15.3492 0 15.5923 0C15.8354 0 16.0685 0.0933737 16.2405 0.259611Z" fill="currentColor"/>
-          </svg>
-        </button>
-      </div>
-      <div class="calendly-modal-body">
-        <div class="calendly-inline-container" id="calendly-inline-container"></div>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function () {
-      var overlay = document.getElementById('calendly-modal-overlay');
-      var modal = document.getElementById('calendly-modal');
-      var closeBtn = document.getElementById('calendly-modal-close');
-      var container = document.getElementById('calendly-inline-container');
-      var triggers = document.querySelectorAll('.open-calendly-modal');
-      if (!overlay || !modal || !triggers.length) return;
-
-      var CALENDLY_URL = 'https://calendly.com/raftdesignstudio/30min';
-      var trigger = null;
-      var widgetInitialized = false;
-      var scriptPromise = null;
-
-      function loadCalendlyScript() {
-        if (scriptPromise) return scriptPromise;
-        scriptPromise = new Promise(function (resolve, reject) {
-          if (window.Calendly) { resolve(); return; }
-          var script = document.createElement('script');
-          script.src = 'https://assets.calendly.com/assets/external/widget.js';
-          script.async = true;
-          script.onload = resolve;
-          script.onerror = reject;
-          document.body.appendChild(script);
-        });
-        return scriptPromise;
-      }
-
-      function initWidget() {
-        if (widgetInitialized) return;
-        widgetInitialized = true;
-        window.Calendly.initInlineWidget({
-          url: CALENDLY_URL,
-          parentElement: container,
-          resize: true
-        });
-      }
-
-      function getFocusable() {
-        return Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'))
-          .filter(function (el) { return el.offsetParent !== null; });
-      }
-
-      function trapFocus(e) {
-        if (e.key !== 'Tab') return;
-        var focusable = getFocusable();
-        if (!focusable.length) return;
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-
-      function onKeydown(e) {
-        if (e.key === 'Escape') closeModal();
-        else trapFocus(e);
-      }
-
-      function openModal(el) {
-        trigger = el || document.activeElement;
-        overlay.classList.add('active');
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { overlay.classList.add('visible'); });
-        });
-        document.body.style.overflow = 'hidden';
-        if (closeBtn) closeBtn.focus();
-        document.addEventListener('keydown', onKeydown);
-        loadCalendlyScript().then(initWidget);
-      }
-
-      function closeModal() {
-        overlay.classList.remove('visible');
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', onKeydown);
-        setTimeout(function () { overlay.classList.remove('active'); }, 200);
-        if (trigger) trigger.focus();
-      }
-
-      triggers.forEach(function (el) {
-        el.addEventListener('click', function (e) { openModal(e.currentTarget); });
-      });
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      overlay.addEventListener('click', function (e) {
-        if (e.target === e.currentTarget) closeModal();
-      });
-    })();
-  </script>
-  <div class="hm-toggle" role="group" aria-label="Site version">
-    <svg class="hm-toggle-shape" width="51" height="208" viewBox="0 0 51 208" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><clipPath id="hm-shape"><path d="M51 208C51 186.891 36.0169 176 25 176H26C11.6406 176 0 164.359 0 150V56C1.54632e-06 42.7452 10.7452 32 24 32C35.4407 32 51 21.1088 51 0V208Z"/></clipPath></defs><path class="hm-toggle-fill" d="M51 208C51 186.891 36.0169 176 25 176H26C11.6406 176 0 164.359 0 150V56C1.54632e-06 42.7452 10.7452 32 24 32C35.4407 32 51 21.1088 51 0V208Z"/><path d="M51 208C51 186.891 36.0169 176 25 176H26C11.6406 176 0 164.359 0 150V56C1.54632e-06 42.7452 10.7452 32 24 32C35.4407 32 51 21.1088 51 0" stroke="white" stroke-opacity="0.3" stroke-width="2" clip-path="url(#hm-shape)"/></svg>
-    <div class="hm-toggle-items">
-    <span class="hm-toggle-item" aria-current="page"><svg width="24" height="24.1975" viewBox="0 0 24 24.1975" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.47454 7.93916L9.48151 7.94334C10.0997 8.32457 13.2799 9.63065 16.844 6.29019C18.2756 4.83636 18.9537 2.62356 18.9537 2.62356C18.9537 2.62356 17.4309 3.30726 16.2426 2.85006C15.4376 2.53783 14.6361 1.57535 14.4856 1.38369C14.1155 0.966917 13.6541 0.612869 13.1168 0.368938C11.0218 -0.581695 8.54691 0.368939 7.59558 2.48347C6.66794 4.54643 7.51264 6.92371 9.47454 7.93916Z" fill="currentColor"/><path d="M3.68754 24.1975L5.79789 15.7651L6.80218 15.7854L5.09537 24.1975H18.9053L17.1985 15.7854L18.2021 15.7651L20.3118 24.1975H24L21.3028 13.7203C20.9564 12.3132 19.826 9.7979 16.7755 9.68848H7.20014C4.14961 9.7972 3.04356 12.3132 2.69718 13.7203L0 24.1975H3.68754Z" fill="currentColor"/></svg>HUMAN</span>
-    <a class="hm-toggle-item" href="/ja/ai/"><svg width="24" height="20.2598" viewBox="0 0 24 20.2598" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.90625 14.7587L2.90625 20.2598H21.0135V14.7587L2.90625 14.7587ZM11.9599 18.627C11.3467 18.627 10.8503 18.1267 10.8503 17.5093C10.8503 16.8923 11.3467 16.392 11.9599 16.392C12.5726 16.392 13.069 16.8923 13.069 17.5093C13.069 18.1267 12.5726 18.627 11.9599 18.627Z" fill="currentColor"/><path d="M11.9566 10.371C12.7817 10.371 13.4507 9.69691 13.4507 8.86538C13.4507 8.03385 12.7817 7.35976 11.9566 7.35976C11.1314 7.35976 10.4625 8.03385 10.4625 8.86538C10.4625 9.69691 11.1314 10.371 11.9566 10.371Z" fill="currentColor"/><path d="M23.8612 0.889805C24.0584 0.673275 24.0436 0.337678 23.8288 0.139393C23.6148 -0.0588919 23.2823 -0.043528 23.085 0.172041L17.3617 5.24104C15.9972 3.81367 14.0838 2.92211 11.9623 2.92211C11.7141 2.92211 11.4692 2.93699 11.2272 2.96052C11.078 2.5193 10.8384 2.05167 10.4534 1.67766C9.92222 1.16059 9.21567 0.923892 8.36477 0.961821C6.53575 1.05112 5.28607 2.76799 4.78534 3.59954L0.914817 0.172041C0.718528 -0.043528 0.385026 -0.0588919 0.170632 0.139393C-0.0437618 0.337678 -0.0580547 0.673275 0.138711 0.889805L5.45473 6.72746C4.8225 7.83507 4.45517 9.11648 4.45517 10.4872C4.45517 11.6678 4.73198 12.7816 5.21127 13.7779L18.7119 13.7779C18.9153 13.3549 19.0735 12.9069 19.1978 12.4456C20.4628 11.9242 23.8345 10.37 23.4991 8.71847C23.4433 8.44481 23.278 8.22684 23.0207 8.0876C22.2489 7.67135 20.57 8.03575 19.1869 8.45921C19.0216 7.86771 18.7919 7.30263 18.4989 6.77835L23.8612 0.889805ZM5.27511 4.03308C5.67627 3.34844 6.81065 1.68198 8.3943 1.60469C9.0675 1.573 9.60777 1.75256 10.0065 2.13905C10.2772 2.40071 10.453 2.7315 10.5745 3.05798C9.03034 3.34988 7.65155 4.1147 6.5953 5.20311L5.27511 4.03308ZM11.9604 12.0091C10.2381 12.0091 8.84167 10.6015 8.84167 8.86538C8.84167 7.12979 10.2381 5.72163 11.9604 5.72163C13.6832 5.72163 15.0801 7.12979 15.0801 8.86538C15.0801 10.6015 13.6832 12.0091 11.9604 12.0091ZM22.7196 8.65509C22.833 8.71559 22.8606 8.78616 22.873 8.84666C23.0417 9.67965 21.104 10.8967 19.3622 11.674C19.4246 11.2861 19.468 10.8914 19.468 10.4862C19.468 10.008 19.4089 9.54474 19.3236 9.09151C20.7243 8.66037 22.1774 8.36367 22.7196 8.65509Z" fill="currentColor"/></svg>AI</a>
-    </div>
-  </div>
-  <script>
-    // Easter egg for anyone who opens the console.
-    (function () {
-      if (!window.console || !console.log) return;
-      console.log('%cRAFT DESIGN', 'color:#3DE83D;font-weight:700;font-size:14px;letter-spacing:.2em');
-      console.log('You found the engine room.\nThe machine-readable version lives at ' + location.origin + '/ja/ai/\nAI moves faster. People make the calls.');
-    })();
-  </script>
+  <button type="button" class="showreel-close" id="showreel-close" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+  <button type="button" class="showreel-playpause" id="showreel-playpause" aria-label="一時停止"></button>
+  <div class="showreel-progress" id="showreel-progress"><div class="showreel-progress-bar" id="showreel-progress-bar"></div></div>
+  <button type="button" class="showreel-mute" id="showreel-mute" aria-label="ミュート"></button>
+</div>
+<script src="https://player.vimeo.com/api/player.js"></script>
+<script src="/js/home.js" defer></script>
 </body>
 </html>

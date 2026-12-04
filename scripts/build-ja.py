@@ -220,7 +220,7 @@ def head_pass(src, en_page_url, ja_page_url, page):
         return m.group(1) + json.dumps(walk(data), ensure_ascii=False, indent=2) + m.group(3)
     src = re.sub(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', ld, src)
     # fonts + Japanese stylesheet
-    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap">\n  '
+    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" media="(min-width: 50rem)">\n  '
     src = src.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument', fonts + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument', 1)
     src = src.replace("</head>", '  <link rel="stylesheet" href="/css/ja.css?v=1">\n</head>', 1)
     return src

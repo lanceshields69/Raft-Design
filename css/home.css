@@ -29,12 +29,12 @@
 }
 .nav-cta { display: none; }
 /* Language switch (Figma 8:1944 / 31:30): two 24px circles, active one filled. Visible gap to "Let's talk" is 64px (47px + the 17px built into the 44px tap area). */
-.header__end { display: none; align-items: center; gap: 47px; }
-.lang-switch { display: flex; margin-right: -17px; }
-.lang-switch__btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 12px; line-height: 18px; letter-spacing: 0; }
-.lang-switch__btn > span { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: .75px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; color: color-mix(in srgb, currentColor 60%, transparent); transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
-.lang-switch__btn:first-child > span { transform: translateX(7px); }
-.lang-switch__btn:last-child > span { transform: translateX(-7px); }
+.header__end { display: none; align-items: center; gap: 51px; }
+.lang-switch { display: flex; margin-right: -13px; }
+.lang-switch__btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; font-size: 14px; line-height: 20px; letter-spacing: 0; }
+.lang-switch__btn > span { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: .75px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; color: color-mix(in srgb, currentColor 60%, transparent); transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; }
+.lang-switch__btn:first-child > span { transform: translateX(5px); }
+.lang-switch__btn:last-child > span { transform: translateX(-5px); }
 .lang-switch__btn[lang="ja"] { font-family: 'Noto Sans JP', var(--font-sans); }
 .lang-switch__btn.is-active > span { color: inherit; background: currentColor; border-color: transparent; }
 .lang-switch__btn i { font-style: normal; }

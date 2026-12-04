@@ -220,10 +220,27 @@ def head_pass(src, en_page_url, ja_page_url, page):
         return m.group(1) + json.dumps(walk(data), ensure_ascii=False, indent=2) + m.group(3)
     src = re.sub(r'(<script type="application/ld\+json">)([\s\S]*?)(</script>)', ld, src)
     # fonts + Japanese stylesheet
-    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500&display=swap" media="(min-width: 50rem)">\n  '
+    # Kozuka Gothic (Adobe Fonts kit) on desktop only; phones use system Japanese fonts. Noto Serif JP stays for serif text.
+    fonts = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&display=swap" media="(min-width: 50rem)">\n  '
+    fonts += TYPEKIT
     src = src.replace('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument', fonts + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument', 1)
     src = src.replace("</head>", '  <link rel="stylesheet" href="/css/ja.css?v=1">\n</head>', 1)
     return src
+
+TYPEKIT = """<link rel="preconnect" href="https://use.typekit.net" crossorigin media="(min-width: 50rem)">
+  <script>
+    if (window.matchMedia('(min-width: 50rem)').matches) {
+      (function(d) {
+        var config = {
+          kitId: 'tqh2fwb',
+          scriptTimeout: 3000,
+          async: true
+        },
+        h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\\bwf-loading\\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+      })(document);
+    }
+  </script>
+  """
 
 # ---------- build one page ----------
 def drop_untranslated(src):

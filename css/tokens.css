@@ -40,7 +40,7 @@
   --space-16: 64px;
   --space-24: 96px;
   --space-40: 160px;
-  --radius-media: 20px;     /* image / video corner radius */
+  --radius-media: 12px;     /* image / video corner radius */
   --gutter: 32px;           /* page side padding, all breakpoints */
   --col-gap: 32px;
   --tap: 44px;              /* minimum tap target */

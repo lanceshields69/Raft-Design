@@ -2,6 +2,7 @@
 
 body.page-work { --bg: var(--color-mist); }
 .page-work--detail { --gutter: 32px; }
+@media (max-width: 49.99rem) { .page-work--detail { --gutter: 24px; } }
 
 /* ---- Index heading ---- */
 .work-hero { padding: 64px var(--gutter) 64px; display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); }

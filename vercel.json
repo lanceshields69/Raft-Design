@@ -64,6 +64,46 @@
       "source": "/design-system.html",
       "destination": "/design-system/",
       "permanent": true
+    },
+    {
+      "source": "/ja/work",
+      "destination": "/ja/projects",
+      "permanent": true
+    },
+    {
+      "source": "/ja/work/",
+      "destination": "/ja/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/work/:slug",
+      "destination": "/ja/projects/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/ja/work/:slug/",
+      "destination": "/ja/projects/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/about",
+      "destination": "/ja/studio",
+      "permanent": true
+    },
+    {
+      "source": "/ja/about/",
+      "destination": "/ja/studio/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/services",
+      "destination": "/ja/offerings",
+      "permanent": true
+    },
+    {
+      "source": "/ja/services/",
+      "destination": "/ja/offerings/",
+      "permanent": true
     }
   ],
   "rewrites": [

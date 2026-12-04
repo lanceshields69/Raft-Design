@@ -9,8 +9,8 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 ## Studio
 - [Home (English)](https://raftdesign.studio/): Positioning, selected projects, the studio's offerings in brief, client list, and latest journal articles.
 - [Home (Japanese)](https://raftdesign.studio/ja/): Japanese version of the home page.
-- [Studio](https://raftdesign.studio/studio/) / [日本語](https://raftdesign.studio/ja/about/): The studio, founder Lance Shields' background (Adobe, Walmart, a decade leading a Tokyo design team, an SF design studio), client roster, awards, and how Raft builds with AI.
-- [Offerings and services](https://raftdesign.studio/offerings/) / [日本語](https://raftdesign.studio/ja/services/): Five service areas: branding, digital products, websites, AI interfaces and agents, and globalization, and how Raft works with clients.
+- [Studio](https://raftdesign.studio/studio/) / [日本語](https://raftdesign.studio/ja/studio/): The studio, founder Lance Shields' background (Adobe, Walmart, a decade leading a Tokyo design team, an SF design studio), client roster, awards, and how Raft builds with AI.
+- [Offerings and services](https://raftdesign.studio/offerings/) / [日本語](https://raftdesign.studio/ja/offerings/): Five service areas: branding, digital products, websites, AI interfaces and agents, and globalization, and how Raft works with clients.
 - [Labs](https://raftdesign.studio/labs/) / [日本語](https://raftdesign.studio/ja/labs/): Six self-initiated experiments in AI product design, prototyping, and emerging tools.
 - [News](https://raftdesign.studio/news/): Essays and launch announcements from the studio, as a card grid linking to each Journal article.
 - [Contact](https://raftdesign.studio/contact/) / [日本語](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.
@@ -21,11 +21,11 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 
 ## Projects
 - [Projects index (English)](https://raftdesign.studio/projects/)
-- [Work index (Japanese)](https://raftdesign.studio/ja/work/)
+- [Work index (Japanese)](https://raftdesign.studio/ja/projects/)
 
 ## Raft projects
-- [LegalOn: Global AI Brand Platform](https://raftdesign.studio/projects/legalon/) / [日本語](https://raftdesign.studio/ja/work/legalon/): Brand and product platform for seven AI products built on the "ON" concept, with teams in Tokyo and the U.S.
-- [AI Design LA: Community Platform and Brand Identity](https://raftdesign.studio/projects/ai-design-la/): Visual identity and website for a Los Angeles AI design community co-founded by our founder. English page only.
+- [LegalOn: Global AI Brand Platform](https://raftdesign.studio/projects/legalon/) / [日本語](https://raftdesign.studio/ja/projects/legalon/): Brand and product platform for seven AI products built on the "ON" concept, with teams in Tokyo and the U.S.
+- [AI Design LA: Community Platform and Brand Identity](https://raftdesign.studio/projects/ai-design-la/) / [日本語](https://raftdesign.studio/ja/projects/ai-design-la/): Visual identity and website for a Los Angeles AI design community co-founded by our founder. English page only.
 - [Keel (pre-release)](https://designwithkeel.com/): A product we are building that turns a company's website into a brand guide and design foundations for people and AI tools. In private beta.
 - [Design Intelligence Engine](https://design-intelligence-engine.lovable.app/?lang=en): A site scanner we built that scores how well a site is designed and built, including how readable it is to LLMs and search.
 - [Raft Design & Brand System](https://raftdesign.studio/design-system-deck/): Our own design and brand system: tokens, components, voice, motion, templates, and DESIGN.md. English only.
@@ -33,14 +33,14 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 ## Experience behind the studio
 Raft is founder-led. The work below was led by our founder before Raft, at Walmart, Adobe, and previous studios.
 
-- [Walmart: AI-First Shopping Experience](https://raftdesign.studio/projects/walmart/) / [日本語](https://raftdesign.studio/ja/work/walmart/): AI shopping features layered onto search, led by our founder as Design Director at Walmart.
-- [Adobe Express Photos: 0-to-1 AI Product Design](https://raftdesign.studio/projects/adobe-express-photos/) / [日本語](https://raftdesign.studio/ja/work/adobe-express-photos/): AI-powered desktop image editor, led by our founder at Adobe.
-- [Adobe Express Enterprise: Embed SDK and Plugin Ecosystem](https://raftdesign.studio/projects/adobe-express-enterprise/) / [日本語](https://raftdesign.studio/ja/work/adobe-express-enterprise/): Embeddable editors, SDK, and plugin marketplace, led by our founder at Adobe.
-- [Modular Suite for XD: Design Collaboration Tools](https://raftdesign.studio/projects/modular-suite-xd/) / [日本語](https://raftdesign.studio/ja/work/modular-suite-xd/): Three collaboration plugins for Adobe XD, from our founder's time at Adobe.
-- [Fitbit: Interactive Retail Experience](https://raftdesign.studio/projects/fitbit/) / [日本語](https://raftdesign.studio/ja/work/fitbit/): Guided in-store product experience in 1,000+ Best Buy and Target stores, led by our founder at a previous studio.
-- [California Walnuts: Brand and Digital Experience](https://raftdesign.studio/projects/california-walnuts/) / [日本語](https://raftdesign.studio/ja/work/california-walnuts/): Creative direction and UX/UI design for walnuts.org, led by our founder at a previous studio.
-- [That's Not Cool: Webby Award-Winning Non-Profit Site](https://raftdesign.studio/projects/thats-not-cool/) / [日本語](https://raftdesign.studio/ja/work/thats-not-cool/): Redesign of a teen digital-relationships site for Futures Without Violence, led by our founder at a previous studio.
-- [Modere: Japanese Market Platform Redesign](https://raftdesign.studio/projects/modere/) / [日本語](https://raftdesign.studio/ja/work/modere/): Modere.co.jp rebuilt into a community-powered wellness platform, led by our founder at a previous studio.
+- [Walmart: AI-First Shopping Experience](https://raftdesign.studio/projects/walmart/) / [日本語](https://raftdesign.studio/ja/projects/walmart/): AI shopping features layered onto search, led by our founder as Design Director at Walmart.
+- [Adobe Express Photos: 0-to-1 AI Product Design](https://raftdesign.studio/projects/adobe-express-photos/) / [日本語](https://raftdesign.studio/ja/projects/adobe-express-photos/): AI-powered desktop image editor, led by our founder at Adobe.
+- [Adobe Express Enterprise: Embed SDK and Plugin Ecosystem](https://raftdesign.studio/projects/adobe-express-enterprise/) / [日本語](https://raftdesign.studio/ja/projects/adobe-express-enterprise/): Embeddable editors, SDK, and plugin marketplace, led by our founder at Adobe.
+- [Modular Suite for XD: Design Collaboration Tools](https://raftdesign.studio/projects/modular-suite-xd/) / [日本語](https://raftdesign.studio/ja/projects/modular-suite-xd/): Three collaboration plugins for Adobe XD, from our founder's time at Adobe.
+- [Fitbit: Interactive Retail Experience](https://raftdesign.studio/projects/fitbit/) / [日本語](https://raftdesign.studio/ja/projects/fitbit/): Guided in-store product experience in 1,000+ Best Buy and Target stores, led by our founder at a previous studio.
+- [California Walnuts: Brand and Digital Experience](https://raftdesign.studio/projects/california-walnuts/) / [日本語](https://raftdesign.studio/ja/projects/california-walnuts/): Creative direction and UX/UI design for walnuts.org, led by our founder at a previous studio.
+- [That's Not Cool: Webby Award-Winning Non-Profit Site](https://raftdesign.studio/projects/thats-not-cool/) / [日本語](https://raftdesign.studio/ja/projects/thats-not-cool/): Redesign of a teen digital-relationships site for Futures Without Violence, led by our founder at a previous studio.
+- [Modere: Japanese Market Platform Redesign](https://raftdesign.studio/projects/modere/) / [日本語](https://raftdesign.studio/ja/projects/modere/): Modere.co.jp rebuilt into a community-powered wellness platform, led by our founder at a previous studio.
 - Earlier clients named on the [Design Foundation page](https://raftdesign.studio/design-foundation/): Cloud Cruiser (acquired by HPE, 2017), Health Catalyst (Nasdaq IPO, 2019), OrderDynamics (acquired by Tecsys, 2018), Leadspace (still operating), Rally Health, and Besure.
 
 ## AI Tools

@@ -230,10 +230,13 @@ def head_pass(src, en_page_url, ja_page_url, page):
 def drop_untranslated(src):
     gone = [x for x in ALL_SLUGS if x not in ARTICLES]
     for slug in gone:
-        src = re.sub(r'\s*<li>(?:(?!</li>).)*?/journal/' + re.escape(slug) + r'/(?:(?!</li>).)*?</li>', '', src, flags=re.S) if "/journal/" + slug in src else src
-        src = re.sub(r'\s*<li>(?:(?!</li>).)*?href="' + re.escape(slug) + r'/"(?:(?!</li>).)*?</li>', '', src, flags=re.S)
+        src = re.sub(r'\s*<li(?: [^>]*)?>(?:(?!</li>).)*?/journal/' + re.escape(slug) + r'/(?:(?!</li>).)*?</li>', '', src, flags=re.S) if "/journal/" + slug in src else src
+        src = re.sub(r'\s*<li(?: [^>]*)?>(?:(?!</li>).)*?href="' + re.escape(slug) + r'/"(?:(?!</li>).)*?</li>', '', src, flags=re.S)
         src = re.sub(r'\s*<article class="press-slide">(?:(?!</article>).)*?journal/' + re.escape(slug) + r'/(?:(?!</article>).)*?</article>', '', src, flags=re.S)
-    src = re.sub(r'(<p class="news__count">All <sup>)\d+(</sup>)', lambda m: m.group(1) + str(len(ARTICLES)) + m.group(2), src)
+    if 'data-news-filters' in src:  # recount the filter buttons from the cards that remain
+        cats = re.findall(r'<li data-cat="([a-z]+)">', src)
+        for f, n in (("all", len(cats)), ("article", cats.count("article")), ("press", cats.count("press"))):
+            src = re.sub(r'(data-filter="' + f + r'"[^>]*>[^<]*<sup>)\d+(</sup>)', lambda m: m.group(1) + str(n) + m.group(2), src)
     return src
 
 def build(en_path, ja_path, transform=None):

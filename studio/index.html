@@ -151,7 +151,11 @@
       <div>
         <p class="st-statement st-statement--sm">25+ years of design leadership across brand and product, split between big tech, agency, startup and enterprise work in the U.S. and Japan.</p>
         <p class="st-body">Before leading design at Adobe and Walmart, I ran an award-winning design studio in San Francisco, doing brand and product work for funded startups and Fortune 500s alike. Some of that startup design judgment is still holding up: an IPO, a couple of acquisitions, and several still running growing businesses.</p>
-        <a class="action" href="https://lanceshields.design" target="_blank" rel="noopener">More about Lance <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        <div class="st-bio-more" id="bio-more" hidden>
+          <p class="st-body">I also led a Tokyo design team for a decade, building Hitachi and ANA Airlines' global brand sites and winning a Good Design Award for Hitachi.com. At Adobe, I built its first international design team, then led AI product design at Adobe Express. Most recently, Design Director at Walmart, shaping AI shopping experiences for 580M monthly visitors.</p>
+          <p class="st-body">That cross-market, cross-discipline instinct now drives Raft's flagship work: LegalOn's brand and product platform across seven AI products. I lead every engagement directly. I take on projects like a traditional studio, brand and product through to shipped work, and if needed I can embed as fractional design leadership when a team's scaling and needs senior direction.</p>
+        </div>
+        <button class="action st-bio-toggle" type="button" aria-expanded="false" aria-controls="bio-more" data-bio-toggle><span data-bio-label>More about Lance</span> <span class="icon icon--arrow" aria-hidden="true"></span></button>
       </div>
     </div>
   </section>
@@ -272,6 +276,16 @@
       b.setAttribute('aria-expanded', String(open));
       extra.forEach(function (e) { e.hidden = !open; });
       b.querySelector('[data-awards-label]').textContent = open ? 'Fewer awards' : 'More awards';
+    });
+  })();
+  (function () {
+    var b = document.querySelector('[data-bio-toggle]'), m = document.getElementById('bio-more');
+    if (!b || !m) return;
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      m.hidden = !open;
+      b.querySelector('[data-bio-label]').textContent = open ? 'Show less' : 'More about Lance';
     });
   })();
 </script>

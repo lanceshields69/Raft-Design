@@ -721,8 +721,8 @@ ${cardsHtml.join('\n')}
   const extraCss = isJa ? '\n  <link rel="stylesheet" href="../ja.css">' : '';
 
   const fontOpts = isJa
-    ? { jpWeights: '400;500;600;700;900', kode: false, typekit: true }
-    : { interWeights: '200;14..32,300;14..32,400;14..32,500;14..32,700;14..32,900', kode: false, typekit: true };
+    ? { jpWeights: '400;500;600;700;900', kode: false, typekit: false }
+    : { interWeights: '200;14..32,300;14..32,400;14..32,500;14..32,700;14..32,900', kode: false, typekit: false };
 
   return page({ lang, stylesPath, imagesPath, extraCss, head, journalHref, langSwitch, bodyMain, fontOpts });
 }

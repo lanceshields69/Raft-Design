@@ -57,3 +57,5 @@ html[lang="ja"] .of-service__lead { font-size: clamp(17px, 1.32vw, 24px); line-h
 }
 /* Studio hero paragraph: a step smaller so it runs one line shorter */
 html[lang="ja"] .st-hero__lead { font-size: clamp(21px, 2.1vw, 38px); line-height: 1.55; }
+/* Home headline stays in English on the Japanese page: restore the Latin display styling */
+html[lang="ja"] h1.t-display[lang="en"] { font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 400; font-size: var(--fs-display-en, clamp(49px, 6.5vw, 109px)); line-height: 1.02 !important; letter-spacing: -.065em !important; text-wrap: wrap; }

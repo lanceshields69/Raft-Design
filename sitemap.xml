@@ -12,24 +12,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/" />
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/projects/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/projects/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -43,21 +26,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/projects/legalon/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/projects/adobe-express-photos/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/projects/adobe-express-photos/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -71,21 +40,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/projects/walmart/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/projects/adobe-express-enterprise/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/projects/adobe-express-enterprise/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -99,21 +54,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/projects/modere/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/projects/modular-suite-xd/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/projects/modular-suite-xd/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -128,16 +69,6 @@
 
   <url>
     <loc>https://raftdesign.studio/labs/</loc>
-    <lastmod>2026-09-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/labs/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/labs/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/labs/" />
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/labs/</loc>
     <lastmod>2026-09-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -164,27 +95,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/" />
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/tools/</loc>
-    <lastmod>2026-08-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/tools/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/tools/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/tools/" />
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/tools/</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -204,27 +115,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/design-foundation/</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/design-foundation/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/design-foundation/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/design-foundation/" />
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/design-system/</loc>
-    <lastmod>2026-09-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/design-system/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/design-system/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/design-system/" />
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/design-system/</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -241,24 +132,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/studio/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/contact/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/contact/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/contact/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/contact/" />
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/ja/contact/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -348,6 +222,173 @@
   </url>
 
   <url>
+    <loc>https://raftdesign.studio/ai.md</loc>
+    <lastmod>2026-10-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/ai.md" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/ai.md" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/ai.md" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/offerings/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/projects/fitbit/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/projects/california-walnuts/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/projects/thats-not-cool/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+
+  <!-- Japanese (日本語) pages: /ja/ -->
+
+  <url>
+    <loc>https://raftdesign.studio/ja/</loc>
+    <lastmod>2026-09-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/legalon/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/adobe-express-photos/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/walmart/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/adobe-express-enterprise/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/modere/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/projects/modular-suite-xd/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/labs/</loc>
+    <lastmod>2026-09-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/labs/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/labs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/labs/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/journal/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/tools/</loc>
+    <lastmod>2026-08-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/tools/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/tools/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/design-foundation/</loc>
+    <lastmod>2026-09-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/design-foundation/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/design-foundation/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/design-foundation/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/design-system/</loc>
+    <lastmod>2026-09-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/design-system/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/design-system/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/design-system/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/studio/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/contact/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/contact/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/contact/" />
+  </url>
+
+  <url>
     <loc>https://raftdesign.studio/ja/journal/i-built-a-version-of-my-website-for-machines/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -415,16 +456,6 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ai.md</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/ai.md" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/ai.md" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/ai.md" />
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/ja/ai.md</loc>
     <lastmod>2026-10-18</lastmod>
     <changefreq>monthly</changefreq>
@@ -435,13 +466,6 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/offerings/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/ja/offerings/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -449,21 +473,7 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/projects/fitbit/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/ja/projects/fitbit/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://raftdesign.studio/projects/california-walnuts/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
@@ -477,19 +487,11 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/projects/thats-not-cool/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/ja/projects/thats-not-cool/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
-
 
   <url>
     <loc>https://raftdesign.studio/ja/projects/ai-design-la/</loc>
@@ -504,5 +506,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
 </urlset>

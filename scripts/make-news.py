@@ -7,7 +7,10 @@ j = open(R + "/journal/index.html").read()
 cards = re.findall(r'<li><a class="j-card" href="([^"]+)/"><img src="\.\./images/([^"]+)"[^>]*>.*?<span class="j-card__title">([^<]*)</span>', j)
 SITE = "https://raftdesign.studio"
 TITLE, DESC = "News | Raft Design", "Essays and launch announcements from the studio."
-li = "".join(f'''    <li><a class="news-card" href="../journal/{s}/"><span class="news-card__media"><img src="../images/{img}" alt="" loading="lazy"><span class="news-card__tag">Article</span></span><span class="news-card__title">{t}</span></a></li>\n''' for s, img, t in cards)
+def tag(slug):  # card pill: "category" from journal/data/<slug>.json, default "Article"
+    try: return json.load(open(f"{R}/journal/data/{slug}.json")).get("category", "Article")
+    except FileNotFoundError: return "Article"
+li = "".join(f'''    <li><a class="news-card" href="../journal/{s}/"><span class="news-card__media"><img src="../images/{img}" alt="" loading="lazy"><span class="news-card__tag">{tag(s)}</span></span><span class="news-card__title">{t}</span></a></li>\n''' for s, img, t in cards)
 head, rest = j.split("<!--seo:start-->")[0], j.split("<!--seo:end-->")[1]
 org = re.search(r'<script type="application/ld\+json">\s*(\{[^<]*"@type": "Organization"[^<]*\})\s*</script>', j, re.S).group(1)
 ld = [json.loads(org), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News", "url": SITE + "/news/", "inLanguage": "en",

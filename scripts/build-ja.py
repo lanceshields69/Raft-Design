@@ -278,7 +278,7 @@ def article_transform(slug):
         body = []
         for s in ja["sections"]:
             if s.get("heading"): body.append(f"<h2>{html.escape(s['heading'])}</h2>")
-            for p in s["paragraphs"]: body.append(f"<p>{p}</p>")
+            for p in s["paragraphs"]: body.append(p if isinstance(p, str) and p.startswith("<figure") else f"<p>{p}</p>")
         i = src.index('<div class="j-body">') + len('<div class="j-body">')
         j = src.index('<nav class="j-next"')
         # keep closing </div> of j-body

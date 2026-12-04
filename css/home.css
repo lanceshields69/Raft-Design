@@ -17,7 +17,7 @@
   position: relative; display: flex; align-items: center; justify-content: space-between;
   height: 110px; padding: 10px var(--gutter) 0;
 }
-.logo { --ls: 1; display: inline-flex; align-items: center; gap: calc(24px * var(--ls)); min-height: var(--tap); font-size: 0; line-height: 0; }  /* RAFT text is hidden; the wordmark is outlined artwork (Figma 8:1945) */
+.logo { --ls: 1; display: inline-flex; align-items: center; gap: calc(20px * var(--ls)); min-height: var(--tap); font-size: 0; line-height: 0; }  /* RAFT text is hidden; the wordmark is outlined artwork (Figma 8:1945) */
 .logo::before, .logo::after { content: ""; flex: none; background: currentColor; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; mask-repeat: no-repeat; mask-position: center; mask-size: contain; }
 .logo::before { width: calc(49.714px * var(--ls)); height: calc(40px * var(--ls)); -webkit-mask-image: url(../images/logo-icon.svg); mask-image: url(../images/logo-icon.svg); }
 .logo::after { width: calc(88.957px * var(--ls)); height: calc(15.844px * var(--ls)); -webkit-mask-image: url(../images/logo-wordmark.svg); mask-image: url(../images/logo-wordmark.svg); }

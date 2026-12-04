@@ -92,6 +92,10 @@ body {
   --muted: color-mix(in srgb, var(--fg) 55%, transparent);
 }
 
+@media (max-width: 49.99rem) {
+  :root { --gutter: 24px; }   /* mobile side margin */
+}
+
 @media (min-width: 50rem) {
   :root { --fs-action: 30px; --fs-quote: clamp(30px, 2.65vw, 48px); }
 }

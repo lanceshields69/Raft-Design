@@ -164,7 +164,7 @@
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/projects.css">
   <link rel="stylesheet" href="/css/journal.css?v=4">
-  <link rel="stylesheet" href="/css/news.css?v=1">
+  <link rel="stylesheet" href="/css/news.css?v=3">
   <link rel="stylesheet" href="/css/ja.css?v=1">
 </head>
 <body class="page-work page-journal page-news" id="top">
@@ -191,16 +191,20 @@
 <main class="news" data-bg="#f4f4f4" data-fg="#171916">
   <div class="news__head">
     <h1>ニュース</h1>
-    <p class="news__count">すべて <sup>7</sup></p>
+    <div class="news__filters" role="group" aria-label="絞り込み" data-news-filters>
+      <button class="news__filter is-active" type="button" data-filter="all" aria-pressed="true">すべて <sup>7</sup></button>
+      <button class="news__filter" type="button" data-filter="article" aria-pressed="false">記事 <sup>5</sup></button>
+      <button class="news__filter" type="button" data-filter="press" aria-pressed="false">プレス <sup>2</sup></button>
+    </div>
   </div>
   <ul class="news__grid">
-    <li><a class="news-card" href="/ja/journal/raft-relaunches-as-a-brand-launch-studio/"><span class="news-card__media"><img src="/images/rebrand-article-header.jpg" alt="" loading="lazy"><span class="news-card__tag">プレス</span></span><span class="news-card__title">Raft、Brand Launch Studioとして生まれ変わる</span></a></li>
-    <li><a class="news-card" href="/ja/journal/stop-adding-ai-to-the-design-process/"><span class="news-card__media"><img src="/images/article-img-stop-adding-ai.jpg" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIをデザインプロセスに追加するのはやめよう。再設計しよう。</span></a></li>
-    <li><a class="news-card" href="/ja/journal/why-i-built-a-raft-not-a-ship/"><span class="news-card__media"><img src="/images/why-build-raft.jpg" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">船ではなく、いかだをつくった理由</span></a></li>
-    <li><a class="news-card" href="/ja/journal/ai-native-designer-phase-one/"><span class="news-card__media"><img src="/images/article-img-ai-native-designer-was-phase-1.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIネイティブ・デザイナーは、フェーズ1にすぎなかった</span></a></li>
-    <li><a class="news-card" href="/ja/journal/how-i-use-ai/"><span class="news-card__media"><img src="/images/article-img-how-i-use-ai.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">私のAIの使い方</span></a></li>
-    <li><a class="news-card" href="/ja/journal/designing-for-awareness-how-multimodal/"><span class="news-card__media"><img src="/images/article-img-Designing-for-Awareness.png" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">状況認識のためのデザイン：マルチモーダルAIがインタラクションの未来を変える</span></a></li>
-    <li><a class="news-card" href="/ja/journal/stop-treating-ai-like-cheating-on-your-homework/"><span class="news-card__media"><img src="/images/article-img-stop-treating-ai.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIを宿題のカンニングのように扱うのはやめよう：AIネイティブなデザインチームのためのプレイブック</span></a></li>
+    <li data-cat="press"><a class="news-card" href="/ja/journal/raft-relaunches-as-a-brand-launch-studio/"><span class="news-card__media"><img src="/images/rebrand-article-header.jpg" alt="" loading="lazy"><span class="news-card__tag">プレス</span></span><span class="news-card__title">Raft、Brand Launch Studioとして生まれ変わる</span></a></li>
+    <li data-cat="article"><a class="news-card" href="/ja/journal/stop-adding-ai-to-the-design-process/"><span class="news-card__media"><img src="/images/article-img-stop-adding-ai.jpg" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIをデザインプロセスに追加するのはやめよう。再設計しよう。</span></a></li>
+    <li data-cat="press"><a class="news-card" href="/ja/journal/why-i-built-a-raft-not-a-ship/"><span class="news-card__media"><img src="/images/why-build-raft.jpg" alt="" loading="lazy"><span class="news-card__tag">プレス</span></span><span class="news-card__title">船ではなく、いかだをつくった理由</span></a></li>
+    <li data-cat="article"><a class="news-card" href="/ja/journal/ai-native-designer-phase-one/"><span class="news-card__media"><img src="/images/article-img-ai-native-designer-was-phase-1.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIネイティブ・デザイナーは、フェーズ1にすぎなかった</span></a></li>
+    <li data-cat="article"><a class="news-card" href="/ja/journal/how-i-use-ai/"><span class="news-card__media"><img src="/images/article-img-how-i-use-ai.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">私のAIの使い方</span></a></li>
+    <li data-cat="article"><a class="news-card" href="/ja/journal/designing-for-awareness-how-multimodal/"><span class="news-card__media"><img src="/images/article-img-Designing-for-Awareness.png" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">状況認識のためのデザイン：マルチモーダルAIがインタラクションの未来を変える</span></a></li>
+    <li data-cat="article"><a class="news-card" href="/ja/journal/stop-treating-ai-like-cheating-on-your-homework/"><span class="news-card__media"><img src="/images/article-img-stop-treating-ai.webp" alt="" loading="lazy"><span class="news-card__tag">記事</span></span><span class="news-card__title">AIを宿題のカンニングのように扱うのはやめよう：AIネイティブなデザインチームのためのプレイブック</span></a></li>
   </ul>
 </main>
 <footer class="work-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
@@ -219,5 +223,6 @@
   </div>
 </footer>
 <script src="/js/home.js" defer></script>
+<script src="/js/news-filter.js" defer></script>
 </body>
 </html>

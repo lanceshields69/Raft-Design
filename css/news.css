@@ -13,3 +13,11 @@
 .news-card__tag { position: absolute; top: 30px; right: 30px; padding: 6px 16px; border: 1px solid #fff; border-radius: 999px; background: rgba(23,25,22,.55); color: #fff; font-size: 16px; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.2; }
 .news-card__title { font-size: 24px; line-height: 1.12; letter-spacing: -.03em; font-weight: 400; max-width: 20em; text-wrap: pretty; }
 @media (max-width: 49.99rem) { .news { padding-top: 140px; } .news__grid { margin-top: 56px; } .news-card__tag { top: 16px; right: 16px; } }
+/* Filters: All / Articles / Press */
+.news__filters { display: flex; align-items: baseline; gap: 28px; }
+.news__filter { font: inherit; font-size: 24px; letter-spacing: -.03em; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; transition: color .2s; }
+.news__filter sup { font-size: .5em; vertical-align: super; }
+.news__filter:hover, .news__filter.is-active { color: var(--fg); }
+.news__filter:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 2px; }
+.news__grid > li[hidden] { display: none; }
+@media (max-width: 49.99rem) { .news__head { flex-direction: column; align-items: flex-start; gap: 20px; } .news__filters { gap: 22px; } .news__filter { font-size: 20px; white-space: nowrap; } }

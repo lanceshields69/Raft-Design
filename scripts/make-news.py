@@ -10,7 +10,7 @@ TITLE, DESC = "News | Raft Design", "Essays and launch announcements from the st
 def tag(slug):  # card pill: "category" from journal/data/<slug>.json, default "Article"
     try: return json.load(open(f"{R}/journal/data/{slug}.json")).get("category", "Article")
     except FileNotFoundError: return "Article"
-li = "".join(f'''    <li><a class="news-card" href="../journal/{s}/"><span class="news-card__media"><img src="../images/{img}" alt="" loading="lazy"><span class="news-card__tag">{tag(s)}</span></span><span class="news-card__title">{t}</span></a></li>\n''' for s, img, t in cards)
+li = "".join(f'''    <li data-cat="{tag(s).lower()}"><a class="news-card" href="../journal/{s}/"><span class="news-card__media"><img src="../images/{img}" alt="" loading="lazy"><span class="news-card__tag">{tag(s)}</span></span><span class="news-card__title">{t}</span></a></li>\n''' for s, img, t in cards)
 head, rest = j.split("<!--seo:start-->")[0], j.split("<!--seo:end-->")[1]
 org = re.search(r'<script type="application/ld\+json">\s*(\{[^<]*"@type": "Organization"[^<]*\})\s*</script>', j, re.S).group(1)
 ld = [json.loads(org), {"@context": "https://schema.org", "@type": "CollectionPage", "name": "News", "url": SITE + "/news/", "inLanguage": "en",
@@ -22,16 +22,21 @@ seo = "<!--seo:start-->\n  " + "\n  ".join([f"<title>{E(TITLE)}</title>", f'<met
       f'<meta property="og:image" content="{SITE}/images/social.jpg">', '<meta property="og:type" content="website">', '<meta property="og:locale" content="en_US">', f'<meta property="og:url" content="{SITE}/news/">',
       '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{E(TITLE)}">', f'<meta name="twitter:description" content="{E(DESC)}">', f'<meta name="twitter:image" content="{SITE}/images/social.jpg">'] +
       [f'<script type="application/ld+json">\n{json.dumps(d, ensure_ascii=False, indent=2)}\n</script>' for d in ld]) + "\n  <!--seo:end-->"
-rest = rest.replace('journal.css?v=4', 'journal.css?v=4">\n  <link rel="stylesheet" href="../css/news.css?v=1', 1)
+rest = rest.replace('journal.css?v=4', 'journal.css?v=4">\n  <link rel="stylesheet" href="../css/news.css?v=3', 1)
 rest = rest.replace('page-work page-journal', 'page-work page-journal page-news', 1)
 main = f'''<main class="news" data-bg="#f4f4f4" data-fg="#171916">
   <div class="news__head">
     <h1>News</h1>
-    <p class="news__count">All <sup>{len(cards)}</sup></p>
+    <div class="news__filters" role="group" aria-label="Filter" data-news-filters>
+      <button class="news__filter is-active" type="button" data-filter="all" aria-pressed="true">All <sup>{len(cards)}</sup></button>
+      <button class="news__filter" type="button" data-filter="article" aria-pressed="false">Articles <sup>{sum(tag(s) == "Article" for s, _, _ in cards)}</sup></button>
+      <button class="news__filter" type="button" data-filter="press" aria-pressed="false">Press <sup>{sum(tag(s) == "Press" for s, _, _ in cards)}</sup></button>
+    </div>
   </div>
   <ul class="news__grid">
 {li}  </ul>
 </main>'''
+rest = rest.replace('<script src="../js/home.js" defer></script>', '<script src="../js/home.js" defer></script>\n<script src="../js/news-filter.js" defer></script>', 1)
 rest = re.sub(r'<main class="journal-index".*?</main>', lambda m: main, rest, flags=re.S)
 os.makedirs(R + "/news", exist_ok=True)
 open(R + "/news/index.html", "w").write(head + seo + rest)

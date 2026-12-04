@@ -229,4 +229,26 @@
       }
     });
   });
+
+  // Hover cursor (Figma 31:47): a frosted-glass circle replaces the pointer over linked images, growing from 0 to 120px
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const ring = document.createElement('div');
+    ring.className = 'hover-cursor';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.innerHTML = '<span class="hover-cursor__disc">' + (root.lang === 'ja' ? '見る' : 'VIEW') + '</span>';
+    document.body.appendChild(ring);
+    const SEL = '.work .project-card__media, .work-card__media, .press-slide__img';
+    let x = 0, y = 0, raf = 0;
+    const show = on => ring.classList.toggle('is-on', on);
+    const place = () => { ring.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; };
+    const check = () => { const el = document.elementFromPoint(x, y); show(!!(el && el.closest(SEL))); };
+    document.addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY; place();
+      show(!!(e.target.closest && e.target.closest(SEL)));
+    }, { passive: true });
+    // the page can scroll under a still pointer
+    addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(check); }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => show(false));
+    addEventListener('blur', () => show(false));
+  }
 })();

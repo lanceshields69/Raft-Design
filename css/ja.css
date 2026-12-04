@@ -1,7 +1,7 @@
-/* Japanese pages (/ja/...): Noto Sans JP / Noto Serif JP, no tracking, looser leading.
+/* Japanese pages (/ja/...): Kozuka Gothic (desktop, Adobe Fonts) / system Japanese fonts (phones) / Noto Serif JP, no tracking, looser leading.
    Loaded after the shared stylesheets; every rule is scoped to html[lang="ja"]. */
 html[lang="ja"] {
-  --font-sans: 'Noto Sans JP', 'Instrument Sans', system-ui, sans-serif;
+  --font-sans: 'kozuka-gothic-pr6n', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Instrument Sans', system-ui, sans-serif;
   --font-serif: 'Noto Serif JP', 'Instrument Serif', Georgia, serif;
   --ls-display: 0; --ls-h2: 0; --ls-serif: 0; --ls-action: 0; --ls-statement: 0; --ls-giant: 0;
   /* Japanese glyphs are denser: scale the big headlines down about 20% */
@@ -15,7 +15,6 @@ html[lang="ja"] {
     --font-sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', 'Noto Sans JP', 'Yu Gothic', system-ui, sans-serif;
     --font-serif: 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', 'Yu Mincho', serif;
   }
-  html[lang="ja"] .lang-switch__btn[lang="ja"] { font-family: var(--font-sans); }
 }
 html[lang="ja"] body { line-break: strict; word-break: auto-phrase; overflow-wrap: anywhere; line-height: 1.85; }
 html[lang="ja"] *, html[lang="ja"] *::before, html[lang="ja"] *::after { letter-spacing: 0 !important; }
@@ -59,3 +58,8 @@ html[lang="ja"] .of-service__lead { font-size: clamp(17px, 1.32vw, 24px); line-h
 html[lang="ja"] .st-hero__lead { font-size: clamp(21px, 2.1vw, 38px); line-height: 1.55; }
 /* Home headline stays in English on the Japanese page: restore the Latin display styling */
 html[lang="ja"] h1.t-display[lang="en"] { font-family: 'Instrument Sans', system-ui, sans-serif; font-weight: 400; font-size: var(--fs-display-en, clamp(49px, 6.5vw, 109px)); line-height: 1.02 !important; letter-spacing: -.065em !important; text-wrap: wrap; }
+html[lang="ja"] .lang-switch__btn[lang="ja"] { font-family: var(--font-sans); }
+/* Kozuka Gothic has Regular and Medium only, so anything set to bold uses Medium on desktop */
+@media (min-width: 50rem) {
+  html[lang="ja"] :is(.st-hero__name, .st-why h3, .detail-meta .k, strong, b) { font-weight: 500; }
+}

@@ -50,26 +50,26 @@ const PROJECT_MAP = {
 };
 
 // Matches the "Grounding: Philosophy" section's Japanese essay titles
-// verbatim, keyed to the site's own hosted /ja/journal/ pages (not the
+// verbatim, keyed to the site's own hosted /ja/news/ pages (not the
 // English Substack links used by api/chat.js).
 const JOURNAL_MAP = {
   'AIをデザインプロセスに追加するのはやめよう。再設計しよう。': {
-    url: 'https://raftdesign.studio/ja/journal/stop-adding-ai-to-the-design-process/',
+    url: 'https://raftdesign.studio/ja/news/stop-adding-ai-to-the-design-process/',
   },
   '船ではなく、いかだをつくった理由': {
-    url: 'https://raftdesign.studio/ja/journal/why-i-built-a-raft-not-a-ship/',
+    url: 'https://raftdesign.studio/ja/news/why-i-built-a-raft-not-a-ship/',
   },
   'AIネイティブ・デザイナーは、フェーズ1にすぎなかった': {
-    url: 'https://raftdesign.studio/ja/journal/ai-native-designer-phase-one/',
+    url: 'https://raftdesign.studio/ja/news/ai-native-designer-phase-one/',
   },
   '私のAIの使い方': {
-    url: 'https://raftdesign.studio/ja/journal/how-i-use-ai/',
+    url: 'https://raftdesign.studio/ja/news/how-i-use-ai/',
   },
   '状況認識のためのデザイン：マルチモーダルAIがインタラクションの未来を変える': {
-    url: 'https://raftdesign.studio/ja/journal/designing-for-awareness-how-multimodal/',
+    url: 'https://raftdesign.studio/ja/news/designing-for-awareness-how-multimodal/',
   },
   'AIを宿題のカンニングのように扱うのはやめよう：AIネイティブなデザインチームのためのプレイブック': {
-    url: 'https://raftdesign.studio/ja/journal/stop-treating-ai-like-cheating-on-your-homework/',
+    url: 'https://raftdesign.studio/ja/news/stop-treating-ai-like-cheating-on-your-homework/',
   },
 };
 

@@ -90,7 +90,6 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/" />
   </url>
 
@@ -147,7 +146,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/raft-relaunches-as-a-brand-launch-studio/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/raft-relaunches-as-a-brand-launch-studio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/raft-relaunches-as-a-brand-launch-studio/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/raft-relaunches-as-a-brand-launch-studio/" />
   </url>
 
@@ -157,7 +156,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/best-ai-product-design-studios-los-angeles/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/best-ai-product-design-studios-los-angeles/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/best-ai-product-design-studios-los-angeles/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/best-ai-product-design-studios-los-angeles/" />
   </url>
 
@@ -167,7 +166,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/introducing-the-design-foundation/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/introducing-the-design-foundation/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/introducing-the-design-foundation/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/introducing-the-design-foundation/" />
   </url>
 
@@ -177,7 +176,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/why-i-built-a-raft-not-a-ship/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/why-i-built-a-raft-not-a-ship/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/why-i-built-a-raft-not-a-ship/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/why-i-built-a-raft-not-a-ship/" />
   </url>
 
@@ -187,7 +186,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/stop-adding-ai-to-the-design-process/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/stop-adding-ai-to-the-design-process/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/stop-adding-ai-to-the-design-process/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/stop-adding-ai-to-the-design-process/" />
   </url>
 
@@ -197,7 +196,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/ai-native-designer-phase-one/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/ai-native-designer-phase-one/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/ai-native-designer-phase-one/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/ai-native-designer-phase-one/" />
   </url>
 
@@ -207,7 +206,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/how-i-use-ai/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/how-i-use-ai/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/how-i-use-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/how-i-use-ai/" />
   </url>
 
@@ -217,7 +216,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/designing-for-awareness-how-multimodal/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/designing-for-awareness-how-multimodal/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/designing-for-awareness-how-multimodal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/designing-for-awareness-how-multimodal/" />
   </url>
 
@@ -227,7 +226,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/stop-treating-ai-like-cheating-on-your-homework/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/stop-treating-ai-like-cheating-on-your-homework/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/stop-treating-ai-like-cheating-on-your-homework/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/stop-treating-ai-like-cheating-on-your-homework/" />
   </url>
 
@@ -342,16 +341,6 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/</loc>
-    <lastmod>2026-12-03</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/" />
-  </url>
-
-  <url>
     <loc>https://raftdesign.studio/ja/tools/</loc>
     <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
@@ -399,79 +388,79 @@
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/raft-relaunches-as-a-brand-launch-studio/</loc>
+    <loc>https://raftdesign.studio/ja/news/raft-relaunches-as-a-brand-launch-studio/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/raft-relaunches-as-a-brand-launch-studio/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/raft-relaunches-as-a-brand-launch-studio/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/raft-relaunches-as-a-brand-launch-studio/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/raft-relaunches-as-a-brand-launch-studio/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/i-built-a-version-of-my-website-for-machines/</loc>
+    <loc>https://raftdesign.studio/ja/news/i-built-a-version-of-my-website-for-machines/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/ai-native-designer-phase-one/</loc>
+    <loc>https://raftdesign.studio/ja/news/ai-native-designer-phase-one/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/ai-native-designer-phase-one/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/ai-native-designer-phase-one/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/ai-native-designer-phase-one/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/ai-native-designer-phase-one/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/stop-adding-ai-to-the-design-process/</loc>
+    <loc>https://raftdesign.studio/ja/news/stop-adding-ai-to-the-design-process/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/stop-adding-ai-to-the-design-process/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/stop-adding-ai-to-the-design-process/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/stop-adding-ai-to-the-design-process/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/stop-adding-ai-to-the-design-process/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/why-i-built-a-raft-not-a-ship/</loc>
+    <loc>https://raftdesign.studio/ja/news/why-i-built-a-raft-not-a-ship/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/why-i-built-a-raft-not-a-ship/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/why-i-built-a-raft-not-a-ship/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/why-i-built-a-raft-not-a-ship/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/why-i-built-a-raft-not-a-ship/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/how-i-use-ai/</loc>
+    <loc>https://raftdesign.studio/ja/news/how-i-use-ai/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/how-i-use-ai/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/how-i-use-ai/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/how-i-use-ai/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/how-i-use-ai/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/designing-for-awareness-how-multimodal/</loc>
+    <loc>https://raftdesign.studio/ja/news/designing-for-awareness-how-multimodal/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/designing-for-awareness-how-multimodal/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/designing-for-awareness-how-multimodal/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/designing-for-awareness-how-multimodal/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/designing-for-awareness-how-multimodal/" />
   </url>
 
   <url>
-    <loc>https://raftdesign.studio/ja/journal/stop-treating-ai-like-cheating-on-your-homework/</loc>
+    <loc>https://raftdesign.studio/ja/news/stop-treating-ai-like-cheating-on-your-homework/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/stop-treating-ai-like-cheating-on-your-homework/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/stop-treating-ai-like-cheating-on-your-homework/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/news/stop-treating-ai-like-cheating-on-your-homework/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/stop-treating-ai-like-cheating-on-your-homework/" />
   </url>
 

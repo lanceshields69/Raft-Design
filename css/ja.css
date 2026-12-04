@@ -41,3 +41,5 @@ html[lang="ja"] .of-hero h1 { font-size: clamp(24px, 3.4vw, 60px); line-height: 
 html[lang="ja"] .j-head h1 { font-size: clamp(30px, 5.4vw, 68px); }
 html[lang="ja"] .detail-intro h1 { font-size: clamp(30px, 4.4vw, 52px); line-height: 1.4 !important; }
 html[lang="ja"] .next__link h2 { font-size: clamp(30px, 2.8vw, 48px); line-height: 1.6 !important; }
+/* mobile menu: full-width Japanese glyphs read larger than the tight Latin, so step the links down */
+html[lang="ja"] .nav-mobile .nav-link { font-size: clamp(30px, 9.4vw, 48px); line-height: 1.25; padding: .1em 0; }

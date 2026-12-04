@@ -73,14 +73,14 @@
 @media (min-width: 64rem) { .hero__tagline { font-size: var(--fs-body-lg); line-height: 1.4; } }
 
 /* ---- Liquid reel ---- */
-.reel { position: relative; aspect-ratio: 1.25 / 1; }
+.reel { --reel-r: calc(var(--radius-media) * (1 - var(--reel-p, 0))); position: relative; aspect-ratio: 1.25 / 1; }  /* --reel-p (0 to 1) is set on scroll: margins and radius shrink to 0 */
 @media (min-width: 50rem) { .reel { aspect-ratio: 2.12 / 1; } }
 .reel__frame {
-  position: absolute; inset: 0 var(--gutter); overflow: hidden; border-radius: var(--radius-media); clip-path: inset(0 round var(--radius-media)); isolation: isolate;
+  position: absolute; inset: 0 calc(var(--gutter) * (1 - var(--reel-p, 0))); overflow: hidden; border-radius: var(--reel-r); clip-path: inset(0 round var(--reel-r)); isolation: isolate;
   background: var(--color-reel); color: var(--color-reel-ink);
 }
-.reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-media); }
-.reel__launch { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border-radius: var(--radius-media); }
+.reel__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--reel-r); }
+.reel__launch { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; border-radius: var(--reel-r); }
 .reel__bar { position: absolute; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
 .reel__bar .reel__pause, .reel__bar .reel__audio { pointer-events: auto; }
 .reel__right { display: flex; align-items: center; gap: var(--space-4); }

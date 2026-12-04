@@ -59,6 +59,23 @@
     align();
   }
 
+  // Reel grows from the page margins to full bleed (square corners) as it scrolls up the screen
+  const reelEl = document.querySelector('[data-reel]');
+  if (reelEl && !reduced.matches) {
+    let rf = 0;
+    const grow = () => {
+      cancelAnimationFrame(rf);
+      rf = requestAnimationFrame(() => {
+        const top = reelEl.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - top) / (innerHeight * 0.4)));
+        reelEl.style.setProperty('--reel-p', p.toFixed(3));
+      });
+    };
+    addEventListener('scroll', grow, { passive: true });
+    addEventListener('resize', grow);
+    grow();
+  }
+
   // Pause / play the looping reel video
   const video = document.querySelector('[data-reel-video]');
   const pause = document.querySelector('[data-pause]');

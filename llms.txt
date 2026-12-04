@@ -53,6 +53,20 @@ Raft is founder-led. The work below was led by our founder before Raft, at Walma
 - [ai.md (English)](https://raftdesign.studio/ai.md): Plain-markdown summary of the whole site: fit, offerings, work, approach, FAQ, and contact. Also served at /llms-full.txt.
 - [ai.md (Japanese)](https://raftdesign.studio/ja/ai.md): Japanese version. Also served at /ja/llms-full.txt.
 
+## 日本語 (Japanese)
+Japanese versions of the site, at /ja/. Each page has an English counterpart linked with hreflang.
+- [ホーム](https://raftdesign.studio/ja/): Japanese home page.
+- [スタジオ](https://raftdesign.studio/ja/studio/): The studio, founder background, clients, awards, and how Raft builds with AI.
+- [サービス](https://raftdesign.studio/ja/offerings/): Service areas and how Raft works with clients.
+- [プロジェクト](https://raftdesign.studio/ja/projects/): Selected work, with Japanese case studies for LegalOn, Walmart, Adobe Express, Modere, Fitbit, California Walnuts, That's Not Cool and AI Design LA.
+- [お問い合わせ](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.
+- [ニュース](https://raftdesign.studio/ja/news/): News and press.
+- [ジャーナル](https://raftdesign.studio/ja/journal/): Articles in Japanese.
+- [Design Foundation Sprint](https://raftdesign.studio/ja/design-foundation/)
+- [AI-Ready Design Systems](https://raftdesign.studio/ja/design-system/)
+- [ラボ](https://raftdesign.studio/ja/labs/) / [ツール](https://raftdesign.studio/ja/tools/)
+- [ai.md (日本語)](https://raftdesign.studio/ja/ai.md): Single-file Japanese summary of the whole site.
+
 ## Contact
 - Email: hello@raftdesign.studio
 - [Contact page](https://raftdesign.studio/contact/) / [日本語](https://raftdesign.studio/ja/contact/)

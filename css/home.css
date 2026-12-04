@@ -41,7 +41,12 @@
 .nav-mobile .lang-switch__btn.is-active > span > i { color: var(--color-night); }
 .lang-switch__btn.is-active > span > i { font-style: normal; color: var(--bg, #fff); }
 a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color: currentColor; border-color: currentColor; }
-.nav-mobile .lang-switch { margin: var(--space-6) 0 0 -17px; }
+.nav-mobile .lang-switch { margin: var(--space-8) 0 0 -24px; }
+.nav-mobile .lang-switch__btn { width: 64px; height: 64px; font-size: 16px; }
+.nav-mobile .lang-switch__btn > span { width: 36px; height: 36px; }
+.nav-mobile .lang-switch__btn:first-child > span { transform: translateX(10px); }
+.nav-mobile .lang-switch__btn:last-child > span { transform: translateX(-10px); }
+.nav-mobile .lang-switch__btn:not(.is-active) > span { border-color: color-mix(in srgb, currentColor 80%, transparent); color: color-mix(in srgb, currentColor 90%, transparent); }
 .menu-toggle { min-width: var(--tap); min-height: var(--tap); display: inline-flex; align-items: center; justify-content: flex-end; color: inherit; }
 .menu-icon { position: relative; width: 28px; height: 12px; display: block; }
 .menu-icon i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform 300ms cubic-bezier(.65,0,.35,1), top 300ms cubic-bezier(.65,0,.35,1); }

@@ -48,5 +48,6 @@ html[lang="ja"] .next__link h2 { font-size: clamp(30px, 2.8vw, 48px); line-heigh
 
 /* mobile menu: full-width Japanese glyphs read larger than the tight Latin, so step the links down */
 html[lang="ja"] .nav-mobile .nav-link { font-size: clamp(30px, 9.4vw, 48px); line-height: 1.25; padding: .1em 0; }
+html[lang="ja"] .work-hero h1 { font-size: clamp(64px, 7.78vw, 112px); }
 /* Offerings: service descriptions. Full-width Japanese glyphs at the English size run to six lines, so step down to match the English block height */
 html[lang="ja"] .of-service__lead { font-size: clamp(17px, 1.32vw, 24px); line-height: 1.7; }

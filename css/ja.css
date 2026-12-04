@@ -51,3 +51,7 @@ html[lang="ja"] .nav-mobile .nav-link { font-size: clamp(30px, 9.4vw, 48px); lin
 html[lang="ja"] .work-hero h1 { font-size: clamp(64px, 7.78vw, 112px); }
 /* Offerings: service descriptions. Full-width Japanese glyphs at the English size run to six lines, so step down to match the English block height */
 html[lang="ja"] .of-service__lead { font-size: clamp(17px, 1.32vw, 24px); line-height: 1.7; }
+/* Projects headline on phones: size to the 7-character line so it holds two lines */
+@media (max-width: 49.99rem) {
+  html[lang="ja"] .work-hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 7.4); white-space: nowrap; }
+}

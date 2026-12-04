@@ -1,3 +1,4 @@
+// News page filters (All / Articles / Press): shows or hides cards by data-cat.
 (function () {
   var bar = document.querySelector('[data-news-filters]');
   if (!bar) return;

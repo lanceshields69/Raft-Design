@@ -20,7 +20,7 @@ body.page-work { --bg: var(--color-mist); }
 .work-row { display: grid; gap: 56px var(--space-6); align-items: start; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 50rem) { .work-row--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .work-card { min-width: 0; }
-.work-card__media { display: block; position: relative; overflow: hidden; width: 100%; background: var(--color-media, #e8e6e1); }
+.work-card__media { display: block; position: relative; overflow: hidden; border-radius: var(--radius-media); width: 100%; background: var(--color-media, #e8e6e1); }
 .work-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform 700ms ease; }
 .work-card__media:hover img { transform: scale(1.025); }
 .ratio-a { aspect-ratio: 833 / 757.27; }

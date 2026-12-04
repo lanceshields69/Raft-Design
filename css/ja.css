@@ -55,3 +55,5 @@ html[lang="ja"] .of-service__lead { font-size: clamp(17px, 1.32vw, 24px); line-h
 @media (max-width: 49.99rem) {
   html[lang="ja"] .work-hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 7.4); white-space: nowrap; }
 }
+/* Studio hero paragraph: a step smaller so it runs one line shorter */
+html[lang="ja"] .st-hero__lead { font-size: clamp(21px, 2.1vw, 38px); line-height: 1.55; }

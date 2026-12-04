@@ -5,7 +5,7 @@
 .j-list { list-style: none; margin: 64px 0 0; padding: 0; display: grid; gap: 56px var(--space-8); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 50rem) { .j-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .j-card { display: flex; flex-direction: column; gap: 8px; }
-.j-card img { width: 100%; aspect-ratio: 1.6 / 1; object-fit: cover; margin-bottom: 8px; }
+.j-card img { border-radius: var(--radius-media); width: 100%; aspect-ratio: 1.6 / 1; object-fit: cover; margin-bottom: 8px; }
 .j-card__date { font-size: var(--fs-small); color: var(--muted); }
 .j-card__title { font-size: 24px; line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
 .j-card__ex { font-size: var(--fs-small); line-height: 1.5; color: var(--muted); }
@@ -17,13 +17,13 @@
 .j-kicker { font-size: var(--fs-small); color: var(--muted); }
 .j-head h1 { margin-top: 0; text-wrap: pretty; overflow-wrap: break-word; hyphens: none; font-size: clamp(44px, 8vw, 100px); line-height: 1.02; letter-spacing: -.05em; font-weight: 500; }
 .j-sub { margin-top: 20px; font-size: 22px; line-height: 1.4; color: var(--muted); }
-.j-hero { display: block; width: calc(100% - (var(--offerings-left, var(--gutter)) - var(--gutter))); height: auto; margin-top: 48px; margin-bottom: 48px; object-fit: cover; }
+.j-hero { border-radius: var(--radius-media); display: block; width: calc(100% - (var(--offerings-left, var(--gutter)) - var(--gutter))); height: auto; margin-top: 48px; margin-bottom: 48px; object-fit: cover; }
 .j-body { font-size: 24px; line-height: 1.55; overflow-wrap: anywhere; }
 .j-body > * + * { margin-top: 1.1em; }
 .j-body h2 { margin-top: 2em; font-size: 32px; line-height: 1.15; letter-spacing: -.04em; font-weight: 500; }
 .j-body h3 { margin-top: 1.6em; font-size: 24px; line-height: 1.2; font-weight: 500; }
 .j-body ul { padding-left: 1.2em; }
-.j-body figure img, .j-body figure video { width: 100%; height: auto; display: block; }
+.j-body figure img, .j-body figure video { border-radius: var(--radius-media); width: 100%; height: auto; display: block; }
 .j-body figcaption { margin-top: 8px; font-size: var(--fs-small); color: var(--muted); }
 .j-body hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2em; }
 .j-note { padding: 16px 20px; border: 1px solid var(--rule); font-size: 16px; }

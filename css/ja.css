@@ -45,3 +45,6 @@ html[lang="ja"] .next__link h2 { font-size: clamp(30px, 2.8vw, 48px); line-heigh
 @media (max-width: 49.99rem) {
   html[lang="ja"] .st-hero h1 { font-size: calc((100vw - 2 * var(--gutter)) / 11.4); line-height: 1.3 !important; white-space: nowrap; }
 }
+
+/* mobile menu: full-width Japanese glyphs read larger than the tight Latin, so step the links down */
+html[lang="ja"] .nav-mobile .nav-link { font-size: clamp(30px, 9.4vw, 48px); line-height: 1.25; padding: .1em 0; }

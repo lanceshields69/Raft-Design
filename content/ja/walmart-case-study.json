@@ -54,5 +54,6 @@
  "04 / How we led this": "04 / 私たちの進め方",
  "We took a clear position early: AI should layer onto search, not replace it. Based on customer research and real anecdotes about how shoppers compare and decide—especially for complex purchases—we believed we had to protect the existing experience while testing new capabilities in reversible ways.": "私たちは早い段階で、はっきりとした立場を取りました。AIは検索を置き換えるのではなく、検索の上に重ねるべきだという立場です。お客様へのリサーチと、買い物客が比較して決める実際のエピソード（とくに複雑な買い物）をもとに、既存の体験を守りながら、元に戻せる形で新しい機能を試す必要があると考えました。",
  "We worked closely with product and engineering leaders to co-create a shared vision that balanced speed with operational reality. By treating AI features as a two-way door layered on top of a stable one-way door, we were able to move quickly without gambling the core experience.": "プロダクトとエンジニアリングのリーダーと密に連携し、スピードと運用の現実を両立する共通のビジョンを共につくりました。AI機能を、安定した「戻れない扉」の上に重ねた「戻れる扉」として扱ったことで、中核の体験を賭けることなく、素早く動くことができました。",
- "05 / What we built with AI": "05 / AIで形にしたもの"
+ "05 / What we built with AI": "05 / AIで形にしたもの",
+ "Four mobile screens: a dress product detail page, the size and fit guide, an AI fit assessment showing the dress on the shopper, and the virtual try-on result with a matched size and color.": "モバイル画面4点。ドレスの商品詳細ページ、サイズとフィットのガイド、ドレスを着た自分の姿を示すAIフィット判定、サイズと色が一致したバーチャル試着の結果。"
 }

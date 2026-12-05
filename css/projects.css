@@ -185,3 +185,9 @@ body.page-work { --bg: var(--color-mist); }
 .vctl input::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, #fff var(--p), rgba(255,255,255,.35) var(--p)); }
 .vctl input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #fff; border: 0; }
 .vctl input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
+
+/* Video controls appear on hover or keyboard focus (always visible on touch screens, which can't hover) */
+@media (hover: hover) {
+  .vctl { opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; }
+  .vframe:hover .vctl, .vframe:focus-within .vctl { opacity: 1; transform: none; }
+}

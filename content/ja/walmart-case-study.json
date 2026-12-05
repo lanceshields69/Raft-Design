@@ -1,6 +1,4 @@
 {
- "One vision, two journeys": "ひとつのビジョン、ふたつの購買体験",
- "Our vision was based on user research, landscape analysis, and design concepting. With this strategy the team proceeded to create an end-to-end experience.": "ビジョンの土台は、ユーザーリサーチ、市場環境の分析、デザインのコンセプト立案です。この戦略をもとに、チームはエンドツーエンドの体験を形にしました。",
  "Case study 1": "ケーススタディ 1",
  "AI-First TV Shopping Experience": "AIファースト・TVショッピング体験",
  "Use case 1": "ユースケース 1",
@@ -47,14 +45,13 @@
  "Three mobile screens of the AI shopping wizard asking about budget and family streaming and gaming habits, then recommending a Samsung TV with a 98% match.": "モバイル画面3点。AIショッピングウィザードが予算と家族の動画配信やゲームの使い方を尋ね、一致度98%のSamsung製TVを提案する画面。",
  "Four mobile screens of a family Shopping Mission: choosing items to share, previewing the message, the Mission Center inbox, and a TV mission with a family member's comment.": "モバイル画面4点。家族向けショッピングミッションの、共有する商品の選択、メッセージのプレビュー、ミッションセンターの受信箱、家族のコメントが付いたTVミッション。",
  "Walmart AI search case study video: scanning a room, comparing TVs in AR and building a shopping mission": "WalmartのAI検索のケーススタディ動画。部屋のスキャン、ARでのTV比較、ショッピングミッションの作成を収めています。",
- "03 / Design vision": "03 / デザインビジョン",
- "06 / Results": "06 / 成果",
  "Walmart fashion case study video: photo search, virtual try-on and the style profile": "Walmartのファッションのケーススタディ動画。写真検索、バーチャル試着、スタイルプロフィールを収めています。",
  "We led design for Walmart's AI-powered TV shopping that transforms complex purchases into confident decisions. Customers use multimodal search and AR to discover products, refine choices through an AI wizard, then collaborate with family through shared shopping missions—turning expensive solo decisions into trusted joint purchases.": "WalmartのAI搭載TVショッピングのデザインを率いました。複雑な買い物を、確信を持てる意思決定に変える体験です。お客様はマルチモーダル検索とARで商品を探し、AIウィザードで選択肢を絞り込み、共有のショッピングミッションで家族と一緒に検討します。高額な買い物の、ひとりでの判断が、家族で納得できる購入に変わります。",
- "04 / How we led this": "04 / 私たちの進め方",
  "We took a clear position early: AI should layer onto search, not replace it. Based on customer research and real anecdotes about how shoppers compare and decide—especially for complex purchases—we believed we had to protect the existing experience while testing new capabilities in reversible ways.": "私たちは早い段階で、はっきりとした立場を取りました。AIは検索を置き換えるのではなく、検索の上に重ねるべきだという立場です。お客様へのリサーチと、買い物客が比較して決める実際のエピソード（とくに複雑な買い物）をもとに、既存の体験を守りながら、元に戻せる形で新しい機能を試す必要があると考えました。",
  "We worked closely with product and engineering leaders to co-create a shared vision that balanced speed with operational reality. By treating AI features as a two-way door layered on top of a stable one-way door, we were able to move quickly without gambling the core experience.": "プロダクトとエンジニアリングのリーダーと密に連携し、スピードと運用の現実を両立する共通のビジョンを共につくりました。AI機能を、安定した「戻れない扉」の上に重ねた「戻れる扉」として扱ったことで、中核の体験を賭けることなく、素早く動くことができました。",
- "05 / What we built with AI": "05 / AIで形にしたもの",
  "Four mobile screens: a dress product detail page, the size and fit guide, an AI fit assessment showing the dress on the shopper, and the virtual try-on result with a matched size and color.": "モバイル画面4点。ドレスの商品詳細ページ、サイズとフィットのガイド、ドレスを着た自分の姿を示すAIフィット判定、サイズと色が一致したバーチャル試着の結果。",
- "Four mobile screens of the Style Profile quiz: the Find your style intro, choosing shopping occasions, picking a vibe, and the personalized style report naming the shopper a Refined Adventurer.": "モバイル画面4点。スタイルプロフィールのクイズの、「Find your style」の導入、買い物のシーンの選択、好みの雰囲気の選択、「Refined Adventurer」と判定されたパーソナライズ済みのスタイルレポート。"
+ "Four mobile screens of the Style Profile quiz: the Find your style intro, choosing shopping occasions, picking a vibe, and the personalized style report naming the shopper a Refined Adventurer.": "モバイル画面4点。スタイルプロフィールのクイズの、「Find your style」の導入、買い物のシーンの選択、好みの雰囲気の選択、「Refined Adventurer」と判定されたパーソナライズ済みのスタイルレポート。",
+ "03 / How we led this": "03 / 私たちの進め方",
+ "04 / What we built with AI": "04 / AIで形にしたもの",
+ "05 / Results": "05 / 成果"
 }

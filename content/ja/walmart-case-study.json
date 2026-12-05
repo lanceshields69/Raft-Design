@@ -20,7 +20,6 @@
  "Move fast, with the right doors": "速く動く。ただし、開ける扉は見極める",
  "When we began exploring AI-powered search at Walmart, the ambition was high—but so was the risk. Search is a core experience used by millions daily, and aggressively introducing AI could easily erode trust if it replaced familiar behaviors too quickly.": "WalmartでAI検索の探索を始めたとき、野心は大きく、リスクも同じだけ大きいものでした。検索は毎日数百万人が使う中核の体験です。AIを積極的に導入し、慣れ親しんだ行動をあまりに早く置き換えれば、信頼を損ないかねません。",
  "The result was a credible multimodal AI search direction that earned executive buy-in because it respected both customer trust and the scale of the platform.": "その結果、説得力のあるマルチモーダルAI検索の方向性が生まれました。お客様の信頼とプラットフォームの規模の両方を尊重していたため、経営陣の賛同も得られています。",
- "“Move fast — but know which doors you can't walk back through.”": "「速く動こう。ただし、戻れない扉がどれかは、わかっておくこと。」",
  "Four capabilities": "4つの機能",
  "This next-generation shopping platform is an AI-powered mobile experience with multiple innovative features designed for discovery, confidence, and personalization.": "この次世代のショッピングプラットフォームは、AI搭載のモバイル体験です。発見、確信、パーソナライズのために設計した、複数の革新的な機能を備えています。",
  "Multimodal AI Search": "マルチモーダルAI検索",
@@ -53,5 +52,6 @@
  "Four mobile screens of the Style Profile quiz: the Find your style intro, choosing shopping occasions, picking a vibe, and the personalized style report naming the shopper a Refined Adventurer.": "モバイル画面4点。スタイルプロフィールのクイズの、「Find your style」の導入、買い物のシーンの選択、好みの雰囲気の選択、「Refined Adventurer」と判定されたパーソナライズ済みのスタイルレポート。",
  "03 / How we led this": "03 / 私たちの進め方",
  "04 / What we built with AI": "04 / AIで形にしたもの",
- "05 / Results": "05 / 成果"
+ "05 / Results": "05 / 成果",
+ "“At Raft, we move fast — and we always know which doors you can't walk back through.”": "「Raftは速く動く。そして、戻れない扉がどれかを、決して見誤らない。」"
 }

@@ -189,5 +189,6 @@ body.page-work { --bg: var(--color-mist); }
 /* Video controls appear on hover or keyboard focus (always visible on touch screens, which can't hover) */
 @media (hover: hover) {
   .vctl { opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; }
-  .vframe:hover .vctl, .vframe:focus-within .vctl { opacity: 1; transform: none; }
+  .vframe:hover .vctl, .vframe:focus-within .vctl, .shot--video:hover .vctl, .shot--video:focus-within .vctl { opacity: 1; transform: none; }
 }
+.shot--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }

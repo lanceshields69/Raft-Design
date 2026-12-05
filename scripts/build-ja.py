@@ -21,6 +21,12 @@ ARTICLES = [os.path.basename(os.path.dirname(f)) for f in sorted(glob.glob("jour
             if "ja" in json.load(open(f))]
 ARTICLES = [os.path.splitext(os.path.basename(f))[0] for f in sorted(glob.glob("journal/data/*.json")) if "ja" in json.load(open(f))]
 
+def ja_of(url):
+    """Japanese URL for an English URL. Articles live under /ja/news/, not /ja/journal/."""
+    if url == "/journal/": return "/ja/news/"
+    if url.startswith("/journal/"): return "/ja/news/" + url[len("/journal/"):]
+    return "/ja" + url
+
 def en_url(path):  # "projects/walmart/index.html" -> "/projects/walmart/"
     d = os.path.dirname(path)
     return "/" + (d + "/" if d else "")
@@ -98,10 +104,10 @@ def patch_english():
     for p in pages:
         url = en_url(p)
         has_ja = url in JA_URLS
-        ja_url = "/ja" + url if has_ja else "/ja/journal/"
+        ja_url = ja_of(url) if has_ja else "/ja/news/"
         src = open(p).read()
         new = add_switch(src, "en", ja_url)
-        if has_ja: new = add_hreflang_en(new, SITE + url, SITE + "/ja" + url)
+        if has_ja and url != "/journal/": new = add_hreflang_en(new, SITE + url, SITE + ja_of(url))
         if new != src: open(p, "w").write(new)
         print("en", p, "->", ja_url)
 
@@ -128,7 +134,7 @@ def fix_ref(en_page_url, ref, lang_href=True):
     path, q = r
     if path.endswith("index.html"): path = path[:-10]
     if ref == "./" or ref == "": path = en_page_url
-    if path in JA_URLS: return "/ja" + path + q
+    if path in JA_URLS: return ja_of(path) + q
     if path == "/": return "/ja/" + q
     return path + q
 
@@ -214,6 +220,7 @@ def head_pass(src, en_page_url, ja_page_url, page):
             if isinstance(o, str):
                 if key == "inLanguage": return "ja"
                 if key == "url" and o == en_abs: return ja_abs
+                if key == "url" and o.startswith(SITE + "/journal/"): return SITE + ja_of(o[len(SITE):])
                 if key in ("description", "about", "name", "text", "headline", "jobTitle", "keywords") and o in STR: return STR[o]
                 if key in ("description", "about", "text", "headline") and needs(o): missing.setdefault(o, page + " (ld+json)")
             return o
@@ -244,7 +251,7 @@ def build(en_path, ja_path, transform=None):
     page = en_path
     url = en_url(en_path)
     if transform: src = transform(src)
-    ja_url = "/ja" + url
+    ja_url = ja_of(url)
     src = head_pass(src, url, ja_url, page)
     src = text_pass(src, page)
     src = script_pass(src, page)
@@ -291,14 +298,14 @@ def article_transform(slug):
 
 def run_articles():
     for slug in ARTICLES:
-        build(f"journal/{slug}/index.html", f"ja/journal/{slug}/index.html", article_transform(slug))
+        build(f"journal/{slug}/index.html", f"ja/news/{slug}/index.html", article_transform(slug))
 
 def main():
     if "--en" in sys.argv: patch_english(); return
     only_missing = "--missing" in sys.argv
     outs = []
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
-    for p in PAGES + ["journal/index.html"]:
+    for p in PAGES:  # the English Journal index has no Japanese twin: /ja/news/ lists the articles
         if only and only not in p: continue
         build(p, "ja/" + p)
     if not only: run_articles()

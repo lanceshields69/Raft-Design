@@ -1,6 +1,36 @@
 {
   "redirects": [
     {
+      "source": "/ja/journal/i-built-a-version-of-my-website-for-machines",
+      "destination": "/ja/news/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/journal/i-built-a-version-of-my-website-for-machines/",
+      "destination": "/ja/news/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/journal",
+      "destination": "/ja/news/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/journal/",
+      "destination": "/ja/news/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/journal/:slug",
+      "destination": "/ja/news/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/journal/:slug/",
+      "destination": "/ja/news/:slug/",
+      "permanent": true
+    },
+    {
       "source": "/journal/i-built-a-version-of-my-website-for-machines",
       "destination": "/journal/",
       "permanent": true

@@ -322,19 +322,6 @@
 <script src="../../js/home.js" defer></script>
 <script src="../../js/video-controls.js" defer></script>
 <script>
-  // Muted autoplay: starts when the video scrolls into view, pauses when it leaves.
-  (function () {
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
-      });
-    }, { threshold: 0.4 });
-    [].forEach.call(document.querySelectorAll('[data-autoplay-view]'), function (v) { v.muted = true; io.observe(v); });
-  })();
-</script>
-<script>
   (function () {
     var b = document.querySelector('[data-more]'), t = document.getElementById('detail-more-text');
     if (!b || !t) return;

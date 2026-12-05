@@ -192,3 +192,4 @@ body.page-work { --bg: var(--color-mist); }
   .vframe:hover .vctl, .vframe:focus-within .vctl, .shot--video:hover .vctl, .shot--video:focus-within .vctl { opacity: 1; transform: none; }
 }
 .shot--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+.detail-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; pointer-events: none; }

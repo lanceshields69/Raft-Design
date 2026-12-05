@@ -38,3 +38,9 @@
   }, { threshold: 0.4 });
   [].forEach.call(document.querySelectorAll('[data-autoplay-view]'), function (v) { v.muted = true; io.observe(v); });
 })();
+
+// Hero background videos: autoplay without controls; hold still for visitors who prefer reduced motion.
+(function () {
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].forEach.call(document.querySelectorAll('[data-hero-video]'), function (v) { v.removeAttribute('autoplay'); v.pause(); });
+})();

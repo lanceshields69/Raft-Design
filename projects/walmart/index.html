@@ -209,7 +209,7 @@
         </div>
       </div>
       <p class="cs__tag">Use case 1</p>
-    <div class="shots shots--gap"><div class="vstage"><video class="vstage__video" src="../../images/walmart-AI-search.mp4" width="746" height="1622" controls muted playsinline preload="auto" data-autoplay-view aria-label="Walmart AI search case study video: scanning a room, comparing TVs in AR and building a shopping mission"></video></div></div>
+    <div class="shots shots--gap"><div class="vstage" data-nav-fg="#f4f3ed"><video class="vstage__video" src="../../images/walmart-AI-search.mp4" width="746" height="1622" controls muted playsinline preload="metadata" data-autoplay-view aria-label="Walmart AI search case study video: scanning a room, comparing TVs in AR and building a shopping mission"></video></div></div>
       <div class="ucs">
       <article class="uc">
         <div class="uc__text"><p class="uc__n">1.1</p><h3>Multimodal search</h3><p>A Walmart customer is looking for a new TV. She uses a multimodal video for AI to scan measurements and the lighting in her space to gain context insights to make intelligent recommendations.</p></div>
@@ -235,7 +235,7 @@
         </div>
       </div>
       <p class="cs__tag">Use case 2</p>
-    <div class="shots shots--gap"><div class="shot shot--video shot--placeholder" data-video-placeholder="case-study-2" role="img" aria-label="Video coming soon"><span>Video coming soon</span></div></div>
+    <div class="shots shots--gap"><div class="vstage" data-nav-fg="#f4f3ed"><video class="vstage__video" src="../../images/walmart-fashion.mov" style="--vw:720;--vh:1566" width="720" height="1566" controls muted playsinline preload="metadata" data-autoplay-view aria-label="Walmart fashion case study video: photo search, virtual try-on and the style profile"></video></div></div>
       <div class="ucs">
       <article class="uc">
         <div class="uc__text"><p class="uc__n">2.1</p><h3>Inspiring PDP and Virtual Try-on</h3><p>We made the fashion PDP more visual and inspiring with storytelling and interactive cards. The new virtual try-on feature lets shoppers upload a photo and see the outfit on themselves in different settings for a more personal, confidence-boosting experience.</p></div>
@@ -331,13 +331,14 @@
 <script>
   // Muted autoplay: starts when the video scrolls into view, pauses when it leaves.
   (function () {
-    var v = document.querySelector('[data-autoplay-view]');
-    if (!v || !('IntersectionObserver' in window)) return;
-    v.muted = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    new IntersectionObserver(function (e) {
-      if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
-    }, { threshold: 0.4 }).observe(v);
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
+      });
+    }, { threshold: 0.4 });
+    [].forEach.call(document.querySelectorAll('[data-autoplay-view]'), function (v) { v.muted = true; io.observe(v); });
   })();
 </script>
 <script>

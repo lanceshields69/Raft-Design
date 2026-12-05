@@ -165,33 +165,33 @@
           <div class="services"><p class="k">Services</p><p>AI Commerce Strategy</p><p>Design Vision</p><p>Multimodal &amp; AR Product Design</p><p>Cross-Functional Leadership</p></div>
         </div>
         <div>
-          <p class="detail-lead">I led design for a next-generation AI shopping experience serving millions of customers. I reimagined product discovery across categories—from TVs to fashion—through multimodal search, GenAI recommendations, and AR that help shoppers find the right products faster and with greater confidence.</p>
+          <p class="detail-lead">Design lead for a next-generation AI shopping experience serving millions of customers, reimagining product discovery from TVs to fashion through multimodal search, GenAI recommendations, and AR.</p>
           <p class="detail-attr">Led by our founder as Design Director at Walmart, before Raft.</p>
+          <p class="detail-more-text" id="detail-more-text" hidden>Four capabilities shipped into the vision: multimodal search combining voice, photo, and video with visual recognition; an AI shopping wizard that asks contextual questions and uses AR to place products in a customer&#x27;s actual room; GenAI fashion discovery with virtual try-on and personalized style profiles; and intelligent product comparison that surfaces evidence rather than specs.</p>
+          <button class="action detail-more" type="button" aria-expanded="false" aria-controls="detail-more-text" data-more><span data-more-label>Read more</span> <span class="icon icon--arrow" aria-hidden="true"></span></button>
         </div>
       </div>
     </section>
 
-    <section class="detail-block detail-block--ps">
-      <p class="t-label-lg">01 / Problem</p>
-      <p class="ps__text">Shoppers struggle to express needs or feel confident about product fit using traditional filters and static images.</p>
-      <p class="t-label-lg">02 / Solution</p>
-      <p class="ps__text">AI-powered search and fashion tools interpret intent, images, and preferences to deliver accurate recommendations.</p>
+    <section class="detail-block detail-block--challenge">
+      <p class="t-label-lg" style="line-height:1.4">01 / The challenge</p>
+      <div>
+        <h2>Ambitious with AI,<br>careful with trust</h2>
+        <p class="detail-block__body">Search is a core experience used by millions daily. Introducing AI aggressively risked eroding trust by replacing familiar behaviors too quickly.</p>
+        <div class="detail-stats detail-stats--wide"><div><p class="num">580M+</p><p class="label">Monthly visitors</p></div><div><p class="num">4</p><p class="label">AI capabilities defined</p></div></div>
+      </div>
     </section>
 
-    <section class="detail-block detail-block--role">
-      <p class="t-label-lg">03 / My role</p>
+    <section class="detail-block detail-block--solution">
+      <p class="t-label-lg" style="line-height:1.4">02 / The solution</p>
       <div>
-        <h2>Defined the vision</h2>
-        <p class="detail-block__body">Defined vision for Walmart’s AI-first shopping experience, shaping how generative and multimodal AI enhanced discovery while preserving customer trust at scale.</p>
-        <div class="role-list">
-          <div><h3>AI Commerce Strategy</h3><p>Operated with AI as a strategic co-pilot—using it to explore directions, prototype discovery models, build narratives, and align cross-functional partners at speed.</p></div>
-          <div><h3>AI-Native Operating Model</h3><p>Collaborated across product, eng, and research to align AI with real user needs and deliver scalable, intuitive ecommerce experiences.</p></div>
-        </div>
+        <h2>AI layered onto search,<br>not replacing it</h2>
+        <p class="detail-block__body">Layer AI onto search rather than replace it. Treat AI features as a two-way door built on top of a stable one-way door, so the team could move fast without gambling the core experience.</p>
       </div>
     </section>
 
     <section class="detail-block detail-block--vision">
-      <p class="t-label-lg">04 / Design vision</p>
+      <p class="t-label-lg">03 / Design vision</p>
       <div>
         <h2>One vision, two journeys</h2>
         <p class="detail-block__body">Our vision was based on user research, landscape analysis, and design concepting. With this strategy the team proceeded to create an end-to-end experience.</p>
@@ -247,7 +247,7 @@
     </section>
 
     <section class="detail-block detail-block--led">
-      <p class="t-label-lg">05 / How I led this</p>
+      <p class="t-label-lg">04 / How I led this</p>
       <div>
         <h2>Move fast, with the right doors</h2>
         <div class="led__body">
@@ -261,7 +261,7 @@
     </section>
 
     <section class="detail-block detail-block--built">
-      <p class="t-label-lg">06 / What I built with AI</p>
+      <p class="t-label-lg">05 / What I built with AI</p>
       <div>
         <h2>Four capabilities</h2>
         <p class="detail-block__body">This next-generation shopping platform is an AI-powered mobile experience with multiple innovative features designed for discovery, confidence, and personalization.</p>
@@ -284,7 +284,7 @@
   </section>
   <div data-bg="#f4f4f4" data-fg="#171916">
     <section class="detail-block detail-block--results">
-      <p class="t-label-lg">07 / Results</p>
+      <p class="t-label-lg">06 / Results</p>
       <div>
         <div class="detail-stats detail-stats--wide">
           <div><p class="num">15%</p><p class="label">increase in TV purchase</p><p class="stat__note">Driven by multimodal inputs (voice, photo, video) that surface more accurate results and reduce zero-result queries.</p></div>
@@ -336,6 +336,18 @@
     new IntersectionObserver(function (e) {
       if (e[0].isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { v.pause(); }
     }, { threshold: 0.4 }).observe(v);
+  })();
+</script>
+<script>
+  (function () {
+    var b = document.querySelector('[data-more]'), t = document.getElementById('detail-more-text');
+    if (!b || !t) return;
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      t.hidden = !open;
+      b.querySelector('[data-more-label]').textContent = open ? 'Read less' : 'Read more';
+    });
   })();
 </script>
 </body>

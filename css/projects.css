@@ -173,5 +173,5 @@ body.page-work { --bg: var(--color-mist); }
 @media (max-width: 49.99rem) { .uc__shots .shot img { transform: scale(1.3); } }
 
 /* Portrait demo video: full-width box, video centered at about 90% of the window height */
-.vstage { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 5vh 0; background: #dfe0e7; border-radius: var(--radius-media); }
+.vstage { display: grid; place-items: center; min-height: 100vh; min-height: 100svh; padding: 5vh 0; background: #363432; border-radius: var(--radius-media); }
 .vstage__video { display: block; height: min(90vh, calc((100vw - 2 * var(--gutter) - 32px) * 1622 / 746)); height: min(90svh, calc((100vw - 2 * var(--gutter) - 32px) * 1622 / 746)); width: auto; max-width: calc(100% - 32px); aspect-ratio: 746 / 1622; border-radius: 20px; background: #000; }

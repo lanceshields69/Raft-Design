@@ -95,3 +95,15 @@ body.page-studio { --bg: #fff; }
 .st-clients__group:first-child .st-clients__list { margin-top: 16px; }
 .st-build + .jcta { margin-top: 96px; }
 @media (min-width: 50rem) { .st-build + .jcta { margin-top: 128px; } }
+
+/* Awards list with a trophy photo on the right (Japanese page) */
+.st-awards__layout { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
+.st-awards__layout .st-awards__list { margin-top: 0; }
+.st-awards__img { margin: 0; }
+.st-awards__img img { display: block; width: 100%; height: auto; aspect-ratio: 1900 / 1662; object-fit: cover; border-radius: var(--radius-media); background: var(--color-press-sand); }
+@media (min-width: 64rem) {
+  .st-awards__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 56px; align-items: start; }
+  .st-awards__layout .st-award { grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  .st-awards__layout .st-award__name { font-size: 20px; }
+  .st-awards__img { position: sticky; top: 120px; }
+}

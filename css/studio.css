@@ -88,3 +88,10 @@ body.page-studio { --bg: #fff; }
 .st-h2-build { margin-top: 0; font-size: clamp(36px, 3.74vw, 68px); line-height: 1.06; letter-spacing: -.045em; }
 .st-build .st-body-lg { margin-top: 32px; max-width: none; }
 
+
+/* Client roster in labeled groups (Japanese page) */
+.st-clients__groups { margin-top: 64px; display: grid; gap: 56px; }
+.st-clients__group .st-clients__list { margin-top: 16px; padding-top: 32px; gap: 28px 32px; }
+.st-clients__group:first-child .st-clients__list { margin-top: 16px; }
+.st-build + .jcta { margin-top: 96px; }
+@media (min-width: 50rem) { .st-build + .jcta { margin-top: 128px; } }

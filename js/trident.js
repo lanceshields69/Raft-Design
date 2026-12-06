@@ -92,6 +92,7 @@
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
   var BASE = dataEl.dataset.base || '';
+  var SEP = dataEl.dataset.sep || ': ', OF = dataEl.dataset.of || ' of ';
 
   function slotHTML(file, alt, r, what, caption, flow) {
     return '<span class="slot' + (flow ? ' slot--top' : '') + '" data-slot' + (flow ? ' data-flow' : '') + ' style="--r:' + r + '">' +
@@ -118,7 +119,7 @@
     requestAnimationFrame(function () { figHost.classList.remove('is-out'); });
     count.innerHTML = pad(i + 1) + ' <span>/ ' + pad(total) + '</span>';
     cap.innerHTML = '<strong>' + esc(it.title) + ' <span>· ' + esc(it.format) + '</span></strong><em>' + esc(it.caption) + '</em>';
-    live.textContent = (i + 1) + ' of ' + total + ': ' + it.title + '. ' + it.caption;
+    live.textContent = (i + 1) + OF + total + SEP + it.title + (it.caption ? '. ' + it.caption : '');
     [i + 1, i - 1].forEach(function (k) { var o = items[(k + total) % total]; if (o.file) new Image().src = BASE + o.file; });
   }
   var lastTrigger = null;

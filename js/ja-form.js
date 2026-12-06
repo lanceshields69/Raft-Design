@@ -1,4 +1,4 @@
-/* Japanese Trident case study: closing inquiry form. Posts to the same Formspree form as /ja/contact/. */
+/* Japanese inquiry form (shared by /ja/offerings/ and the Japanese Trident page). Posts to the same Formspree form as /ja/contact/. */
 (function () {
   var form = document.querySelector('[data-jform]');
   if (!form) return;

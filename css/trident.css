@@ -262,42 +262,6 @@ html[lang="ja"] .pstab { font-size: 16px; }
 .mean h3 { margin-top: 0; }
 .sec__lead--body { margin-bottom: 0; }
 
-/* ---- Japanese closing CTA + inquiry form (dark, in the work-footer) ---- */
-.jcta__grid { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 64rem) { .jcta__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: start; } .jcta__intro { position: sticky; top: calc(var(--hdr) + 24px); } }
-html[lang="ja"] .jcta h2 { padding-top: 0; font-size: clamp(32px, 4.4vw, 64px); line-height: 1.3 !important; letter-spacing: 0; }
-.jcta__sub { margin-top: 28px; max-width: 28em; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.9; color: color-mix(in srgb, var(--color-night-ink) 80%, transparent); }
-.jform { display: grid; gap: 36px; }
-.jform[hidden], .jcta__ok[hidden], .jform__err[hidden] { display: none; }
-.jform__row { display: grid; gap: 36px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 40rem) { .jform__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.jf label, .jfs legend { display: block; margin-bottom: 8px; padding: 0; font-size: 15px; line-height: 1.6; }
-.jf label b, .jfs legend b, .jconsent b, .jform__req b { font-weight: 400; opacity: .7; }
-.jf input, .jf textarea { display: block; width: 100%; min-height: 56px; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(244,243,237,.45); border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 18px; line-height: 1.5; }
-.jf textarea { resize: vertical; min-height: 120px; }
-.jf input:focus-visible, .jf textarea:focus-visible { outline: 2px solid #f4f3ed; outline-offset: 4px; }
-.jf__hint { margin-top: 8px; font-size: 14px; line-height: 1.6; opacity: .65; }
-.jform__req { margin-top: -12px; }
-.jfs { margin: 0; padding: 0; border: 0; min-width: 0; }
-.jchips { display: flex; flex-wrap: wrap; gap: 10px; }
-.jchip { position: relative; display: inline-flex; }
-.jchip input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.jchip span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid rgba(244,243,237,.45); border-radius: 999px; font-size: 16px; line-height: 1.4; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
-.jchip:hover span { border-color: #f4f3ed; }
-.jchip input:checked + span { background: #f4f3ed; color: #111210; border-color: #f4f3ed; }
-.jchip input:focus-visible + span { outline: 2px solid #f4f3ed; outline-offset: 3px; }
-.jconsent { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.7; }
-.jconsent input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--tr-lime); }
-.jconsent a { text-decoration: underline; text-underline-offset: 3px; }
-.jconsent input:focus-visible { outline: 2px solid #f4f3ed; outline-offset: 3px; }
-.jform__err { padding-left: 16px; border-left: 2px solid #f08a8a; font-size: 15px; line-height: 1.8; }
-.jform__err a { text-decoration: underline; text-underline-offset: 3px; }
-.jform__submit { justify-self: start; }
-.jform__submit:disabled { cursor: wait; opacity: .6; }
-.jcta__ok { padding: clamp(28px, 4vw, 48px); background: var(--tr-lime); color: #111210; font-size: clamp(20px, 2vw, 26px); line-height: 1.7; }
-.jcta__ok:focus-visible { outline: 2px solid #f4f3ed; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .jchip span { transition: none; } }
-.jform .ct-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ======================================================================
    Revision 2 (Japanese page): figure + caption tiles, 8-image final grid,
@@ -349,9 +313,6 @@ html[lang="ja"] .jcta h2 { padding-top: 0; font-size: clamp(32px, 4.4vw, 64px); 
 @media (min-width: 50rem) { .gal__dir { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; } .gal__dirtext { position: sticky; top: 0; align-self: start; } }
 
 /* footer split: CTA sits above the next-project block, the footer keeps only the bar */
-.work-footer--bar { margin-top: 0; padding-block: 40px 32px; }
-.work-footer--bar .work-footer__bar { margin-top: 0; border-top: 0; padding-top: 0; }
-.jcta { margin-top: 0; padding-bottom: clamp(72px, 9vw, 128px); }
 .jcta + .next { margin-top: 0; border-top: 0; padding-top: clamp(72px, 9vw, 128px); }
 html[lang="ja"] .next { padding-bottom: clamp(56px, 6vw, 96px); }
 html[lang="ja"] .gcap, html[lang="ja"] .sel__c { letter-spacing: 0; }

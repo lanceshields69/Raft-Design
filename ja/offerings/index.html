@@ -225,7 +225,7 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/css/projects.css">
-  <link rel="stylesheet" href="/css/offerings.css?v=2">
+  <link rel="stylesheet" href="/css/offerings.css?v=3">
   <link rel="stylesheet" href="/css/ja.css?v=1">
   <link rel="stylesheet" href="/css/jcta.css">
 </head>
@@ -260,7 +260,10 @@
   </section>
 
   <section class="of-photo" data-nav-blend data-bg="#ffffff" data-fg="#171916">
-    <img src="/images/Offerings-hero-ja.webp" alt="東京タワーと高層ビル群の向こうに富士山を望む、東京の夜景。白黒写真" width="1920" height="1280">
+    <div class="of-fade" data-fade>
+      <img src="/images/Offerings-hero-ja.webp" alt="東京タワーと高層ビル群の向こうに富士山を望む、東京の夜景。白黒写真" width="1920" height="1280" class="is-active">
+      <img src="/images/Offerings-hero-2-ja.webp" alt="雲の下に広がる、ロサンゼルスのダウンタウンの高層ビル群と丘の住宅地。白黒写真" width="2400" height="1597" aria-hidden="true" loading="lazy">
+    </div>
   </section>
 
   <section class="of-areas" data-bg="#ffffff" data-fg="#171916">
@@ -568,6 +571,18 @@
     <a class="action" href="#top">Back to top <span class="icon icon--arrow" aria-hidden="true"></span></a>
   </div>
 </footer>
+<script>
+(function () {
+  var box = document.querySelector('[data-fade]');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var imgs = box.querySelectorAll('img'), i = 0;
+  setInterval(function () {
+    imgs[i].classList.remove('is-active'); imgs[i].setAttribute('aria-hidden', 'true');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('is-active'); imgs[i].removeAttribute('aria-hidden');
+  }, 5000);
+})();
+</script>
 <script src="/js/home.js" defer></script>
 <script src="/js/ja-form.js" defer></script>
 </body>

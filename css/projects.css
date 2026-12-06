@@ -26,6 +26,7 @@ body.page-work { --bg: var(--color-mist); }
 .ratio-a { aspect-ratio: 833 / 757.27; }
 .ratio-b { aspect-ratio: 833 / 876.84; }
 .ratio-wide { aspect-ratio: 1690 / 994.12; }
+.ratio-short { aspect-ratio: 4 / 3; }
 @media (max-width: 49.99rem) { .ratio-wide { aspect-ratio: 1.2 / 1; } .ratio-a, .ratio-b { aspect-ratio: 1.1 / 1; } }
 .work-card__title { padding-top: 20px; }
 .work-card__title a { display: inline-flex; align-items: center; min-height: var(--tap); font-size: var(--fs-action); font-weight: 500; line-height: 1.25; letter-spacing: var(--ls-action); }

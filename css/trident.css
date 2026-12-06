@@ -298,3 +298,72 @@ html[lang="ja"] .jcta h2 { padding-top: 0; font-size: clamp(32px, 4.4vw, 64px); 
 .jcta__ok:focus-visible { outline: 2px solid #f4f3ed; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .jchip span { transition: none; } }
 .jform .ct-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ======================================================================
+   Revision 2 (Japanese page): figure + caption tiles, 8-image final grid,
+   phone strips, compact discovery section, directions modal, split footer.
+   ====================================================================== */
+.gfig { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.gfig .gtile { flex: 1; }
+.gcap { font-size: 14px; line-height: 1.5; color: var(--muted); }
+.perf .gcap { color: color-mix(in srgb, var(--fg) 60%, transparent); }
+.gtile--static { cursor: default; }
+.gtile--static:hover .slot > img { transform: none; }
+
+/* final design: language pair, then the 7-image grid (all tiles crop from the top; the gallery shows them whole) */
+.pair { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.jgrid { margin-top: 16px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.pair .gtile, .jgrid .gtile { display: block; aspect-ratio: 4 / 5; }
+.jgrid .gtile--w2 { aspect-ratio: 16 / 10; }
+.pair .gtile .slot, .jgrid .gtile .slot { height: 100%; aspect-ratio: auto; }
+@media (min-width: 50rem) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .jgrid .gfig:has(.gtile--w2) { grid-column: span 2; }
+  .jgrid .gtile--w2 { aspect-ratio: auto; }
+}
+.jgrid .slot, .pair .slot { --tint: #dcdde3; }
+
+/* phones in 04 */
+.phones { margin-top: 64px; display: grid; gap: 24px; }
+.phones .gtile .slot { --tint: #dfe0e7; aspect-ratio: var(--r); height: auto; }
+
+/* 06: compact selection */
+.sel { padding: 0 var(--gutter) clamp(72px, 9vw, 136px); }
+.sel__caps { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 28px 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sel__caps li { border-top: 1px solid var(--rule); padding-top: 14px; }
+.sel__k { font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.sel__t { margin-top: 10px; font-size: 17px; font-weight: 500; line-height: 1.45; }
+.sel__c { margin-top: 8px; font-size: 15px; line-height: 1.75; color: color-mix(in srgb, var(--fg) 78%, transparent); }
+.sel__more { margin-top: 48px; }
+@media (min-width: 50rem) { .sel__caps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* five-directions modal: text, video, long-visual placeholder */
+.gal__dir { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); text-align: left; padding-bottom: 32px; }
+.gal__dir h3 { display: grid; gap: 8px; font-size: clamp(24px, 2.6vw, 38px); line-height: 1.35; font-weight: 500; }
+.gal__dir h3 span { font-size: 13px; opacity: .6; font-weight: 400; }
+.gal__dir p { margin-top: 18px; max-width: 34em; font-size: 16px; line-height: 1.95; opacity: .9; }
+.gal__dirmedia { display: grid; gap: 16px; min-width: 0; align-content: start; }
+.gal .gal__dirmedia .slot { --tint: color-mix(in srgb, var(--d-tint) 30%, #2a2b28); }
+.gal__dirmedia video { background: #000; }
+@media (min-width: 50rem) { .gal__dir { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; } .gal__dirtext { position: sticky; top: 0; align-self: start; } }
+
+/* footer split: CTA sits above the next-project block, the footer keeps only the bar */
+.work-footer--bar { margin-top: 0; padding-block: 40px 32px; }
+.work-footer--bar .work-footer__bar { margin-top: 0; border-top: 0; padding-top: 0; }
+.jcta { margin-top: 0; padding-bottom: clamp(72px, 9vw, 128px); }
+.jcta + .next { margin-top: 0; border-top: 0; padding-top: clamp(72px, 9vw, 128px); }
+html[lang="ja"] .next { padding-bottom: clamp(56px, 6vw, 96px); }
+html[lang="ja"] .gcap, html[lang="ja"] .sel__c { letter-spacing: 0; }
+html[lang="ja"] .sel__t { line-height: 1.5; }
+
+/* "Other projects": two half-width tiles at the foot of the page */
+.next__pair { display: grid; gap: 40px 24px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .next__pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.next__pair .next__link h2 { font-size: clamp(28px, 2.6vw, 44px); line-height: 1.3; }
+.next__pair .next__link p { max-width: 30em; }
+.next__pair .next__shot { aspect-ratio: 3 / 2; }
+/* keep the two images level when one description wraps to more lines */
+.next__pair .next__link { display: flex; flex-direction: column; }
+.next__pair .next__shot { margin-top: auto; }
+.next__pair .next__link p { margin-bottom: var(--space-8); }

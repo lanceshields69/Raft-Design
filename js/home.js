@@ -215,11 +215,11 @@
     menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   }
 
-  // Offerings accordion (one open at a time)
+  // Offerings accordion (one open at a time within each accordion)
   document.querySelectorAll('[data-accordion] .accordion__button').forEach(btn => {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
-      document.querySelectorAll('[data-accordion] .accordion__button').forEach(b => {
+      btn.closest('[data-accordion]').querySelectorAll('.accordion__button').forEach(b => {
         b.setAttribute('aria-expanded', 'false');
         document.getElementById(b.getAttribute('aria-controls')).hidden = true;
       });

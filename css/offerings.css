@@ -68,3 +68,29 @@ body.page-offerings { --bg: #fff; }
 .of-close { padding-block: 96px 0; }
 @media (min-width: 50rem) { .of-close { padding-top: 128px; } }
 .of-accordion .accordion__button[aria-expanded='true'] .icon { transform: none; --icon: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22 fill=%22none%22%3E%3Cpath d=%22M5 14h18%22 stroke=%22black%22 stroke-width=%221.4%22/%3E%3C/svg%3E"); }
+
+/* Globalization-first rework (Japanese page) */
+.of-hero__note { margin-top: 32px; max-width: 768px; font-size: 18px; line-height: 1.75; }
+.of-hero__sub + .of-hero__note { margin-top: 48px; }
+.of-hero__note--caps { margin-top: 16px; color: #525252; font-size: var(--fs-small); }
+.of-service__lead + .of-service__lead { margin-top: 20px; }
+.of-service__d { grid-column: 1 / -1; }
+.of-pillars--grid { margin-top: 16px; }
+@media (min-width: 50rem) { .of-service__d { padding-top: 16px; } .of-pillars--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 48px; } .of-pillars--grid p { max-width: 560px; } }
+.of-block { padding-block: 32px 64px; border-top: 1px solid var(--rule); scroll-margin-top: 110px; }
+@media (min-width: 50rem) { .of-block { padding-bottom: 96px; } }
+.of-block h3 { font-size: clamp(36px, 2.86vw, 52px); line-height: 1.04; font-weight: 400; }
+html[lang="ja"] .of-block h3 { font-size: clamp(28px, 2.4vw, 44px); }
+.of-block .of-split { align-items: start; }
+.of-prose p { max-width: 768px; font-size: 20px; line-height: 1.85; }
+.of-prose p + p { margin-top: 20px; }
+.of-block__cards { margin-top: 56px; }
+@media (min-width: 50rem) { .work-row--trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.work-row--trio .work-card__title a { font-size: 24px; }
+.work-row--trio .work-card__summary { padding-top: var(--space-3); font-size: 16px; line-height: 1.8; }
+.of-quote { margin: 24px 0 0; padding-left: 16px; border-left: 1px solid currentColor; max-width: 448px; font-size: 18px; line-height: 1.75; }
+.of-faq { border-top: 1px solid var(--rule); }
+.of-faq + .of-collab { border-top: 1px solid var(--rule); }
+.of-faq .of-accordion { margin-top: 0; }
+.of-faq .accordion__title { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.5; }
+.of-faq .accordion__button { min-height: 80px; }

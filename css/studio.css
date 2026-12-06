@@ -96,14 +96,15 @@ body.page-studio { --bg: #fff; }
 .st-build + .jcta { margin-top: 96px; }
 @media (min-width: 50rem) { .st-build + .jcta { margin-top: 128px; } }
 
-/* Awards list with a trophy photo on the right (Japanese page) */
+/* Awards list with an image on the right: the rows spread so the list and the image share one height */
 .st-awards__layout { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); margin-top: 56px; }
-.st-awards__layout .st-awards__list { margin-top: 0; }
+.st-awards__main { display: flex; flex-direction: column; }
+.st-awards__layout .st-awards__list { margin-top: 0; display: flex; flex-direction: column; flex: 1; }
 .st-awards__img { margin: 0; }
-.st-awards__img img { display: block; width: 100%; height: auto; aspect-ratio: 1900 / 1902; object-fit: cover; border-radius: var(--radius-media); background: var(--color-press-sand); }
+.st-awards__img img { display: block; width: 100%; height: auto; aspect-ratio: 1900 / 1902; object-fit: contain; border-radius: var(--radius-media); background: var(--color-press-sand); }
 @media (min-width: 64rem) {
-  .st-awards__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 56px; align-items: start; }
-  .st-awards__layout .st-award { grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+  .st-awards__layout { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 56px; align-items: stretch; }
+  .st-awards__layout .st-award { grid-template-columns: 56px minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr); flex: 1 1 auto; align-items: center; padding-block: 16px; }
   .st-awards__layout .st-award__name { font-size: 20px; }
-  .st-awards__img { position: sticky; top: 120px; }
+  .st-awards__img img { height: 100%; aspect-ratio: auto; }
 }

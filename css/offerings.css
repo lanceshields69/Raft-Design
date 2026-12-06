@@ -94,3 +94,10 @@ html[lang="ja"] .of-block h3 { font-size: clamp(28px, 2.4vw, 44px); }
 .of-faq .of-accordion { margin-top: 0; }
 .of-faq .accordion__title { font-size: clamp(18px, 1.5vw, 24px); line-height: 1.5; }
 .of-faq .accordion__button { min-height: 80px; }
+
+/* Hero photo that cross-fades between images (Japanese page) */
+.of-fade { position: relative; overflow: hidden; border-radius: var(--radius-media); aspect-ratio: 1754 / 1163; background: var(--color-press-sand); }
+@media (max-width: 49.99rem) { .of-fade { aspect-ratio: 1.3 / 1; } }
+.of-photo .of-fade img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; opacity: 0; transition: opacity 1.6s ease-in-out; }
+.of-photo .of-fade img.is-active { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .of-photo .of-fade img { transition: none; } }

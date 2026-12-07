@@ -44,6 +44,8 @@
     const flat = themed ? (themeAct.dataset.fg || '#171916') : (hit.dataset.navFg || hit.dataset.fg || '#171916');
     const fg = blend ? '#ffffff' : flat;
     header.style.setProperty('--nav-fg', fg);
+    // Non-current links are #888888 on plain sections; over photos, video or blended artwork a fixed gray can vanish, so fade the ink instead.
+    header.style.setProperty('--nav-sub', (blend || (hit.dataset.navFg && !solid)) ? 'color-mix(in srgb, ' + fg + ' 55%, transparent)' : '#888888');
     // Active language glyph: the opposite of the circle. Over blended artwork the circle is white and inverts, so the glyph is black (difference with black shows the page through it).
     const lum = c => { const m = /^#?([0-9a-f]{6})$/i.exec((c || '').trim()); return m ? (parseInt(m[1].slice(0, 2), 16) * .299 + parseInt(m[1].slice(2, 4), 16) * .587 + parseInt(m[1].slice(4), 16) * .114) : 0; };
     header.style.setProperty('--nav-glyph', blend ? '#000000' : (lum(fg) > 140 ? '#111210' : '#ffffff'));
@@ -80,12 +82,15 @@
   const mainNav = document.querySelector('.nav-main');
   if (mainNav) {
     const align = () => {
-      const r = mainNav.getBoundingClientRect();
-      if (r.width > 0) {
-        root.style.setProperty('--projects-left', r.left + 'px');
-        const off = mainNav.children[1];
-        if (off) root.style.setProperty('--offerings-left', off.getBoundingClientRect().left + 'px');
-      }
+      if (!mainNav.getBoundingClientRect().width) return;
+      // Page headlines align to where the first nav links used to sit (centred at 58% of the width, three links, wide gaps). Keep those anchors even though the links now sit on the right.
+      const W = innerWidth, kids = [...mainNav.children].slice(0, 3);
+      if (kids.length < 3) return;
+      const gap = Math.min(160, Math.max(24, W * .125 - 80)) + Math.max(0, W * .15517241 - 297.93);
+      const w = kids.reduce((n, k) => n + k.getBoundingClientRect().width, 0) + 2 * gap;
+      const left = W * .58 - w / 2;
+      root.style.setProperty('--projects-left', left + 'px');
+      root.style.setProperty('--offerings-left', (left + kids[0].getBoundingClientRect().width + gap) + 'px');
     };
     if (window.ResizeObserver) new ResizeObserver(align).observe(mainNav);
     addEventListener('resize', align);

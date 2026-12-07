@@ -32,7 +32,12 @@
     if (!hit) hit = sections[0];
     const blend = hit.hasAttribute('data-nav-blend');
     header.classList.toggle('is-blend', blend);
-    header.style.setProperty('--nav-fg', blend ? '#ffffff' : (hit.dataset.navFg || hit.dataset.fg || '#171916'));
+    const fg = blend ? '#ffffff' : (hit.dataset.navFg || hit.dataset.fg || '#171916');
+    header.style.setProperty('--nav-fg', fg);
+    // Active language glyph: the opposite of the circle. Over blended artwork the circle is white and inverts, so the glyph is black (difference with black shows the page through it).
+    const m = /^#?([0-9a-f]{6})$/i.exec(fg.trim());
+    const lum = m ? (parseInt(m[1].slice(0, 2), 16) * .299 + parseInt(m[1].slice(2, 4), 16) * .587 + parseInt(m[1].slice(4), 16) * .114) : 0;
+    header.style.setProperty('--nav-glyph', blend ? '#000000' : (lum > 140 ? '#111210' : '#ffffff'));
   }
   addEventListener('scroll', updateNav, { passive: true });
   addEventListener('resize', updateNav);

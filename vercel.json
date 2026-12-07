@@ -61,28 +61,8 @@
       "permanent": true
     },
     {
-      "source": "/about",
-      "destination": "/studio",
-      "permanent": true
-    },
-    {
-      "source": "/about/",
-      "destination": "/studio/",
-      "permanent": true
-    },
-    {
       "source": "/about.html",
-      "destination": "/studio/",
-      "permanent": true
-    },
-    {
-      "source": "/services",
-      "destination": "/offerings",
-      "permanent": true
-    },
-    {
-      "source": "/services/",
-      "destination": "/offerings/",
+      "destination": "/about/",
       "permanent": true
     },
     {
@@ -116,23 +96,63 @@
       "permanent": true
     },
     {
-      "source": "/ja/about",
-      "destination": "/ja/studio",
+      "source": "/studio",
+      "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/ja/about/",
-      "destination": "/ja/studio/",
+      "source": "/studio/",
+      "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/ja/services",
-      "destination": "/ja/offerings",
+      "source": "/studio.html",
+      "destination": "/about/",
       "permanent": true
     },
     {
-      "source": "/ja/services/",
-      "destination": "/ja/offerings/",
+      "source": "/ja/studio",
+      "destination": "/ja/about/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/studio/",
+      "destination": "/ja/about/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/studio.html",
+      "destination": "/ja/about/",
+      "permanent": true
+    },
+    {
+      "source": "/offerings",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/offerings/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/offerings.html",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/offerings",
+      "destination": "/ja/services/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/offerings/",
+      "destination": "/ja/services/",
+      "permanent": true
+    },
+    {
+      "source": "/ja/offerings.html",
+      "destination": "/ja/services/",
       "permanent": true
     }
   ],

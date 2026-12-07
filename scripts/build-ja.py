@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://raftdesign.studio"
 os.chdir(ROOT)
 
-PAGES = ["index.html", "studio/index.html", "offerings/index.html", "projects/index.html",
+PAGES = ["index.html", "about/index.html", "services/index.html", "projects/index.html",
          "contact/index.html", "news/index.html"] + sorted(glob.glob("projects/*/index.html"))
 # English articles that have a Japanese translation in journal/data/*.json
 ARTICLES = [os.path.basename(os.path.dirname(f)) for f in sorted(glob.glob("journal/data/*.json"))

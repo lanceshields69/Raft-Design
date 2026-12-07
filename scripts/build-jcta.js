@@ -9,8 +9,8 @@ const root = path.join(__dirname, '..');
 const tpl = fs.readFileSync(path.join(root, 'content/ja/jcta-form.html'), 'utf8').trimEnd();
 const PAGES = [
   { file: 'ja/projects/trident-rubber/index.html', subject: 'New inquiry from Raft Design: Trident case study (JA)', source: '/ja/projects/trident-rubber/' },
-  { file: 'ja/studio/index.html', subject: 'New inquiry from Raft Design: Studio page (JA)', source: '/ja/studio/' },
-  { file: 'ja/offerings/index.html', subject: 'New inquiry from Raft Design: Services page (JA)', source: '/ja/offerings/' },
+  { file: 'ja/about/index.html', subject: 'New inquiry from Raft Design: Studio page (JA)', source: '/ja/about/' },
+  { file: 'ja/services/index.html', subject: 'New inquiry from Raft Design: Services page (JA)', source: '/ja/services/' },
 ];
 const check = process.argv.includes('--check');
 let stale = 0;

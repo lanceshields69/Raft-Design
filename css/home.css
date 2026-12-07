@@ -39,7 +39,7 @@
 .lang-switch__btn.is-active > span { color: inherit; background: currentColor; border-color: transparent; }
 .lang-switch__btn i { font-style: normal; }
 .nav-mobile .lang-switch__btn.is-active > span > i { color: var(--color-night); }
-.lang-switch__btn.is-active > span > i { font-style: normal; color: var(--bg, #fff); }
+.lang-switch__btn.is-active > span > i { font-style: normal; color: var(--nav-glyph, var(--bg, #fff)); }
 a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color: currentColor; border-color: currentColor; }
 .nav-mobile .lang-switch { margin: var(--space-8) 0 0 -24px; }
 .nav-mobile .lang-switch__btn { width: 64px; height: 64px; font-size: 16px; }

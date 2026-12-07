@@ -26,20 +26,49 @@
   const header = document.querySelector('[data-site-header]');
   function updateNav() {
     if (!header) return;
-    const stack = document.elementsFromPoint(innerWidth / 2, 55).filter(el => !header.contains(el));
+    // Solid bar: sample the middle of the 70px bar so the color flips the moment a section boundary crosses it.
+    const stack = document.elementsFromPoint(innerWidth / 2, header.classList.contains('is-solid') ? 35 : 55).filter(el => !header.contains(el));
     let hit = null;
     for (const el of stack) { hit = el.closest('[data-nav-blend],[data-nav-fg],[data-bg]'); if (hit) break; }
     if (!hit) hit = sections[0];
-    const blend = hit.hasAttribute('data-nav-blend');
+    // Once the bar has slid back in (scrolling up) it is a solid bar in the section's own colors, no blending.
+    const solid = header.classList.contains('is-solid');
+    const blend = hit.hasAttribute('data-nav-blend') && !solid;
     header.classList.toggle('is-blend', blend);
-    const fg = blend ? '#ffffff' : (hit.dataset.navFg || hit.dataset.fg || '#171916');
+    // Sections with no paint of their own sit on the scroll-driven page color (body --bg, which flips at 52% of the viewport), so the solid bar must follow that, not the section edge.
+    const painted = !/^rgba?\(.*?,\s*0\)$|^transparent$/.test(getComputedStyle(hit).backgroundColor);
+    const themed = solid && !painted && !hit.dataset.navFg;
+    header.classList.toggle('is-themed', themed);
+    let themeAct = sections[0];
+    if (themed) sections.forEach(x => { if (x.getBoundingClientRect().top <= innerHeight * 0.52) themeAct = x; });
+    const flat = themed ? (themeAct.dataset.fg || '#171916') : (hit.dataset.navFg || hit.dataset.fg || '#171916');
+    const fg = blend ? '#ffffff' : flat;
     header.style.setProperty('--nav-fg', fg);
     // Active language glyph: the opposite of the circle. Over blended artwork the circle is white and inverts, so the glyph is black (difference with black shows the page through it).
-    const m = /^#?([0-9a-f]{6})$/i.exec(fg.trim());
-    const lum = m ? (parseInt(m[1].slice(0, 2), 16) * .299 + parseInt(m[1].slice(2, 4), 16) * .587 + parseInt(m[1].slice(4), 16) * .114) : 0;
-    header.style.setProperty('--nav-glyph', blend ? '#000000' : (lum > 140 ? '#111210' : '#ffffff'));
+    const lum = c => { const m = /^#?([0-9a-f]{6})$/i.exec((c || '').trim()); return m ? (parseInt(m[1].slice(0, 2), 16) * .299 + parseInt(m[1].slice(2, 4), 16) * .587 + parseInt(m[1].slice(4), 16) * .114) : 0; };
+    header.style.setProperty('--nav-glyph', blend ? '#000000' : (lum(fg) > 140 ? '#111210' : '#ffffff'));
+    if (themed) header.style.setProperty('--nav-bg', 'var(--bg)');
+    else if (solid) header.style.setProperty('--nav-bg', hit.dataset.navFg ? (lum(flat) > 140 ? '#111210' : '#ffffff') : (hit.dataset.bg || '#ffffff'));
   }
-  addEventListener('scroll', updateNav, { passive: true });
+
+  // Hide on scroll down, slide back in on scroll up with a solid background that follows the section underneath.
+  let lastY = Math.max(0, scrollY);
+  function navScroll() {
+    if (!header) return;
+    const y = Math.max(0, scrollY), dy = y - lastY;
+    if (Math.abs(dy) < 4 && y > 8) return;      // ignore jitter
+    lastY = y;
+    const menuOpen = header.classList.contains('is-menu-open');
+    let hidden = header.classList.contains('is-hidden'), solid = header.classList.contains('is-solid');
+    if (y <= 8) { hidden = false; solid = false; }
+    else if (dy > 0 && y > 80 && !menuOpen) { hidden = true; solid = true; }
+    else if (dy < 0) { hidden = false; solid = true; }
+    header.classList.toggle('is-hidden', hidden);
+    header.classList.toggle('is-solid', solid);
+  }
+  function onNavScroll() { navScroll(); updateNav(); }
+  if (header) header.addEventListener('focusin', () => { if (header.classList.contains('is-hidden')) { header.classList.remove('is-hidden'); header.classList.add('is-solid'); updateNav(); } });
+  addEventListener('scroll', onNavScroll, { passive: true });
   addEventListener('resize', updateNav);
   updateNav();
 

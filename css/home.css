@@ -6,9 +6,17 @@
 /* ---- Header (fixed; color follows whatever section is underneath) ---- */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 50;
-  color: var(--nav-fg, var(--color-ink)); transition: color 400ms ease;
+  color: var(--nav-fg, var(--color-ink));
+  transition: color 400ms ease, background-color 350ms ease, transform 380ms cubic-bezier(.2, .7, .2, 1);
   pointer-events: none;
 }
+/* Hides while you scroll down; slides back in on scroll up as a solid bar in the color of the section underneath (no rule, no shadow). */
+.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-solid { background-color: var(--nav-bg, #fff); pointer-events: auto; transition: transform 380ms cubic-bezier(.2, .7, .2, 1); }  /* color changes are instant so the bar flips exactly at the section edge */
+.site-header.is-solid .header { height: 70px; padding-top: 0; }
+.site-header.is-solid .nav-main { top: 13px; }
+.site-header.is-solid.is-themed { transition: transform 380ms cubic-bezier(.2, .7, .2, 1), background-color var(--ease-theme), color var(--ease-theme); }  /* rides the page-color fade so bar and page change together */
+.site-header.is-menu-open, .site-header.is-menu-open.is-solid { transform: none; background-color: transparent; }
 .site-header.is-blend { mix-blend-mode: difference; transition: none; }
 .site-header a, .site-header button, .site-header .nav-mobile { pointer-events: auto; }
 .header-spacer { height: 110px; }

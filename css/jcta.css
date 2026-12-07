@@ -1,4 +1,4 @@
-/* Shared Japanese inquiry form + dark closing CTA. Used by /ja/offerings/ and the Japanese Trident page.
+/* Shared Japanese inquiry form + dark closing CTA. Used by /ja/services/ and the Japanese Trident page.
    The form markup lives once in content/ja/jcta-form.html (see scripts/build-jcta.js). */
 :root { --jcta-accent: #d7df58; }
 .jcta__grid { display: grid; gap: 48px; grid-template-columns: minmax(0, 1fr); }

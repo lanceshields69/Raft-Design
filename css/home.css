@@ -139,9 +139,15 @@ a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color
 .about { padding-top: 120px; padding-bottom: 160px; }
 .about__giant { font-family: var(--font-sans); font-weight: 400; font-size: var(--fs-giant-about); line-height: .8; letter-spacing: -.0707em; padding-bottom: var(--space-8); }
 .about__grid { display: grid; gap: var(--space-10, 40px); padding-top: var(--space-6); margin-top: var(--space-12); grid-template-columns: minmax(0, 1fr); }
-.about__copy p + p { margin-top: var(--space-8); }
 .about__more { margin-top: 36px; }
 .about__intro { font-size: var(--fs-body-lg); line-height: 1.6; }
+.about__block + .about__block { margin-top: 32px; }
+.about__h, .about__p, .about__list { font-size: clamp(26px, 2.12vw, 40px); line-height: 1.2; letter-spacing: -.0385em; }
+.about__h { font-weight: 500; }
+.about__list { list-style: none; padding: 0; margin: 0; }
+.about__h, .about__p { margin: 0; }
+.about__list li { position: relative; padding-left: 1.05em; }
+.about__list li::before { content: ""; position: absolute; left: .15em; top: calc(.6em * 1.2 / 1.2); width: .14em; height: .14em; background: currentColor; }
 @media (min-width: 50rem) { .about__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }
 
 /* ---- Selected projects ---- */

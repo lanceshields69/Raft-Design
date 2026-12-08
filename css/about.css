@@ -90,7 +90,7 @@ body.page-studio { --subtle: #888888; }
 /* ---- 03 selected experience ---- */
 .ab-clients { list-style: none; margin: clamp(64px, 8.5vw, 160px) 0 0; padding: 28px 0 32px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; column-gap: 0; row-gap: 12px; }
 .ab-clients li { display: inline-flex; align-items: center; letter-spacing: -.05em; line-height: 1.1; }
-.ab-clients li + li::before { content: "+"; margin: 0 clamp(8px, 1.5vw, 28px); color: var(--color-lime); font-size: clamp(26px, 3.07vw, 58px); letter-spacing: 0; }
+.ab-clients li:not(:last-child)::after { content: "+"; margin: 0 clamp(8px, 1.5vw, 28px); color: var(--color-lime); font-size: clamp(26px, 3.07vw, 58px); letter-spacing: 0; }
 .ab-clients a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
 .ab-clients a:hover { color: var(--color-lime); }
 .c-xl { font-size: clamp(38px, 4.6vw, 87px); font-weight: 500; }
@@ -150,3 +150,8 @@ html[lang="ja"] .ab-lead__r p, html[lang="ja"] .ab-lead__more p { line-height: 1
 html[lang="ja"] .ab-lead__name > span:first-child { line-height: 1.3; }
 html[lang="ja"] .ab-head__p { line-height: 1.85; }
 @media (max-width: 49.99rem) { html[lang="ja"] .st-hero--about .st-hero__lead { max-width: none; } }
+
+.ab-lead__li { display: inline-grid; place-items: center; width: 44px; height: 44px; margin-top: 28px; margin-left: -10px; transition: opacity 200ms; }
+.ab-lead__li:hover { opacity: .6; }
+.ab-lead__li:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 50rem) { .ab-lead__li { margin-top: auto; } }

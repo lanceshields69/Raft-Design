@@ -77,6 +77,8 @@
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/projects.css">
   <link rel="stylesheet" href="../css/studio.css?v=9">
+  <link rel="stylesheet" href="../css/about.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-split");setTimeout(function(){document.documentElement.classList.remove("js-split")},3000)}</script>
 </head>
 <body class="page-work page-studio" id="top">
 <div class="site-header" data-site-header>
@@ -100,164 +102,202 @@
   </nav>
 </div>
 <main>
-  <section class="st-hero" data-bg="#ffffff" data-fg="#171916">
+  <section class="st-hero st-hero--about" data-bg="#ffffff" data-fg="#171916">
     <div class="header-spacer" aria-hidden="true"></div>
     <div class="st-hero__grid">
-      <div class="st-hero__label">
-        <p class="st-hero__name">About</p>
-        <p>Founded in Los Angeles.<br>Working across borders.</p>
-      </div>
       <div>
-        <h1>A craft built<br>for change.</h1>
-        <p class="st-hero__lead">Raft Design is an independent brand and product design studio in Los Angeles, for companies rethinking their brands, products, and experiences.</p>
+        <h1 data-split>A craft built for change.</h1>
+        <p class="st-hero__lead" data-split style="--d:260ms">Raft Design is a brand and product design studio in Los Angeles, for companies rethinking their brands, products, and experiences.</p>
       </div>
     </div>
   </section>
 
   <section class="st-photo" data-nav-blend data-bg="#ffffff" data-fg="#171916">
-    <div class="st-slides" role="img" aria-label="Scenes of average days in LA life" data-slides>
+    <div class="st-slides" role="img" aria-label="Scenes of average days in LA and Tokyo life" data-slides>
       <img src="../images/studio/slide-1.jpg" alt="" width="1920" height="1080" class="is-active">
+      <img src="../images/japan-10.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-2.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-9.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-3.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-8.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-4.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-6.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-5.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-4.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-6.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-5.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-7.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-2.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-8.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-1.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-9.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-3.webp" alt="" width="2400" height="1600" loading="lazy">
       <img src="../images/studio/slide-10.jpg" alt="" width="1920" height="1080" loading="lazy">
-      <img src="../images/studio/slide-11.jpg" alt="" width="1920" height="1080" loading="lazy">
-      <img src="../images/studio/slide-12.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="../images/japan-7.webp" alt="" width="2400" height="1600" loading="lazy">
     </div>
-    <div class="st-photo__cap"><span>Scenes of average days in LA life</span><span>Los Angeles · U.S. / Japan</span></div>
+    <div class="st-photo__cap"><span>Average days in LA and Tokyo</span><span>Los Angeles · U.S. / Japan</span></div>
   </section>
 
-  <section class="st-section st-studio" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-split">
-      <div><p class="st-label">01 / The studio</p><h2 class="st-h2-md">Small<br>by design.</h2></div>
-      <div>
-        <p class="st-statement">We help small business, startups and established companies turn new ideas into brands and products people trust and want to use. Every engagement is led directly by founder and design leader Lance Shields.</p>
-        <p class="st-body-lg">The experience behind Raft spans more than 25 years with Adobe, Walmart, Hitachi, and startups that went on to IPO and acquisition. That work includes global brands, new product launches, and platforms used by millions of people. We work with clients in the U.S. and Japan, in English and Japanese.</p>
-        <div class="st-why">
-          <h3>Why a raft</h3>
-          <div>
-            <p>Companies rarely come to us when the route is obvious. Usually they’re launching something new or trying to bring their brand and product back together. A ship is built for a known route. A raft is lighter. It responds to the water underneath it and keeps moving when conditions change.</p>
-            <p>That felt like the right kind of studio to build.</p>
+  <section class="ab-who" data-bg="#ffffff" data-fg="#171916">
+    <p class="ab-label">01 / Who we help</p>
+    <div class="ab-head">
+      <h2 class="ab-h2" data-split>Who needs a<br>brand launch?</h2>
+      <p class="ab-head__p" data-split>A brand launch is a chance to define what your business is becoming and bring that vision to life. It connects what you stand for with how people find you, understand you, and experience what you offer. That might mean a new identity and website, a digital product, or an AI-powered experience.</p>
+    </div>
+    <ul class="ab-acc" data-acc>
+      <li class="ab-acc__item is-open">
+        <h3 class="ab-acc__head"><button type="button" id="acc-b-1" aria-expanded="true" aria-controls="acc-p-1"><span class="ab-acc__n">01 / Local business</span><span class="ab-acc__t">The local business ready to grow.</span><span class="ab-acc__i" aria-hidden="true"></span></button></h3>
+        <div class="ab-acc__panel" id="acc-p-1" role="region" aria-labelledby="acc-b-1"><div class="ab-acc__clip"><div class="ab-acc__body">
+          <figure class="ab-acc__fig"><img src="../images/YLOH-Hero.jpg" alt="" width="1890" height="1291" loading="lazy"><figcaption>YLOH Studio</figcaption></figure>
+          <div class="ab-acc__txt">
+            <h4 data-split>YLOH Studio</h4>
+            <p data-split>You’ve built a loyal following and a business people love. Now you’re ready to open new locations, sell online, or reach more people in a crowded market. You need a brand and digital home that capture what makes you special and give you room to grow.</p>
+            <div class="ab-acc__more"><small>Case study coming soon</small></div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="st-section st-people" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-people__head"><p class="st-label">02 / The people</p><h2 class="st-h2-lg">A close collaboration.</h2></div>
-    <div class="st-people__grid">
-      <figure class="st-lance">
-        <img src="../images/lance-shields.webp" alt="Portrait of Lance Shields" width="1500" height="1500">
-        <figcaption><span class="st-name">Lance Shields</span><span class="st-role">Founder &amp; Head of Design</span></figcaption>
-      </figure>
-      <figure class="st-cooper">
-        <img src="../images/studio-cooper.jpg" alt="Cooper, a wiry terrier, resting on a brick path in black and white" width="800" height="800">
-        <figcaption><span class="st-name">Cooper Shields</span><span class="st-role">Chief Happiness Officer</span><span class="st-note">Attends most meetings. Approves nothing, improves everything.</span></figcaption>
-      </figure>
-    </div>
-    <div class="st-split st-founder">
-      <p class="st-label">The founder</p>
-      <div>
-        <p class="st-statement st-statement--sm">25+ years of design leadership across brand and product, split between big tech, agency, startup and enterprise work in the U.S. and Japan.</p>
-        <p class="st-body">Before leading design at Adobe and Walmart, I ran an award-winning design studio in San Francisco, doing brand and product work for funded startups and Fortune 500s alike. Some of that startup design judgment is still holding up: an IPO, a couple of acquisitions, and several still running growing businesses.</p>
-        <div class="st-bio-more" id="bio-more" hidden>
-          <p class="st-body">I also led a Tokyo design team for a decade, building Hitachi and ANA Airlines' global brand sites and winning a Good Design Award for Hitachi.com. At Adobe, I built its first international design team, then led AI product design at Adobe Express. Most recently, Design Director at Walmart, shaping AI shopping experiences for 580M monthly visitors.</p>
-          <p class="st-body">That cross-market, cross-discipline instinct now drives Raft's flagship work: LegalOn's brand and product platform across seven AI products. I lead every engagement directly. I take on projects like a traditional studio, brand and product through to shipped work, and if needed I can embed as fractional design leadership when a team's scaling and needs senior direction.</p>
-        </div>
-        <button class="action st-bio-toggle" type="button" aria-expanded="false" aria-controls="bio-more" data-bio-toggle><span data-bio-label>More about Lance</span> <span class="icon icon--arrow" aria-hidden="true"></span></button>
-      </div>
-    </div>
-  </section>
-
-  <section class="st-section st-awards" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-split st-split--head">
-      <p class="st-label">03 / Recognition</p>
-      <div>
-        <h2 class="st-h2-xl">Work that<br>holds up.</h2>
-        <p class="st-body-sm">Selected awards across brand, digital and product design.</p>
-      </div>
-    </div>
-    <div class="st-awards__layout">
-      <div class="st-awards__main">
-      <ul class="st-awards__list" data-awards>
-          <li class="st-award"><span class="st-award__year">2024</span><span class="st-award__name">Webby Winner</span><span class="st-award__cat">All-in-One AI-Powered Creativity App</span><span class="st-award__work">Adobe Express</span></li>
-          <li class="st-award"><span class="st-award__year">2017</span><span class="st-award__name">W3 Gold</span><span class="st-award__cat">Public Service, Family &amp; Kids, Education</span><span class="st-award__work">Respect Effect mobile app</span></li>
-          <li class="st-award"><span class="st-award__year">2017</span><span class="st-award__name">Davey Silver</span><span class="st-award__cat">Mobile Apps / Sites — Social Gaming</span><span class="st-award__work">Red Bull online game</span></li>
-          <li class="st-award"><span class="st-award__year">2016</span><span class="st-award__name">Webby Winner</span><span class="st-award__cat">Best Nonprofit Website</span><span class="st-award__work">Thatsnotcool.com</span></li>
-          <li class="st-award"><span class="st-award__year">2016</span><span class="st-award__name">Webby Winner</span><span class="st-award__cat">Campaign in Advertising</span><span class="st-award__work">I am a Witness</span></li>
-          <li class="st-award"><span class="st-award__year">2016</span><span class="st-award__name">Communicator Award</span><span class="st-award__cat">Websites</span><span class="st-award__work">Thatsnotcool.com</span></li>
-          <li class="st-award"><span class="st-award__year">2011</span><span class="st-award__name">Japan Marketers Silver</span><span class="st-award__cat">B2B Marketing</span><span class="st-award__work">Yokogawa Vigilance</span></li>
-          <li class="st-award"><span class="st-award__year">2008</span><span class="st-award__name">Good Design Award</span><span class="st-award__cat">Best Global Website</span><span class="st-award__work">Hitachi.com</span></li>
-      </ul>
-      </div>
-      <figure class="st-awards__img">
-        <img src="../images/awards.webp" alt="Logos of the awards Raft has won: The Webby Awards, Good Design, Davey Awards, W3 and The Communicator Awards." width="1900" height="1902" loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <section class="st-section st-clients" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-split">
-      <div><p class="st-label">04 / Client roster</p><h2 class="st-h2-md">Good<br>company.</h2></div>
-      <div>
-        <p class="st-statement st-statement--md">Global brands. New product launches.<br>Platforms used by millions of people.</p>
-        <p class="st-body">Experience across Adobe, Walmart, Hitachi, and startups that went on to IPO and acquisition. Brand and product work, from Los Angeles to Tokyo.</p>
-      </div>
-    </div>
-    <ul class="st-clients__list">
-        <li>Adobe</li>
-        <li>Walmart</li>
-        <li>Hitachi</li>
-        <li>LegalOn</li>
-        <li>ANA Airlines</li>
-        <li>Fitbit</li>
-        <li>Red Bull</li>
-        <li>California Walnuts</li>
-        <li>Modere</li>
-        <li>Yokogawa</li>
-        <li>YLOH Studio</li>
-        <li>Trident Rubber</li>
+        </div></div></div>
+      </li>
+      <li class="ab-acc__item">
+        <h3 class="ab-acc__head"><button type="button" id="acc-b-2" aria-expanded="false" aria-controls="acc-p-2"><span class="ab-acc__n">02 / Startup</span><span class="ab-acc__t">The startup going global.</span><span class="ab-acc__i" aria-hidden="true"></span></button></h3>
+        <div class="ab-acc__panel" id="acc-p-2" role="region" aria-labelledby="acc-b-2" inert><div class="ab-acc__clip"><div class="ab-acc__body">
+          <figure class="ab-acc__fig"><img src="../images/Legalon-hero.webp" alt="" width="2500" height="2184" loading="lazy"><figcaption>LegalOn</figcaption></figure>
+          <div class="ab-acc__txt">
+            <h4 data-split>LegalOn</h4>
+            <p data-split>You’ve found success in one market and are ready to reach customers around the world. Your products are growing, too. You need a brand that works across languages and cultures, with a clear identity for the company and each product in its family.</p>
+            <div class="ab-acc__more"><a class="ab-link" href="../projects/legalon/">See the LegalOn project ↗</a></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="ab-acc__item">
+        <h3 class="ab-acc__head"><button type="button" id="acc-b-3" aria-expanded="false" aria-controls="acc-p-3"><span class="ab-acc__n">03 / Established business</span><span class="ab-acc__t">The established business entering new markets.</span><span class="ab-acc__i" aria-hidden="true"></span></button></h3>
+        <div class="ab-acc__panel" id="acc-p-3" role="region" aria-labelledby="acc-b-3" inert><div class="ab-acc__clip"><div class="ab-acc__body">
+          <figure class="ab-acc__fig"><img src="../images/Trident-hero.webp" alt="" width="3072" height="1737" loading="lazy"><figcaption>Trident Rubber</figcaption></figure>
+          <div class="ab-acc__txt">
+            <h4 data-split>Trident Rubber</h4>
+            <p data-split>You’ve earned a strong reputation over many years. Now you’re bringing that experience to new industries and countries. You need a brand and website that carry the trust you’ve built into conversations with customers meeting you for the first time.</p>
+            <div class="ab-acc__more"><a class="ab-link" href="../projects/trident-rubber/">Trident Rubber ↗</a><small>Project coming soon</small></div>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="ab-acc__item">
+        <h3 class="ab-acc__head"><button type="button" id="acc-b-4" aria-expanded="false" aria-controls="acc-p-4"><span class="ab-acc__n">04 / Technology</span><span class="ab-acc__t">The technology company reaching a new audience.</span><span class="ab-acc__i" aria-hidden="true"></span></button></h3>
+        <div class="ab-acc__panel" id="acc-p-4" role="region" aria-labelledby="acc-b-4" inert><div class="ab-acc__clip"><div class="ab-acc__body">
+          <figure class="ab-acc__fig"><img src="../images/studio/who-technology.jpg" alt="" width="2000" height="1333" loading="lazy"><figcaption>Adobe Express Photos</figcaption></figure>
+          <div class="ab-acc__txt">
+            <h4 data-split>Adobe Express Photos</h4>
+            <p data-split>You’re known for products that professionals rely on. Now you’re developing something for a much broader audience, using technology that opens up new possibilities. You need an experience that makes those possibilities feel clear and useful from the start.</p>
+            <div class="ab-acc__more"><a class="ab-link" href="../projects/adobe-express-photos/">See the Adobe Express Photos project ↗</a><small>Prior design leadership experience at Adobe</small></div>
+          </div>
+        </div></div></div>
+      </li>
     </ul>
   </section>
 
-  <section class="st-section st-principles" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-split st-split--head">
-      <p class="st-label">05 / What guides us</p>
-      <h2 class="st-h2-xl">Core principles.</h2>
-    </div>
-    <div class="st-cards st-cards--6">
-        <article class="st-card"><span class="st-num">01</span><h3>Founder-led. Always.</h3><p>Every engagement is led directly by founder and design leader Lance Shields. That keeps the work close and the conversations honest, from strategy through build.</p></article>
-        <article class="st-card"><span class="st-num">02</span><h3>Small by design.</h3><p>We bring in the right specialists for each project and keep the team small, so the person you meet is the person doing the work.</p></article>
-        <article class="st-card"><span class="st-num">03</span><h3>Built for change.</h3><p>A ship is built for a known route. A raft is lighter. It responds to the water underneath it and keeps moving when conditions change.</p></article>
-        <article class="st-card"><span class="st-num">04</span><h3>People decide what matters.</h3><p>We use AI every day. It helps us explore more ideas and make them real sooner. But moving faster is not the same as knowing where to go.</p></article>
-        <article class="st-card"><span class="st-num">05</span><h3>One connected experience.</h3><p>We design brands, websites and apps as one system, so everything your customers touch feels like the same business.</p></article>
-        <article class="st-card"><span class="st-num">06</span><h3>No handoff.</h3><p>Design and prototype move together, close enough to the real thing to be tested and shared without waiting for engineering.</p></article>
+  <section class="ab-bel" data-bg="#d7df58" data-fg="#171916" data-beliefs>
+    <p class="ab-label">02 / What guides us</p>
+    <h2 class="ab-h2 ab-bel__h2" data-split>Five things<br>we believe.</h2>
+    <div class="ab-bel__frame">
+      <div class="ab-bel__bar">
+        <span class="ab-bel__count" aria-live="polite"><span data-bel-cur>01</span> / 05</span>
+        <div class="ab-bel__dots" role="group" aria-label="Choose a belief">
+          <button type="button" aria-label="Show belief 01: Start by listening." aria-current="true"></button>
+          <button type="button" aria-label="Show belief 02: Consider the whole experience."></button>
+          <button type="button" aria-label="Show belief 03: Understand the people and the place."></button>
+          <button type="button" aria-label="Show belief 04: Use new tools with care."></button>
+          <button type="button" aria-label="Show belief 05: Build for what comes next."></button>
+        </div>
+        <div class="ab-bel__nav">
+          <button type="button" aria-label="Previous belief" data-bel-prev>←</button>
+          <button type="button" aria-label="Next belief" data-bel-next>→</button>
+        </div>
+      </div>
+      <div class="ab-bel__stage">
+        <article class="ab-bel__art is-active" aria-label="Belief 1 of 5">
+          <div class="ab-bel__vis"><img class="ab-illo" src="../images/thing-1.svg" alt="" width="258" height="163" loading="lazy"></div>
+          <div class="ab-bel__txt"><p class="ab-eyebrow">01 / What guides us</p><h3 data-split>Start by listening.</h3><p data-split>Every project begins with your business: your customers, your goals, and what you already do well. We listen first, so the work reflects what’s true about you.</p></div>
+        </article>
+        <article class="ab-bel__art" aria-label="Belief 2 of 5">
+          <div class="ab-bel__vis"><img class="ab-illo" src="../images/thing-2.svg" alt="" width="258" height="163" loading="lazy"></div>
+          <div class="ab-bel__txt"><p class="ab-eyebrow">02 / What guides us</p><h3 data-split>Consider the whole experience.</h3><p data-split>Your brand, website, and product are one experience to the people who use them. We design them together so everything feels like the same business.</p></div>
+        </article>
+        <article class="ab-bel__art" aria-label="Belief 3 of 5">
+          <div class="ab-bel__vis"><img class="ab-illo" src="../images/thing-3.svg" alt="" width="258" height="163" loading="lazy"></div>
+          <div class="ab-bel__txt"><p class="ab-eyebrow">03 / What guides us</p><h3 data-split>Understand the people and the place.</h3><p data-split>Markets, languages, and cultures shape how a brand is understood. We work across the U.S. and Japan, and design for the people you’re actually trying to reach.</p></div>
+        </article>
+        <article class="ab-bel__art" aria-label="Belief 4 of 5">
+          <div class="ab-bel__vis"><img class="ab-illo" src="../images/thing-4.svg" alt="" width="258" height="163" loading="lazy"></div>
+          <div class="ab-bel__txt"><p class="ab-eyebrow">04 / What guides us</p><h3 data-split>Use new tools with care.</h3><p data-split>We use AI every day to explore more ideas and make them real sooner. People still decide what matters, and what’s right for your business.</p></div>
+        </article>
+        <article class="ab-bel__art" aria-label="Belief 5 of 5">
+          <div class="ab-bel__vis"><img class="ab-illo" src="../images/thing-5.svg" alt="" width="257" height="161" loading="lazy"></div>
+          <div class="ab-bel__txt"><p class="ab-eyebrow">05 / What guides us</p><h3 data-split>Build for what comes next.</h3><p data-split>A launch is an important moment, but it’s also a beginning. We create brands and digital experiences that teams can use, maintain, and grow with. The work should continue to serve the business as it changes.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
+  <section class="ab-exp" data-bg="#171916" data-fg="#f4f3ed">
+    <p class="ab-label">03 / Selected experience</p>
+    <div class="ab-head">
+      <h2 class="ab-h2 ab-h2--xl" data-split>We’re in good<br>company.</h2>
+      <p class="ab-head__p" data-split>The experience behind Raft spans growing businesses and global companies, from Los Angeles to Tokyo. It includes brand launches, digital products, and experiences used by millions of people.</p>
+    </div>
+    <ul class="ab-clients" data-fade>
+      <li class="c-xl"><a href="../projects/adobe-express-photos/">Adobe</a></li>
+      <li class="c-lg"><a href="../projects/walmart/">Walmart</a></li>
+      <li class="c-sm"><span>Hitachi</span></li>
+      <li class="c-xl2"><a href="../projects/legalon/">LegalOn</a></li>
+      <li class="c-sm"><span>ANA Airlines</span></li>
+      <li class="c-lg"><a href="../projects/fitbit/">Fitbit</a></li>
+      <li class="c-xl"><a href="../projects/">Red Bull</a></li>
+      <li class="c-sm"><a href="../projects/california-walnuts/">California Walnuts</a></li>
+      <li class="c-lg"><a href="../projects/modere/">Modere</a></li>
+      <li class="c-xl2"><span>Yokogawa</span></li>
+      <li class="c-sm"><span>YLOH Studio</span></li>
+      <li class="c-xl2"><a href="../projects/trident-rubber/">Trident Rubber</a></li>
+    </ul>
+    <a class="ab-explore" href="../projects/">Explore the work <span aria-hidden="true">↗</span></a>
+  </section>
 
-  <section class="st-section st-build" data-bg="#ffffff" data-fg="#171916">
-    <div class="st-split">
-      <div>
-        <p class="st-label">06 / How we build</p>
-        <p class="st-label st-label--stack">Technology helps us make.<br>People decide what matters.</p>
+  <section class="ab-lead" data-bg="#b488f1" data-fg="#171916">
+    <p class="ab-label">04 / Leadership</p>
+    <div class="ab-lead__grid">
+      <div class="ab-lead__l">
+        <h2 class="ab-h2" data-split>The people<br>behind the work.</h2>
+        <p class="ab-lead__p" data-split>Raft brings together the experience each project needs. We work closely with our clients throughout the process, bringing in specialist collaborators when the work calls for it.</p>
       </div>
-      <div>
-        <h2 class="st-h2-md st-h2-build">Designers hand off.<br>Builders wait for specs.<br>Neither is necessary anymore.</h2>
-        <p class="st-body-lg">Strategy forms in conversation with LLMs before any tool opens. Design and prototype move together, close enough to the real thing to be tested and shared without waiting for engineering. Then Claude Code, Cursor, and V0 turn it into shipped product. No handoff.</p>
-        <a class="action" href="../projects/">See the projects <span class="icon icon--arrow" aria-hidden="true"></span></a>
+      <figure class="ab-lead__img"><img src="../images/lance-shields.webp" alt="Portrait of Lance Shields" width="1500" height="1500" loading="lazy"></figure>
+      <div class="ab-lead__r">
+        <h3 class="ab-lead__name"><span data-split>Lance Shields</span><span class="ab-lead__role">Founder &amp; Head of Design</span></h3>
+        <p data-split>Lance brings more than 25 years of experience across brand and product design in the U.S. and Japan. He has led design at Adobe and Walmart, worked with startups and global companies, and spent a decade leading a design team in Tokyo.</p>
+        <p data-split>His work spans brand launches, global websites, and digital products, including AI experiences for audiences of all sizes.</p>
+        <div class="ab-lead__more" id="bio-more" hidden>
+          <p>Before leading design at Adobe and Walmart, I ran an award-winning design studio in San Francisco, doing brand and product work for funded startups and Fortune 500s alike. Some of that startup design judgment is still holding up: an IPO, a couple of acquisitions, and several still running growing businesses.</p>
+          <p>I also led a Tokyo design team for a decade, building Hitachi and ANA Airlines’ global brand sites and winning a Good Design Award for Hitachi.com. At Adobe, I built its first international design team, then led AI product design at Adobe Express. Most recently, Design Director at Walmart, shaping AI shopping experiences for 580M monthly visitors.</p>
+          <p>That cross-market, cross-discipline instinct now drives Raft’s flagship work: LegalOn’s brand and product platform across seven AI products. I lead every engagement directly, taking on projects like a traditional studio, brand and product through to shipped work, and when a team is scaling and needs senior direction, I can embed as fractional design leadership.</p>
+        </div>
+        <button class="ab-lead__btn" type="button" aria-expanded="false" aria-controls="bio-more" data-bio-toggle><span data-bio-label>More about Lance</span> <span aria-hidden="true">↗</span></button>
       </div>
     </div>
-    <div class="st-cards st-cards--3">
-        <article class="st-card"><span class="st-num">01</span><h3 class="st-card__lg">Start with the strategy</h3><p>Time with Claude and ChatGPT thinking through the problem, the user, and the product logic. Writing prompts, pressure-testing ideas, getting to a clear point of view before a single pixel or line of code exists.</p></article>
-        <article class="st-card"><span class="st-num">02</span><h3 class="st-card__lg">Design and prototype together</h3><p>Moving between Figma and AI tools to sketch flows, screens, and interactions. Close enough to the real thing to be tested, shared, and iterated without waiting for engineering.</p></article>
-        <article class="st-card"><span class="st-num">03</span><h3 class="st-card__lg">Ship it</h3><p>Claude Code, Cursor, and V0 generate and refine working code. The build is directed, not delegated. That means knowing what you want, knowing when it’s right, and knowing how to get there fast.</p></article>
+  </section>
+
+  <section class="ab-rec" data-bg="#ffffff" data-fg="#171916">
+    <p class="ab-label">05 / Recognition</p>
+    <div class="ab-head">
+      <h2 class="ab-h2" data-split>Work worth<br>recognizing.</h2>
+      <p class="ab-head__p ab-head__p--one" data-split>Selected awards for projects Lance has contributed to or led.</p>
+    </div>
+    <div class="ab-rec__layout">
+      <ul class="ab-rec__list" data-fade>
+        <li><span>2024</span><b>Webby Winner</b><span>All-in-One AI-Powered Creativity App</span><span>Adobe Express</span></li>
+        <li><span>2017</span><b>W3 Gold</b><span>Public Service, Family &amp; Kids, Education</span><span>Respect Effect mobile app</span></li>
+        <li><span>2017</span><b>Davey Silver</b><span>Mobile Apps / Sites — Social Gaming</span><span>Red Bull online game</span></li>
+        <li><span>2016</span><b>Webby Winner</b><span>Best Nonprofit Website</span><span>Thatsnotcool.com</span></li>
+        <li><span>2016</span><b>Webby Winner</b><span>Campaign in Advertising</span><span>I am a Witness</span></li>
+        <li><span>2016</span><b>Communicator Award</b><span>Websites</span><span>Thatsnotcool.com</span></li>
+        <li><span>2011</span><b>Japan Marketers Silver</b><span>B2B Marketing</span><span>Yokogawa Vigilance</span></li>
+        <li><span>2008</span><b>Good Design Award</b><span>Best Global Website</span><span>Hitachi.com</span></li>
+      </ul>
+      <figure class="ab-rec__img"><img src="../images/awards.webp" alt="Logos of the awards Raft has won: The Webby Awards, Good Design, Davey Awards, W3 and The Communicator Awards." width="1900" height="1902" loading="lazy"></figure>
     </div>
   </section>
 </main>
@@ -277,6 +317,7 @@
   </div>
 </footer>
 <script src="../js/home.js" defer></script>
+<script src="../js/about.js" defer></script>
 <script>
   (function () {
     var box = document.querySelector('[data-slides]');
@@ -288,16 +329,6 @@
     function stop() { clearInterval(timer); timer = null; }
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     start();
-  })();
-  (function () {
-    var b = document.querySelector('[data-bio-toggle]'), m = document.getElementById('bio-more');
-    if (!b || !m) return;
-    b.addEventListener('click', function () {
-      var open = b.getAttribute('aria-expanded') !== 'true';
-      b.setAttribute('aria-expanded', String(open));
-      m.hidden = !open;
-      b.querySelector('[data-bio-label]').textContent = open ? 'Show less' : 'More about Lance';
-    });
   })();
 </script>
 </body>

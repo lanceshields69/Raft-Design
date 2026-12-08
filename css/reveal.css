@@ -1,0 +1,10 @@
+/* Shared scroll reveals: text lines slide up out of a mask; objects rise and fade in. Applied with data-split / data-rise (see js/reveal.js).
+   The html.js-split class is added by a tiny inline script in <head> and removed by js/reveal.js (or after 3s if that script never runs). */
+.sl { display: block; overflow: hidden; padding: .1em 0 .14em; margin: -.1em 0 -.14em; }
+.sl__i { display: inline-block; transform: translateY(112%); transition: transform 1000ms cubic-bezier(.16, .84, .24, 1); transition-delay: calc(var(--i, 0) * 80ms + var(--d, 0ms)); will-change: transform; }
+.is-in .sl__i { transform: none; }
+.js-split [data-split]:not(.is-split) { visibility: hidden; }
+.no-t .sl__i { transition: none !important; }
+[data-rise] { transition: opacity 900ms ease, transform 1100ms cubic-bezier(.16, .84, .24, 1); transition-delay: var(--d, 0ms); }
+.js-split [data-rise]:not(.is-in), .rv-ready [data-rise]:not(.is-in) { opacity: 0; transform: translateY(48px); }
+@media (prefers-reduced-motion: reduce) { .sl__i, [data-rise] { transition: none; transform: none; opacity: 1; } }

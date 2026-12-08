@@ -79,6 +79,8 @@
   <link rel="stylesheet" href="../css/home.css">
   <link rel="stylesheet" href="../css/projects.css">
   <link rel="stylesheet" href="../css/contact.css?v=5">
+  <link rel="stylesheet" href="../css/reveal.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-split");window.__rvTimer=setTimeout(function(){document.documentElement.classList.remove("js-split")},3000)}</script>
 </head>
 <body class="page-work page-contact" id="top">
 <div class="site-header" data-site-header>
@@ -105,17 +107,17 @@
   <section class="ct-hero" data-bg="#ffffff" data-fg="#171916">
     <div class="header-spacer" aria-hidden="true"></div>
     <div class="ct-hero__grid">
-      <p class="ct-hero__label">Based in Los Angeles.<br>Collaborating globally.</p>
+      <p class="ct-hero__label" data-split>Based in Los Angeles.<br>Collaborating globally.</p>
       <div>
-        <h1>Let’s talk.</h1>
-        <p class="ct-hero__lead">We’d love to learn more about you and what we can do together.</p>
+        <h1 data-split>Let’s talk.</h1>
+        <p class="ct-hero__lead" data-split>We’d love to learn more about you and what we can do together.</p>
       </div>
     </div>
   </section>
 
   <section class="ct-section" aria-labelledby="business-inquiries" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 id="business-inquiries" class="ct-h2">Business inquiries</h2>
+      <h2 id="business-inquiries" class="ct-h2" data-split>Business inquiries</h2>
       <p class="ct-side">Tell us about your project.<br>New ideas, growing businesses,<br>and potential collaborations.</p>
     </div>
     <div class="ct-links">
@@ -130,7 +132,7 @@
 
   <section class="ct-section ct-section--form" id="inquiry" aria-labelledby="inquiry-title" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 id="inquiry-title" class="ct-h2">Start a conversation</h2>
+      <h2 id="inquiry-title" class="ct-h2" data-split>Start a conversation</h2>
       <p class="ct-side">Brand strategy, identity systems, websites and apps. Tell us where you want to go.</p>
       <p class="ct-side ct-side--note">Fields marked * are required.</p>
     </div>
@@ -158,7 +160,7 @@
 
   <section class="ct-section ct-office" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 class="ct-h2">Our office</h2>
+      <h2 class="ct-h2" data-split>Our office</h2>
       <p class="ct-side">Hollywood, Los Angeles.<br>Working across the U.S. and Japan.</p>
     </div>
     <div>
@@ -168,7 +170,7 @@
   </section>
 
   <section class="ct-section ct-call" data-bg="#ffffff" data-fg="#171916">
-    <h2 class="ct-h2">Prefer a conversation?</h2>
+    <h2 class="ct-h2" data-split>Prefer a conversation?</h2>
     <div>
       <p class="ct-call__lead">Start with a call.<br>We’ll take it from there.</p>
       <a class="action" href="mailto:hello@raftdesign.studio?subject=Schedule%20a%20consultation">Arrange a consultation <span class="icon icon--arrow" aria-hidden="true"></span></a>
@@ -180,7 +182,7 @@
   <div class="work-footer__grid">
     <p class="work-footer__label">Have something in mind?</p>
     <div>
-      <h2>Tell us about<br>your business.</h2>
+      <h2 data-split>Tell us about<br>your business.</h2>
       <a class="action work-footer__cta" href="../contact/">Start a conversation <span class="icon icon--arrow" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -192,6 +194,7 @@
   </div>
 </footer>
 <script src="../js/home.js" defer></script>
+<script src="../js/reveal.js" defer></script>
 <script>
   (function () {
     var form = document.querySelector('[data-form]');

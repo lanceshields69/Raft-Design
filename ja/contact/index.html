@@ -77,6 +77,8 @@
   <link rel="stylesheet" href="/css/projects.css">
   <link rel="stylesheet" href="/css/contact.css?v=5">
   <link rel="stylesheet" href="/css/ja.css?v=1">
+  <link rel="stylesheet" href="/css/reveal.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-split");window.__rvTimer=setTimeout(function(){document.documentElement.classList.remove("js-split")},3000)}</script>
 </head>
 <body class="page-work page-contact" id="top">
 <div class="site-header" data-site-header>
@@ -103,17 +105,17 @@
   <section class="ct-hero" data-bg="#ffffff" data-fg="#171916">
     <div class="header-spacer" aria-hidden="true"></div>
     <div class="ct-hero__grid">
-      <p class="ct-hero__label">ロサンゼルス拠点。<br>世界中の人と協働します。</p>
+      <p class="ct-hero__label" data-split>ロサンゼルス拠点。<br>世界中の人と協働します。</p>
       <div>
-        <h1>お話ししましょう。</h1>
-        <p class="ct-hero__lead">あなたのことと、ともにできることを、ぜひ聞かせてください。</p>
+        <h1 data-split>お話ししましょう。</h1>
+        <p class="ct-hero__lead" data-split>あなたのことと、ともにできることを、ぜひ聞かせてください。</p>
       </div>
     </div>
   </section>
 
   <section class="ct-section" aria-labelledby="business-inquiries" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 id="business-inquiries" class="ct-h2">ビジネスのお問い合わせ</h2>
+      <h2 id="business-inquiries" class="ct-h2" data-split>ビジネスのお問い合わせ</h2>
       <p class="ct-side">プロジェクトについて聞かせてください。<br>新しいアイデア、成長するビジネス、<br>これからの協働のご相談も歓迎です。</p>
     </div>
     <div class="ct-links">
@@ -128,7 +130,7 @@
 
   <section class="ct-section ct-section--form" id="inquiry" aria-labelledby="inquiry-title" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 id="inquiry-title" class="ct-h2">相談を始める</h2>
+      <h2 id="inquiry-title" class="ct-h2" data-split>相談を始める</h2>
       <p class="ct-side">ブランド戦略、アイデンティティシステム、ウェブサイト、アプリ。目指す先を聞かせてください。</p>
       <p class="ct-side ct-side--note">* は必須項目です。</p>
     </div>
@@ -156,7 +158,7 @@
 
   <section class="ct-section ct-office" data-bg="#ffffff" data-fg="#171916">
     <div>
-      <h2 class="ct-h2">オフィス</h2>
+      <h2 class="ct-h2" data-split>オフィス</h2>
       <p class="ct-side">ロサンゼルス、ハリウッド。<br>米国と日本をまたいで活動しています。</p>
     </div>
     <div>
@@ -166,7 +168,7 @@
   </section>
 
   <section class="ct-section ct-call" data-bg="#ffffff" data-fg="#171916">
-    <h2 class="ct-h2">まずは話したい方へ。</h2>
+    <h2 class="ct-h2" data-split>まずは話したい方へ。</h2>
     <div>
       <p class="ct-call__lead">まずは通話から。<br>そこから進めます。</p>
       <a class="action" href="mailto:hello@raftdesign.studio?subject=Schedule%20a%20consultation">相談を予約する <span class="icon icon--arrow" aria-hidden="true"></span></a>
@@ -178,7 +180,7 @@
   <div class="work-footer__grid">
     <p class="work-footer__label">お考えのことがあれば。</p>
     <div>
-      <h2>あなたのビジネスを、<br>聞かせてください。</h2>
+      <h2 data-split>あなたのビジネスを、<br>聞かせてください。</h2>
       <a class="action work-footer__cta" href="/ja/contact/">相談を始める <span class="icon icon--arrow" aria-hidden="true"></span></a>
     </div>
   </div>
@@ -190,6 +192,7 @@
   </div>
 </footer>
 <script src="/js/home.js" defer></script>
+<script src="/js/reveal.js" defer></script>
 <script>
   (function () {
     var form = document.querySelector('[data-form]');

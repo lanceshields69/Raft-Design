@@ -3,9 +3,9 @@
 body.page-studio { --subtle: #888888; }
 .ab-who, .ab-bel, .ab-exp, .ab-lead, .ab-rec { padding: 34px var(--gutter) 96px; }
 @media (min-width: 50rem) { .ab-who, .ab-bel, .ab-exp, .ab-lead, .ab-rec { padding-bottom: 190px; } .ab-exp { padding-bottom: 56px; } }
+.ab-lead { padding-top: clamp(96px, 9vw, 170px); }
 .ab-who { padding-top: clamp(96px, 10vw, 189px); }
 .ab-label { padding-top: 12px; font-size: 11px; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
-.ab-exp .ab-label, .ab-rec .ab-label { border-top: 1px solid var(--rule); }
 .ab-h2 { font-size: clamp(44px, 5.93vw, 112px); line-height: .82; letter-spacing: -.065em; font-weight: 400; }
 .ab-h2--xl { font-size: clamp(48px, 6.88vw, 130px); line-height: .92; letter-spacing: -.08em; }
 .ab-head { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); padding-top: clamp(56px, 7.4vw, 140px); align-items: end; }

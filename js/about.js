@@ -8,27 +8,37 @@
     if (!el.__orig) el.__orig = el.innerHTML;
     el.innerHTML = el.__orig;
     var frag = document.createDocumentFragment(), words = [];
+    var cjk = /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(el.textContent);
     Array.prototype.slice.call(el.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
-        n.textContent.split(/(\s+)/).forEach(function (t) {
-          if (!t) return;
-          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
-          var w = document.createElement('span'); w.style.display = 'inline-block'; w.textContent = t;
-          frag.appendChild(w); words.push(w);
-        });
+        if (cjk) {
+          // Japanese has no spaces: one inline span per character keeps the browser's own line-breaking rules
+          Array.from(n.textContent).forEach(function (c) {
+            if (/\s/.test(c)) { frag.appendChild(document.createTextNode(' ')); words.push({ sp: true, t: ' ' }); return; }
+            var w = document.createElement('span'); w.textContent = c; frag.appendChild(w); words.push({ el: w, t: c });
+          });
+        } else {
+          n.textContent.split(/(\s+)/).forEach(function (t) {
+            if (!t) return;
+            if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'); w.style.display = 'inline-block'; w.textContent = t;
+            frag.appendChild(w); words.push({ el: w, t: t });
+          });
+        }
       } else frag.appendChild(n.cloneNode(true));
     });
     el.innerHTML = ''; el.appendChild(frag);
     var lines = [], top = null;
     words.forEach(function (w) {
-      var t = w.offsetTop;
+      if (w.sp) { if (lines.length) lines[lines.length - 1].push(w.t); return; }
+      var t = w.el.offsetTop;
       if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; }
-      lines[lines.length - 1].push(w.textContent);
+      lines[lines.length - 1].push(w.t);
     });
     el.innerHTML = '';
     lines.forEach(function (ws, i) {
       var l = document.createElement('span'); l.className = 'sl'; l.setAttribute('aria-hidden', 'true');
-      var s = document.createElement('span'); s.className = 'sl__i'; s.textContent = ws.join(' ');
+      var s = document.createElement('span'); s.className = 'sl__i'; s.textContent = cjk ? ws.join('') : ws.join(' ');
       s.style.setProperty('--i', Math.min(i, 8)); l.appendChild(s); el.appendChild(l);
     });
     var sr = document.createElement('span');
@@ -48,6 +58,7 @@
     var targets = Array.prototype.slice.call(document.querySelectorAll('[data-split]'));
     targets.forEach(function (el) { split(el); splits.push(el); });
     document.documentElement.classList.remove('js-split');
+    clearTimeout(window.__rvTimer);
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
@@ -55,6 +66,14 @@
       // text in panels / beliefs is revealed by their own observers or when it opens
       if (el.closest('.ab-acc__panel') || el.closest('.ab-bel__art')) return;
       io.observe(el);
+    });
+    // don't rely on the observer's first callback for what's already on screen
+    requestAnimationFrame(function () {
+      targets.forEach(function (el) {
+        if (el.closest('.ab-acc__panel') || el.closest('.ab-bel__art') || el.classList.contains('is-in')) return;
+        var r = el.getBoundingClientRect();
+        if (r.top < innerHeight * 0.92 && r.bottom > 0) { el.classList.add('is-in'); io.unobserve(el); }
+      });
     });
     var fades = document.querySelectorAll('[data-fade]');
     fades.forEach(function (f) { Array.prototype.forEach.call(f.children, function (c, i) { c.style.setProperty('--i', Math.min(i, 10)); }); });
@@ -141,6 +160,7 @@
   if (b && m) b.addEventListener('click', function () {
     var open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(open)); m.hidden = !open;
-    b.querySelector('[data-bio-label]').textContent = open ? 'Show less' : 'More about Lance';
+    var lab = b.querySelector('[data-bio-label]');
+    lab.textContent = open ? (lab.dataset.less || 'Show less') : (lab.dataset.more || 'More about Lance');
   });
 })();

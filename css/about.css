@@ -135,3 +135,18 @@ body.page-studio { --subtle: #888888; }
 @media (min-width: 64rem) { .ab-rec__list li { flex: 1 1 96px; min-height: 96px; align-items: center; padding: 0; grid-template-columns: 64px minmax(0, 3fr) minmax(0, 4fr) minmax(0, 3fr); } }
 .ab-rec__img { margin: 0; }
 .ab-rec__img img { display: block; width: 100%; height: auto; aspect-ratio: 1900 / 1902; }
+
+/* ---- Japanese: smaller display sizes (full-width characters run wider), looser leading ---- */
+html[lang="ja"] .st-hero--about h1 { font-size: clamp(38px, 5.6vw, 106px); }
+html[lang="ja"] .st-hero--about .st-hero__lead { max-width: 70%; line-height: 1.6; font-size: clamp(20px, 1.9vw, 36px); }
+html[lang="ja"] .ab-h2 { font-size: clamp(34px, 4.6vw, 86px); }
+html[lang="ja"] .ab-h2--xl { font-size: clamp(36px, 5vw, 96px); }
+html[lang="ja"] .ab-acc__t { font-size: clamp(20px, 2.1vw, 40px); line-height: 1.35; }
+html[lang="ja"] .ab-bel__txt h3 { font-size: clamp(28px, 3.1vw, 58px); }
+html[lang="ja"] .ab-bel__txt h3 + p, html[lang="ja"] .ab-acc__txt p { line-height: 1.8; }
+html[lang="ja"] .ab-acc__n, html[lang="ja"] .ab-label, html[lang="ja"] .ab-eyebrow, html[lang="ja"] .ab-lead__role { letter-spacing: .04em !important; }
+html[lang="ja"] .ab-lead__p { font-size: clamp(16px, 1.15vw, 22px); line-height: 1.8; }
+html[lang="ja"] .ab-lead__r p, html[lang="ja"] .ab-lead__more p { line-height: 1.8; }
+html[lang="ja"] .ab-lead__name > span:first-child { line-height: 1.3; }
+html[lang="ja"] .ab-head__p { line-height: 1.85; }
+@media (max-width: 49.99rem) { html[lang="ja"] .st-hero--about .st-hero__lead { max-width: none; } }

@@ -1,6 +1,6 @@
 # Raft Design
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 
 Raft Design is an AI-native brand and product design studio based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
@@ -23,10 +23,11 @@ Raft Design is an AI-native brand and product design studio based in Los Angeles
 Fit:
 
 - Recently funded startups, at Series A and Series B+, whose product and team are growing faster than the decisions holding them together. The Design Foundation Sprint page lists the signs: the product needs someone to explain it, each release adds another version of the same pattern, design decisions are scattered across founders, PMs, and engineers, the website, deck, demo, and product tell different stories, and the team needs senior judgment before it needs a design department.
-- Established companies rethinking their brands, products, and experiences, as described on the Studio page.
+- Established companies rethinking their brands, products, and experiences, as described on the About page.
 - Teams entering or expanding in the Japanese market, or building one brand across the U.S. and Japan. Raft's globalization work covers global brand platforms, localization, market entry, and bilingual design systems.
 - Venture capital firms referring portfolio companies. The Design Foundation page has a referral form.
 - Teams that want their design system to work for both people and AI tools.
+- The About page names four situations where a brand launch helps: the local business ready to grow (for example YLOH Studio, case study coming soon), the startup going global (LegalOn), the established business entering new markets (Trident Rubber), and the technology company reaching a new audience (Adobe Express Photos, prior design leadership experience at Adobe).
 
 Not a fit:
 
@@ -130,11 +131,11 @@ Raft is founder-led. The work below was led by our founder before Raft, at Walma
 
 **Earlier clients.** The Design Foundation page lists these companies as clients who hired our founder early, with the following outcomes for the companies themselves: Cloud Cruiser (acquired by HPE, 2017), Health Catalyst (IPO on Nasdaq, 2019), OrderDynamics (acquired by Tecsys, 2018), and Leadspace (still operating). Leadspace had a B2B website redesign. The page also lists Rally Health (consumer health platform) and Besure (crowdfunded insurance) under selected work. These have no case-study pages.
 
-Earlier career, from the Studio page: our founder ran an award-winning design studio in San Francisco, led a Tokyo design team for a decade (including the global brand sites for Hitachi and ANA, and a Good Design Award for Hitachi.com), and built Adobe's first international design team, then led AI product design at Adobe Express. Most recently he was Design Director at Walmart, shaping AI shopping experiences for 580M monthly visitors. Raft's flagship work is LegalOn's brand and product platform across seven AI products. He leads every engagement directly and takes on projects like a traditional studio, brand and product through to shipped work, and can embed as fractional design leadership when a team is scaling and needs senior direction. Awards on the About page include a 2024 Webby for Adobe Express.
+Earlier career: our founder ran an award-winning design studio in San Francisco, led a Tokyo design team for a decade (including the global brand sites for Hitachi and ANA, and a Good Design Award for Hitachi.com), and built Adobe's first international design team, then led AI product design at Adobe Express. Most recently he was Design Director at Walmart, shaping AI shopping experiences for 580M monthly visitors. Raft's flagship work is LegalOn's brand and product platform across seven AI products. He leads every engagement directly and takes on projects like a traditional studio, brand and product through to shipped work, and can embed as fractional design leadership when a team is scaling and needs senior direction. Awards on the About page include a 2024 Webby for Adobe Express.
 
 ## Approach
 
-We work on brand, product, and strategy together, because a strong brand cannot make up for a confusing product. We prototype early and stay with the team through design and build. AI is part of how the work gets made. Strategy forms in conversation with language models such as Claude and ChatGPT before any design tool opens. Design and prototype move together in Figma and AI tools, close enough to the real thing to test and share without waiting for engineering. Claude Code, Cursor, and V0 then turn the design into working software. The build is directed, not delegated, and people make the final calls. Raft is founder-led and brings in specialist collaborators for engineering and other disciplines as each project needs. Raft publishes the AI tools it uses, with verdicts and a list of tools it dropped, at https://raftdesign.studio/tools/.
+We work on brand, product, and strategy together, because a strong brand cannot make up for a confusing product. We prototype early and stay with the team through design and build. AI is part of how the work gets made. Strategy forms in conversation with language models such as Claude and ChatGPT before any design tool opens. Design and prototype move together in Figma and AI tools, close enough to the real thing to test and share without waiting for engineering. Claude Code, Cursor, and V0 then turn the design into working software. The build is directed, not delegated, and people make the final calls. Raft is founder-led and brings in specialist collaborators for engineering and other disciplines as each project needs. The About page lists five beliefs that guide the work: start by listening; consider the whole experience; understand the people and the place; use new tools with care; build for what comes next. Raft publishes the AI tools it uses, with verdicts and a list of tools it dropped, at https://raftdesign.studio/tools/.
 
 ## FAQ
 

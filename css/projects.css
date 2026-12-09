@@ -6,12 +6,13 @@ body.page-work { --bg: var(--color-mist); }
 
 /* ---- Index heading ---- */
 .work-hero { padding: 64px var(--gutter) 64px; display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); }
-.work-hero h1 { font-size: clamp(64px, 9vw, 140px); line-height: .9; letter-spacing: -.065em; }
+.work-hero h1 { font-size: clamp(52px, 7.41vw, 140px); line-height: .878; letter-spacing: -.055em; }
 .work-hero h1 .serif { letter-spacing: -.0436em; }
-.work-hero p { margin-top: 40px; max-width: 672px; font-size: clamp(20px, 1.32vw, 24px); line-height: 1.625; letter-spacing: -.02em; }
+.work-hero p { margin-top: clamp(32px, 2.54vw, 48px); max-width: 79.3%; font-size: clamp(26px, 2.54vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
+@media (max-width: 49.99rem) { .work-hero p { max-width: none; } }
 @media (min-width: 50rem) {
   /* left column ends where the "Projects" nav link starts (--projects-left is measured in home.js) */
-  .work-hero { grid-template-columns: minmax(0, calc(var(--projects-left, 639px) - var(--gutter) - 40px)) minmax(0, 1fr); column-gap: 40px; padding-block: 112px 96px; }
+  .work-hero { grid-template-columns: minmax(0, 1fr); padding-block: clamp(64px, 5.8vw, 110px) clamp(72px, 6.9vw, 130px); }
 }
 
 /* ---- Index grid ---- */

@@ -33,7 +33,7 @@ body.page-offerings { --bg: #fff; }
 .of-what .of-body-lg { max-width: 672px; }
 .of-services { margin-top: 64px; }
 .of-service { display: grid; gap: 32px; padding-block: 32px 64px; border-top: 1px solid var(--rule); grid-template-columns: minmax(0, 1fr); scroll-margin-top: 110px; }
-@media (min-width: 50rem) { .of-service { grid-template-columns: 526fr 605fr 526fr; column-gap: 48px; padding-bottom: 96px; align-items: start; } .of-service__b, .of-service__c { padding-top: 48px; } }
+@media (min-width: 50rem) { .of-service { grid-template-columns: 526fr 605fr 526fr; column-gap: 48px; padding-bottom: 96px; align-items: start; } .of-service__b, .of-service__c { padding-top: 40px; } .of-service .of-service__b h3 { padding-top: 0; margin-top: -.12em; margin-bottom: 20px; } .of-service img { margin-top: 24px; } }
 .of-num { font-size: 12px; line-height: 1.33; }
 .of-service h3 { padding-top: 24px; font-size: clamp(36px, 2.86vw, 52px); line-height: 1.04; letter-spacing: -.045em; font-weight: 400; }
 .of-service img { border-radius: var(--radius-media); display: block; width: 100%; height: auto; aspect-ratio: 526 / 390; object-fit: cover; margin-top: 32px; background: var(--color-press-sand); }
@@ -41,7 +41,10 @@ body.page-offerings { --bg: #fff; }
 .of-sub { margin-top: 40px; font-size: var(--fs-small); line-height: 1.43; color: #525252; }
 .of-service__c .of-sub { margin-top: 0; }
 .of-links { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 20px; line-height: 1.4; letter-spacing: -.03em; }
-.of-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.of-links a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap); }
+.of-links .icon { width: 18px; height: 18px; flex: none; }
+.of-links a:hover .icon, .of-links a:focus-visible .icon { transform: translateX(4px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .of-links a:hover .icon { transform: none; } }
 .of-caps { list-style: none; margin: 20px 0 0; padding: 0; font-size: 18px; line-height: 1.375; }
 .of-caps li { padding-block: 16px; }
 

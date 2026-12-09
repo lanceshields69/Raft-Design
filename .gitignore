@@ -18,3 +18,6 @@ Raft Design System/design-system-deck/
 # GitHub rejects individual files over 100MB, and the static Vercel deploy
 # has no build step that would otherwise exclude it.
 screensaver/
+
+# Large working videos (over GitHub 100 MB limit)
+*.mov

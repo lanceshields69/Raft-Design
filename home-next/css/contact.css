@@ -1,0 +1,60 @@
+/* Let's talk page. Layout and sizes follow the Figma Make "Refine Liquid Design" /contact route. */
+body.page-contact { --bg: #fff; }
+.ct-h2 { font-size: 24px; line-height: 1.3; letter-spacing: -.035em; font-weight: 400; }
+.ct-side { margin-top: 20px; max-width: 320px; font-size: 16px; line-height: 1.6; }
+.ct-side--note { margin-top: 28px; font-size: var(--fs-small); color: var(--muted); }
+.ct-section { display: grid; gap: 40px; margin-inline: var(--gutter); padding-block: 48px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 50rem) { .ct-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding-block: 64px; } }
+
+/* hero */
+.ct-hero { padding-inline: var(--gutter); }
+.ct-hero__grid { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); padding: 96px 0 80px; }
+.ct-hero__label { padding-top: 12px; font-size: var(--fs-small); line-height: 1.6; }
+.ct-hero h1 { font-size: clamp(72px, 11vw, 168px); line-height: .95; letter-spacing: -.065em; font-weight: 400; }
+.ct-hero__lead { margin-top: 40px; max-width: 896px; font-size: clamp(28px, 3.5vw, 52px); line-height: 1.2; letter-spacing: -.035em; }
+@media (min-width: 50rem) {
+  .ct-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); padding-top: 144px; padding-bottom: 112px; }
+}
+
+/* business inquiries */
+.ct-links { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; }
+.ct-email, .ct-phone { display: block; min-height: var(--tap); overflow-wrap: anywhere; line-height: 1.1; }
+.ct-email { font-size: clamp(25px, 4.1vw, 62px); letter-spacing: -.045em; }
+.ct-phone { font-size: clamp(28px, 3.5vw, 52px); letter-spacing: -.04em; }
+.ct-social { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 24px; }
+
+/* form */
+.ct-section--form { padding-block: 64px; gap: 48px; }
+@media (min-width: 50rem) { .ct-section--form { padding-block: 96px; } }
+.ct-form { display: grid; gap: 40px; }
+.ct-form[hidden], .ct-success[hidden], .ct-error[hidden] { display: none; }
+.ct-form__row { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .ct-form__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ct-field label { display: block; margin-bottom: 8px; font-size: var(--fs-small); }
+.ct-field input, .ct-field textarea {
+  display: block; width: 100%; min-height: 64px; padding: 16px 0; border: 0; border-bottom: 1px solid rgba(0,0,0,.35); border-radius: 0;
+  background: transparent; color: var(--color-ink); font: inherit; font-size: 20px; line-height: 1.4;
+}
+@media (min-width: 50rem) { .ct-field input, .ct-field textarea { font-size: 24px; } }
+.ct-field textarea { resize: vertical; }
+.ct-field input:focus-visible, .ct-field textarea:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.ct-honey { position: absolute; left: -9999px; }
+.ct-error { padding-left: 16px; border-left: 2px solid #b91c1c; color: #991b1b; font-size: 16px; line-height: 1.6; }
+.ct-submit:disabled { cursor: wait; opacity: .6; }
+.ct-success { padding: 32px; background: var(--color-lime); }
+@media (min-width: 50rem) { .ct-success { padding: 48px; } }
+.ct-success h3 { font-size: clamp(36px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -.04em; font-weight: 400; }
+.ct-success p { margin-top: 24px; font-size: 18px; line-height: 1.6; }
+.ct-success .action { margin-top: 40px; }
+
+/* office */
+.ct-office { margin-inline: 0; padding-inline: var(--gutter); padding-block: 80px; background: #fff; }
+@media (min-width: 50rem) { .ct-office { padding-block: 112px; } }
+.ct-address { font-size: clamp(32px, 4.7vw, 70px); font-style: normal; line-height: 1.12; letter-spacing: -.04em; }
+.ct-office .action { margin-top: 36px; }
+
+/* call */
+.ct-call { padding-top: 96px; padding-bottom: 96px; }
+@media (min-width: 50rem) { .ct-call { padding-top: 128px; } }
+.ct-call__lead { max-width: 768px; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 36px; }
+.ct-note { margin-top: 20px; font-size: var(--fs-small); color: var(--muted); }

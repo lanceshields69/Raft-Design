@@ -8,7 +8,7 @@ When you change content on any page listed in /llms.txt (services, offers, prici
 
 ## Telling search engines about changes
 
-After a deploy that changes page content, remind Lance to run `node scripts/indexnow.js` with the changed paths (for example `node scripts/indexnow.js /ai.md /about/`). Run it only after the deploy is live, because the script checks that the key file is reachable first. Do not run it without asking, since it submits URLs to external search engines.
+Do not remind Lance after each deploy. Keep a running list of the paths whose content changed during the session, and remind him once, at the end of the work session, with the full combined list of paths (for example `node scripts/indexnow.js /ai.md /about/`). Run it only after the deploys are live, because the script checks that the key file is reachable first. Do not run it without asking, since it submits URLs to external search engines.
 
 ## Shared content for human and terminal pages
 

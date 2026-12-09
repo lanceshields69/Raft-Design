@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--seo:start-->
+  <title>I Built a Website for Machines. Here’s What I Learned. | Raft Design</title>
+  <meta name="description" content="A terminal-styled second home page turned into a 60-day test of how AI systems actually read a website, and exposed the contradictions hiding in my own site.">
+  <link rel="canonical" href="https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/">
+  <link rel="alternate" hreflang="en" href="https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/">
+  <link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/journal/i-built-a-version-of-my-website-for-machines/">
+  <link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/">
+  <meta property="og:site_name" content="Raft Design">
+  <meta property="og:title" content="I Built a Website for Machines. Here’s What I Learned. | Raft Design">
+  <meta property="og:description" content="A terminal-styled second home page turned into a 60-day test of how AI systems actually read a website, and exposed the contradictions hiding in my own site.">
+  <meta property="og:image" content="https://raftdesign.studio/images/hero-ai-page.jpg">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/">
+  <meta property="article:published_time" content="2026-10-20">
+  <meta property="article:author" content="Lance Shields">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="I Built a Website for Machines. Here’s What I Learned. | Raft Design">
+  <meta name="twitter:description" content="A terminal-styled second home page turned into a 60-day test of how AI systems actually read a website, and exposed the contradictions hiding in my own site.">
+  <meta name="twitter:image" content="https://raftdesign.studio/images/hero-ai-page.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "I Built a Version of My Website for Machines. Here’s What I Learned.",
+  "description": "A terminal-styled second home page turned into a 60-day test of how AI systems actually read a website, and exposed the contradictions hiding in my own site.",
+  "datePublished": "2026-10-20",
+  "dateModified": "2026-10-20",
+  "image": "https://raftdesign.studio/images/hero-ai-page.jpg",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Lance Shields",
+    "sameAs": [
+      "https://www.linkedin.com/in/lanceshields/",
+      "https://lanceshields.design",
+      "https://github.com/lanceshields69"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Raft Design",
+    "alternateName": [
+      "Raft Design Studio"
+    ],
+    "url": "https://raftdesign.studio/",
+    "sameAs": [
+      "https://www.linkedin.com/company/raftdesignstudio/",
+      "https://clutch.co/profile/raft-design",
+      "https://www.designrush.com/agency/profile/raft-design",
+      "https://github.com/Raft-Design",
+      "https://www.crunchbase.com/organization/raft-design",
+      "https://upstreamjournal.substack.com/",
+      "https://note.com/raftdesign",
+      "https://x.com/raftdesignco",
+      "https://www.instagram.com/raftdesignstudio"
+    ]
+  },
+  "mainEntityOfPage": "https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/"
+}
+</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://raftdesign.studio/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Journal",
+      "item": "https://raftdesign.studio/journal/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "I Built a Version of My Website for Machines. Here’s What I Learned.",
+      "item": "https://raftdesign.studio/journal/i-built-a-version-of-my-website-for-machines/"
+    }
+  ]
+}
+</script>
+  <!--seo:end-->
+  <link rel="icon" type="image/jpeg" href="../../images/favicon.jpg">
+  <link rel="apple-touch-icon" href="../../images/favicon.jpg">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/home.css">
+  <link rel="stylesheet" href="../../css/projects.css">
+  <link rel="stylesheet" href="../../css/journal.css?v=4">
+</head>
+<body class="page-work page-journal" id="top">
+<div class="site-header" data-site-header>
+  <header class="header">
+    <a class="logo" href="../../" aria-label="Raft home">RAFT</a>
+    <nav class="nav-main" aria-label="Main navigation">
+      <a class="nav-link" href="../../projects/">Projects</a>
+      <a class="nav-link" href="../../offerings/">Offerings</a>
+      <a class="nav-link" href="../../studio/">Studio</a>
+    </nav>
+    <a class="nav-link nav-cta" href="../../contact/">Let’s talk</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a class="nav-link" href="../../projects/">Projects</a>
+    <a class="nav-link" href="../../offerings/">Offerings</a>
+    <a class="nav-link" href="../../studio/">Studio</a>
+    <a class="nav-link" href="../../contact/">Let’s talk</a>
+  </nav>
+</div>
+<main class="journal-post" data-bg="#f4f4f4" data-fg="#171916">
+  <article>
+    <header class="j-head">
+      <h1>I Built a Version of My Website for Machines. Here’s What I Learned.</h1>
+      <p class="j-sub">I built a second home page for Raft Design that looks like a terminal, then went looking for evidence. The most useful finding wasn’t the file I published. It was everything my own site couldn’t agree on.</p>
+      <p class="j-date">October 20, 2026</p>
+    </header>
+    <img class="j-hero" src="../../images/hero-ai-page.jpg" alt="The Raft Design terminal home page at raftdesign.studio/ai: a block-letter RAFT wordmark in brand green, a dithered wave animation and the terminal navigation, with the HUMAN | AI switch on the right edge." width="1920" height="648" style="object-position:center center">
+    <div class="j-body">
+<p>This weekend I built a second version of the Raft Design home page. Same content, different reader. The first version is for people. The second one is styled like a terminal, as if a machine were reading the site out loud.</p>
+<p>It started as a design idea. It turned into an experiment about how AI systems actually read websites, and it taught me more about my own site than I expected. Here’s what I built, what the research says, and why I think this is an opening for studios and agencies right now.</p>
+<h2>A toggle between human and AI</h2>
+<p>The <a href="https://raftdesign.studio/ai/" target="_blank" rel="noopener noreferrer">terminal version</a> uses monospaced type on dark green, a pixel logo that glitches now and then, and a fake chat session that answers “what does Raft Design do?” The content is presented as command output. You read our approach as <code>cat <a href="https://raftdesign.studio/ai/#approach" target="_blank" rel="noopener noreferrer">approach.md</a></code>.</p>
+<p>A small HUMAN | AI switch sits on the edge of the page. Click it and the site flips between the two versions.</p>
+<p>I want to be clear about what this page is. It’s a branded concept, not an optimization. A model reading the HTML gets the same text either way, so the terminal styling doesn’t help a machine understand anything. What it does is make an idea visible. Most people never think about the fact that their website now has two audiences. The toggle shows both at once.</p>
+<figure><img src="../../images/article-img-website-for-machines-toggles.jpg" alt="Side-by-side crops of the human and AI versions of the Raft Design home page, each with a HUMAN | AI switch on its right edge." width="1150" height="845" loading="lazy"></figure>
+<h2>Designing the machine side</h2>
+<p>The terminal page also turned into the most interesting branding exercise I’ve done for Raft.</p>
+<p>I leaned into the terminal look instead of fighting it. The page is set in Kode Mono, a monospaced typeface. Our brand green on a dark background fit the aesthetic almost perfectly, which was a happy accident.</p>
+<p>Then I built pieces that only make sense on the machine side. The human home page opens with a video of waves. On the terminal page, the same waves become a dithered WebGL animation, coded to move in sync with the video. I also vibe coded a logo generator that cycles through block-letter versions of RAFT, each one borrowing from the type of an older machine era.</p>
+<figure><video src="../../images/raft-ai-logo.mp4" width="1846" height="1080" autoplay muted loop playsinline aria-label="Animation of the Raft Design logo cycling through block-letter versions of RAFT on the terminal home page."></video><figcaption>The logo generator on the terminal page cycles through block-letter versions of RAFT, each one borrowing from the typography of an older machine era.</figcaption></figure>
+<p>There’s something retro about AI. We’ve been imagining machines, good and bad, for decades, and our pictures of them still come from old screens and science fiction. I wanted to see how that AI-retro feeling could live inside the Raft brand.</p>
+<p>It pushed the brand further than I expected. Kode Mono is now starting to replace the Fraunces italic I’d been using as an accent on the main site. An experiment built for machines ended up changing how Raft looks to people.</p>
+<h2>From a design idea to a real machine version</h2>
+<p>The terminal page made me curious about the real thing: a version of the site written only for machines.</p>
+<p>The answer is <a href="https://raftdesign.studio/ai.md" target="_blank" rel="noopener noreferrer">ai.md</a>. It’s a plain Markdown file that summarizes the whole site in about 2,500 words: who we work with, what each offer includes and costs, our projects, our approach, and a FAQ. No layout, no styling, no navigation. Just the facts an AI system would need to describe Raft accurately or decide whether we fit someone’s brief. There’s a Japanese version too.</p>
+<p>It sits next to <a href="https://raftdesign.studio/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a>, an emerging convention for giving AI systems an index of a site. I made <a href="https://raftdesign.studio/ai.md" target="_blank" rel="noopener noreferrer">ai.md</a> indexable, submitted it to Bing through IndexNow, and I’m watching the server logs to see which AI crawlers actually request it. The test runs 60 days, until mid-December.</p>
+<figure><img src="../../images/article-img-website-for-machines-ai-md.jpg" alt="The ai.md file open in a browser at raftdesign.studio/ai.md, summarizing the studio in plain Markdown under headings like “At a glance” and “Who we work with”." width="974" height="758" loading="lazy"></figure>
+<h2>What the research says</h2>
+<p>Before I got too attached to the idea, I looked for evidence. It’s more sobering than the hype.</p>
+<p>Otterly ran a <a href="https://otterly.ai/blog/geo-experiment-html-vs-markdown/" target="_blank" rel="noopener noreferrer">controlled test</a> on its own site, publishing Markdown copies of pages next to the HTML originals. Over 14 days, AI search platforms cited the HTML pages and never cited a single .md URL. The most telling detail: over 96% of the visits came from ChatGPT’s live fetcher, which retrieves pages while answering someone’s question. Even agents working in real time chose HTML. Their earlier study found llms.txt received about 0.1% of AI bot traffic over 90 days.</p>
+<p>The developer Tw93 <a href="https://tw93.fun/en/2026-05-01/ai-visibility.html" target="_blank" rel="noopener noreferrer">makes a more optimistic case</a> for llms.txt and Markdown. Most of that evidence comes from developer documentation, where coding tools do ask for Markdown. He also makes a point I agree with completely: AI referrals are still under 1% of traffic, so this is about brand visibility, not traffic.</p>
+<p>Put together, the picture for a service business is fairly clear. AI systems read HTML well. A Markdown copy doesn’t get you cited. For a studio like mine, the file itself is a small bet at best.</p>
+<h2>The real lesson: my site disagreed with itself</h2>
+<p>The most useful part of this experiment wasn’t the file. It was writing it.</p>
+<p>To summarize the whole site in one document, I had to check every fact in one place. My site didn’t agree with itself. One page listed one number for my years of experience and another page listed a different one. Our offers were described three different ways across three pages. A client metric on the English version of a case study didn’t match the Japanese version.</p>
+<p>Humans skim past this kind of thing. AI systems don’t. When sources disagree, a model hedges, picks one at random, or leaves you out of the answer. Consistent facts across your pages are one of the few things that clearly shape how AI describes you, and I’d been getting them wrong without noticing.</p>
+<p>So I ran a full audit of the site’s HTML: headings, metadata, structured data, sitemap, attribution, and every claim. Then I fixed what it found. That work will do more for how AI describes Raft than <a href="https://raftdesign.studio/ai.md" target="_blank" rel="noopener noreferrer">ai.md</a> ever will.</p>
+<h2>One source, two versions</h2>
+<p>The contradictions had a cause. Each version of a page was written and maintained by hand, so they drifted apart over time.</p>
+<p>The fix is a design-system idea applied to content. The text and facts for a page now live in one content file. A small build script renders the human page and the terminal page from that same file. Change a price once and it updates in both versions and in the page’s structured data.</p>
+<p>The <a href="https://raftdesign.studio/design-system/" target="_blank" rel="noopener noreferrer">AI-ready design systems page</a> was the first one I converted, and that choice was deliberate. The page argues that one source of truth can serve both people and AI tools. Now the page proves it. Flip the toggle and you see the <a href="https://raftdesign.studio/ai/design-system/" target="_blank" rel="noopener noreferrer">terminal version</a>, built from the same content. The Design Foundation Sprint page is getting the same treatment.</p>
+<figure><img src="../../images/article-img-website-for-machines-source.png" alt="Diagram of one shared content source feeding the human web, the AI web, Markdown files and an Ishmael conversation, on top of a shared Raft knowledge base and a content publishing pipeline." width="1528" height="1266" loading="lazy"></figure>
+<h2>Why agencies should try this</h2>
+<p>Most agency sites say they understand AI. Very few show it. A machine version of your own site is a rare chance to do both at once: build something that looks and feels like your brand, and run a real test while you’re at it.</p>
+<p>The brand side is the obvious part. A human/AI toggle is memorable, shareable, and a better demo of your thinking than another case study grid. Every studio has its own way to interpret it. Ours is a terminal. Yours could be a spec sheet, a blueprint, or a field guide.</p>
+<p>The testing side is the part most people skip. Building the machine version forces you to audit your facts. Publishing <a href="https://raftdesign.studio/ai.md" target="_blank" rel="noopener noreferrer">ai.md</a> and watching your logs gives you your own data instead of someone else’s claims. And whatever you learn becomes material for your clients, who are asking the same questions about their own sites.</p>
+<p>The cost is low if you build it right. Use a shared content source from the start, so the versions can’t drift. Keep the terminal pages out of search with noindex, since they’re a brand piece. And be honest about what the machine version does and doesn’t do. Overclaiming GEO results is the fastest way to lose the credibility the project is meant to build.</p>
+<h2>What’s next</h2>
+<p>The <a href="https://raftdesign.studio/ai.md" target="_blank" rel="noopener noreferrer">ai.md</a> test ends in mid-December. I’ll publish the numbers either way: which AI crawlers requested the file, whether any system cited it, and how accurately ChatGPT, Perplexity, Claude and Copilot describe Raft before and after the cleanup. A null result is still worth sharing. Real data on how AI agents use a small business site is hard to find.</p>
+<p>In the meantime, the things that actually move AI visibility are less exciting than a new file format. Make your facts consistent across every page. Make sure Bing has indexed your site, since several AI search tools draw on it. And get mentioned on sites other than your own.</p>
+<p>If you want to see how your site reads to machines today, the <a href="https://design-intelligence-engine.lovable.app/?lang=en" target="_blank" rel="noopener noreferrer">Design Intelligence Engine</a> will scan it and score how readable it is to LLMs and search. Or flip the toggle on <a href="https://raftdesign.studio/" target="_blank" rel="noopener noreferrer">our home page</a> and see the terminal version for yourself.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://otterly.ai/blog/geo-experiment-html-vs-markdown/" target="_blank" rel="noopener noreferrer">Otterly: GEO Experiment, Markdown vs. HTML</a></li><li><a href="https://tw93.fun/en/2026-05-01/ai-visibility.html" target="_blank" rel="noopener noreferrer">Tw93: AI Visibility Principles, Practices, and Trade-offs</a></li></ul>
+
+    </div>
+    <nav class="j-next" aria-label="Next article">
+      <p class="j-next__label">Next article</p>
+      <a class="j-next__link" href="../best-ai-product-design-studios-los-angeles/">5 Best Brand and AI Product Design Studios for Startups in Los Angeles (2026) <svg class="j-next__arrow" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22M19 8l8 8-8 8"/></svg></a>
+    </nav>
+  </article>
+</main>
+<footer class="work-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
+  <div class="work-footer__grid">
+    <p class="work-footer__label">Have something in mind?</p>
+    <div>
+      <h2>Tell us about<br>your business.</h2>
+      <a class="action work-footer__cta" href="../../contact/">Start a conversation <span class="icon icon--arrow" aria-hidden="true"></span></a>
+    </div>
+  </div>
+  <div class="work-footer__bar">
+    <a class="logo" href="#top" aria-label="Raft, back to top">RAFT</a>
+    <span>© 2026 Raft Design</span>
+    <span>Hollywood, Los Angeles, CA.</span>
+    <a class="action" href="#top">Back to top <span class="icon icon--arrow" aria-hidden="true"></span></a>
+  </div>
+</footer>
+<script src="../../js/home.js" defer></script>
+</body>
+</html>

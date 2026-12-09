@@ -8,7 +8,7 @@ body.page-work { --bg: var(--color-mist); }
 .work-hero { padding: 64px var(--gutter) 64px; display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); }
 .work-hero h1 { font-size: clamp(52px, 7.41vw, 140px); line-height: .878; letter-spacing: -.055em; }
 .work-hero h1 .serif { letter-spacing: -.0436em; }
-.work-hero p { margin-top: clamp(32px, 2.54vw, 48px); max-width: 79.3%; font-size: clamp(26px, 2.54vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
+.work-hero p { margin-top: clamp(32px, 2.54vw, 48px); max-width: 66%; font-size: clamp(26px, 2.54vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
 @media (max-width: 49.99rem) { .work-hero p { max-width: none; } }
 @media (min-width: 50rem) {
   /* left column ends where the "Projects" nav link starts (--projects-left is measured in home.js) */

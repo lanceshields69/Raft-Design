@@ -13,7 +13,7 @@
     var imgs = Array.prototype.slice.call(box.querySelectorAll('img, video'));
     if (imgs.length < 2 || reduce) return;
     var cur = 0, step = n % 4, timer = null, busy = false, running = false;
-    function hold(i) { return imgs[i].tagName === 'VIDEO' ? MSV : MS; }
+    function hold(i) { return imgs[i].tagName === "VIDEO" ? (parseInt(imgs[i].getAttribute("data-hold"), 10) || MSV) : MS; }
     function play(i) { var v = imgs[i]; if (v.tagName !== 'VIDEO') return; try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
     function pause(i) { if (imgs[i].tagName === 'VIDEO') imgs[i].pause(); }
     imgs.forEach(function (im, i) { tr(im, false); put(im, 0, 0); im.style.visibility = i === 0 ? 'visible' : 'hidden'; if (im.tagName === 'IMG') im.loading = 'eager'; });

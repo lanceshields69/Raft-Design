@@ -1,6 +1,6 @@
 /* Work index + project detail. Values come from Figma "Work" (10:2574) and "Project detail" (11:3214). */
 
-body.page-work { --bg: var(--color-mist); }
+body.page-work { --bg: #fff; }
 .page-work--detail { --gutter: 32px; }
 @media (max-width: 49.99rem) { .page-work--detail { --gutter: 24px; } }
 

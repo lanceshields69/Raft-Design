@@ -41,7 +41,10 @@ body.page-offerings { --bg: #fff; }
 .of-service__slides { position: relative; overflow: hidden; border-radius: var(--radius-media); aspect-ratio: 4 / 3; background: var(--color-press-sand); }
 .of-service__slides img, .of-service__slides video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; margin: 0; object-fit: cover; will-change: transform; }
 .of-service__slides > :not(:first-child) { visibility: hidden; }
+.of-service__slides:has(video) { background: #ececec; }
 .of-service__slides video { background: #ececec; object-fit: contain; }
+.of-service__slides video[src*="svc-express-photos"], .of-service__slides video[src*="svc-trident"] { inset: 0 24px; width: calc(100% - 48px); }
+.of-service__slides video[src*="svc-walmart"] { inset: 24px 0; height: calc(100% - 48px); object-fit: cover; border-radius: 20px; }
 .of-num { font-size: 12px; line-height: 1.33; }
 .of-service h3 { margin-bottom: 24px; font-size: clamp(40px, 4.17vw, 60px); line-height: 1.04; letter-spacing: -.045em; font-weight: 400; }
 .of-service__lead { font-size: clamp(28px, 3.33vw, 48px); line-height: 1.15; letter-spacing: -.03em; color: #737373; }

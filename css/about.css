@@ -13,11 +13,11 @@ body.page-studio { --subtle: #888888; }
 @media (min-width: 50rem) { .ab-head { grid-template-columns: minmax(0, 1029fr) minmax(0, 643fr); column-gap: 6vw; } }
 
 /* hero: single column, 140px headline, 48px subhead (Figma 62:952) */
-.st-hero--about .st-hero__grid { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 64px; }
+.st-hero--about .st-hero__grid { grid-template-columns: minmax(0, 1fr); padding-top: 48px; padding-bottom: calc(clamp(64px, 8vw, 128px) + 120px); }
 .st-hero--about h1 { font-size: clamp(52px, 7.41vw, 140px); line-height: .878; letter-spacing: -.055em; }
 .st-hero--about .st-hero__lead { margin-top: clamp(32px, 2.54vw, 48px); max-width: 66%; font-size: clamp(26px, 2.54vw, 48px); line-height: 1.2; letter-spacing: -.035em; }
 @media (max-width: 49.99rem) { .st-hero--about .st-hero__lead { max-width: none; } }
-@media (min-width: 50rem) { .st-hero--about .st-hero__grid { padding-top: clamp(64px, 5.8vw, 110px); padding-bottom: clamp(72px, 6.9vw, 130px); } }
+@media (min-width: 50rem) { .st-hero--about .st-hero__grid { padding-top: 190px; } }
 
 /* ---- text reveal: lines slide up out of a mask, staggered ---- */
 .sl { display: block; overflow: hidden; padding: .1em 0 .14em; margin: -.1em 0 -.14em; }

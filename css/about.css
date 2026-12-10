@@ -123,6 +123,9 @@ body.page-studio { --subtle: #888888; }
   .ab-lead__img { align-self: stretch; aspect-ratio: auto; min-height: 680px; }
   .ab-lead__r { padding-top: 12px; align-self: stretch; }
   .ab-lead__btn { margin-top: auto; }
+  .ab-lead__grid--next > .ab-lead__img { grid-column: 2; }
+  .ab-lead__grid--next > .ab-lead__r { grid-column: 3; }
+  .ab-lead__grid--next .ab-lead__img { min-height: 0; aspect-ratio: 492 / 680; align-self: start; }
   .ab-lead__more + .ab-lead__btn { margin-top: 32px; }
 }
 

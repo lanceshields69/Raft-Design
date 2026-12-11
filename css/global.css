@@ -1,0 +1,212 @@
+/* Global brand launch page and the privacy pages. Loaded after the shared site CSS.
+   Layout rules use logical properties and never fix a width or height on text, so
+   German, French and Spanish (20 to 40 percent longer) and CJK text can grow.
+   Per-language typography lives in section 1, applied with :lang(). Add one block
+   there when a language is added. */
+
+/* 1. Per-language typography ------------------------------------------------ */
+.page-global {
+  --gl-lh-body: 1.6;      /* running text */
+  --gl-lh-head: 1.1;      /* headings */
+  --gl-ls-head: -.04em;   /* heading tracking */
+  --gl-ls-body: 0;
+  overflow-wrap: break-word;
+}
+.page-global :where(h1, h2, h3, h4, p, li, dt, dd, span, a, label, legend, button) { overflow-wrap: anywhere; }
+
+/* Latin languages that run long: hyphenate, and balance short headings */
+:lang(de) .page-global, .page-global:lang(de),
+:lang(fr) .page-global, .page-global:lang(fr),
+:lang(es) .page-global, .page-global:lang(es) { hyphens: auto; }
+:lang(de) .page-global :where(h1, h2, h3), .page-global:lang(de) :where(h1, h2, h3) { hyphens: auto; }
+
+/* Japanese: strict line breaking, no tracking, taller lines. css/ja.css supplies the rest. */
+.page-global:lang(ja) {
+  --gl-lh-body: 1.9;
+  --gl-lh-head: 1.35;
+  --gl-ls-head: 0;
+  line-break: strict;
+  word-break: normal;
+}
+
+/* Korean: spaces between words, but break only at them (keep-all), strict rules */
+.page-global:lang(ko) {
+  --gl-lh-body: 1.8;
+  --gl-lh-head: 1.3;
+  --gl-ls-head: -.01em;
+  line-break: strict;
+  word-break: keep-all;
+  font-family: 'Instrument Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+/* Simplified Chinese: system stack, strict breaking, taller lines */
+.page-global:lang(zh-Hans) {
+  --gl-lh-body: 1.85;
+  --gl-lh-head: 1.35;
+  --gl-ls-head: 0;
+  line-break: strict;
+  word-break: normal;
+  font-family: 'Instrument Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+}
+
+/* Quote marks per language */
+.page-global:lang(en) q { quotes: "\201C" "\201D" "\2018" "\2019"; }
+.page-global:lang(ja) q, .page-global:lang(zh-Hans) q { quotes: "\300C" "\300D" "\300E" "\300F"; }
+.page-global:lang(de) q { quotes: "\201E" "\201C" "\201A" "\2018"; }
+.page-global:lang(fr) q { quotes: "\00AB\00A0" "\00A0\00BB" "\2039\00A0" "\00A0\203A"; }
+.page-global:lang(es) q { quotes: "\00AB" "\00BB" "\201C" "\201D"; }
+.page-global:lang(ko) q { quotes: "\201C" "\201D" "\2018" "\2019"; }
+
+/* ja.css pins the About-style hero headline to one line on mobile; this page has a long headline. */
+html[lang] .gl-hero h1 { white-space: normal; }
+
+/* 2. Language picker -------------------------------------------------------- */
+.lang-pick { position: relative; margin-inline-start: 8px; }
+.lang-pick__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+.lang-pick__btn:hover { border-color: currentColor; }
+.lang-pick__btn:focus-visible, .lang-pick__menu a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lang-pick__chev { width: 7px; height: 7px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.lang-pick__btn[aria-expanded="true"] .lang-pick__chev { transform: rotate(-135deg) translateY(-2px); }
+.lang-pick__menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 70; min-width: 168px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--color-night, #111210); color: var(--color-night-ink, #f4f3ed); box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
+.lang-pick__menu[hidden] { display: none; }
+.lang-pick__menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 16px; line-height: 1.2; }
+.lang-pick__menu a:hover { background: rgba(244, 243, 237, .12); }
+.lang-pick__menu a[aria-current="true"] { font-weight: 600; }
+.lang-pick__menu a[aria-current="true"]::after { content: ""; width: 6px; height: 6px; margin-inline-start: 10px; border-radius: 50%; background: currentColor; }
+.lang-pick--inline { margin: var(--space-8) 0 0; }
+.lang-pick--inline .lang-pick__menu { position: static; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 0; background: none; color: inherit; box-shadow: none; }
+.lang-pick--inline .lang-pick__menu a { min-height: 48px; padding: 0 20px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; }
+@media (max-width: 49.99rem) { .header__end .lang-pick { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lang-pick__chev { transition: none; } }
+
+/* 3. Hero ------------------------------------------------------------------- */
+.gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 40px 56px; }
+@media (min-width: 50rem) { .gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 96px 72px; } }
+.gl-hero h1 { max-width: 16em; font-size: clamp(38px, 5.2vw, 96px); line-height: 1.02; letter-spacing: -.05em; text-wrap: balance; }
+.gl-hero__lead { max-width: 46rem; margin-block-start: 32px; font-size: clamp(19px, 1.6vw, 28px); line-height: 1.4; letter-spacing: -.02em; }
+.gl-hero__cta { margin-block-start: 40px; }
+html[lang="ja"] .gl-hero h1, .page-global:lang(ko) .gl-hero h1, .page-global:lang(zh-Hans) .gl-hero h1 { font-size: clamp(30px, 4.2vw, 76px); line-height: var(--gl-lh-head) !important; letter-spacing: var(--gl-ls-head) !important; }
+html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing: 0; }
+
+.gl-photo { position: relative; }
+.gl-fade img { transition: opacity 1s ease-in-out; }
+.gl-fade__btn { position: absolute; inset-block-end: 16px; inset-inline-end: calc(var(--gutter) + 16px); z-index: 2; display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .75); border-radius: 50%; background: rgba(17, 18, 16, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.gl-photo.is-ready .gl-fade__btn { display: grid; }
+.gl-fade__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.gl-fade__ico--play, .gl-fade__btn[aria-pressed="true"] .gl-fade__ico--pause { display: none; }
+.gl-fade__btn[aria-pressed="true"] .gl-fade__ico--play { display: block; }
+@media (prefers-reduced-motion: reduce) { .gl-fade img { transition: none; } }
+
+/* 4. Sections --------------------------------------------------------------- */
+.gl-sec { padding-block: 80px; }
+@media (min-width: 50rem) { .gl-sec { padding-block: 112px; } }
+.gl-split { align-items: start; }
+.gl-split--head { margin-block-end: 8px; }
+.gl-head, .gl-body { min-width: 0; }
+.gl-h2 { margin-block-start: 16px; font-size: clamp(32px, 3.3vw, 60px); line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); text-wrap: balance; }
+.gl-lead { max-width: 30em; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.25; letter-spacing: -.03em; }
+.gl-p { max-width: 46rem; font-size: 18px; line-height: var(--gl-lh-body); }
+.gl-p + .gl-p { margin-block-start: 20px; }
+.gl-statement { max-width: 30em; margin-block-start: 40px; font-size: clamp(24px, 2.4vw, 40px); line-height: 1.25; letter-spacing: -.03em; }
+.gl-sec > .gl-split .gl-body > .gl-statement:first-child { margin-block-start: 0; }
+.gl-link { margin-block-start: 24px; display: inline-flex; }
+.gl-ph { padding-inline: .25em; background: #fff3a6; color: #171916; }
+.gl-callout { background: #e8e5dc; }
+html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement, .page-global:lang(ko) .gl-lead, .page-global:lang(ko) .gl-statement, .page-global:lang(zh-Hans) .gl-lead, .page-global:lang(zh-Hans) .gl-statement { line-height: var(--gl-lh-head); letter-spacing: 0; }
+html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement { font-size: clamp(20px, 2vw, 32px); }
+
+.gl-list { margin: 40px 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--rule); }
+.gl-list li { padding-block: 20px; border-block-end: 1px solid var(--rule); font-size: 20px; line-height: 1.5; }
+
+/* What you get */
+.gl-caps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: 32px; }
+.gl-caps li { display: flex; gap: 16px; padding-block: 20px; border-block-start: 1px solid var(--rule); font-size: 18px; line-height: var(--gl-lh-body); }
+.gl-caps__n { flex: none; inline-size: 2.2em; font-size: 12px; line-height: 2.4; }
+
+/* 5. Diagram: three stages, five channels ------------------------------------ */
+.gl-diagram { --g: 16px; margin-block-start: 48px; }
+.gl-stages { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); }
+.gl-stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; }
+.gl-stage__n { font-size: 12px; line-height: 1.33; }
+.gl-stage__t { font-size: 24px; font-weight: 400; line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); hyphens: auto; }
+.gl-stage__p { font-size: 16px; line-height: var(--gl-lh-body); }
+.gl-trunk { display: block; block-size: 28px; inline-size: 1px; margin-inline-start: calc(10% - .4 * var(--g)); background: var(--rule); }
+.gl-channels { position: relative; margin: 0; padding: 28px 0 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); }
+.gl-channels::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: calc(10% - .4 * var(--g)); border-block-start: 1px solid var(--rule); }
+.gl-channel { position: relative; display: grid; place-items: center; min-width: 0; min-block-size: 72px; padding: 16px 12px; border: 1px solid var(--rule); border-radius: 12px; text-align: center; font-size: 18px; line-height: var(--gl-lh-head); text-wrap: balance; hyphens: auto; }
+.gl-channel::before { content: ""; position: absolute; inset-block-start: -29px; inset-inline-start: 50%; block-size: 28px; border-inline-start: 1px solid var(--rule); }
+.gl-caption { max-width: 46rem; margin-block-start: 32px; font-size: 18px; line-height: var(--gl-lh-body); }
+
+@media (max-width: 63.99rem) {   /* tablet: channels wrap 3 + 2, no bracket line */
+  .gl-channels { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block-start: 0; }
+  .gl-channels::before, .gl-channel::before { display: none; }
+  .gl-trunk { block-size: 24px; margin-inline-start: 24px; }
+}
+@media (max-width: 49.99rem) {   /* mobile: one vertical stack, connectors become a left rule */
+  .gl-diagram { padding-inline-start: 20px; border-inline-start: 1px solid var(--rule); }
+  .gl-stages { grid-template-columns: minmax(0, 1fr); }
+  .gl-trunk { display: none; }
+  .gl-channels { grid-template-columns: minmax(0, 1fr); margin-block-start: 16px; }
+  .gl-channel { text-align: start; place-items: center start; min-block-size: 56px; }
+}
+
+/* 6. Trident case study ----------------------------------------------------- */
+.gl-case { margin-block-start: 96px; padding-block-start: 32px; border-block-start: 1px solid var(--rule); }
+.gl-case__label { font-size: var(--fs-small); font-weight: 400; line-height: 1.43; }
+.gl-case__headline { max-width: 24em; margin-block-start: 16px; font-size: clamp(28px, 3.33vw, 48px); line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); text-wrap: balance; }
+.gl-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block-start: 48px; }
+.gl-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 12px; min-width: 0; }
+.gl-stats dd { margin: 0; }
+.gl-stats .num { font-size: clamp(40px, 6vw, 96px); overflow-wrap: anywhere; }
+.gl-stats .label { max-width: 14em; margin-block-start: 0; }
+@media (max-width: 39.99rem) { .gl-stats { grid-template-columns: minmax(0, 1fr); } }
+.gl-case__grid { padding-block: 48px 0; }
+@media (min-width: 50rem) { .gl-case__grid { padding-block: 56px 0; } }
+.gl-case__text { min-width: 0; }
+.gl-bullets { margin: 12px 0 20px; padding-inline-start: 1.2em; font-size: 18px; line-height: var(--gl-lh-body); }
+.gl-bullets li + li { margin-block-start: 10px; }
+.gl-case__slides { margin-block-start: 0; }
+.gl-case__slides img { object-position: top; }
+
+/* 7. Team ------------------------------------------------------------------- */
+.gl-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-block-start: 48px; }
+@media (max-width: 39.99rem) { .gl-people { grid-template-columns: minmax(0, 1fr); } }
+.gl-person { margin: 0; min-width: 0; }
+.gl-person__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; background: var(--color-press-sand); }
+.gl-person__img img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.gl-person figcaption { padding-block-start: 20px; }
+.gl-person .ab-lead__name > span:first-child { font-size: clamp(26px, 2.4vw, 40px); line-height: var(--gl-lh-head); }
+
+/* 8. Ways to start ---------------------------------------------------------- */
+.gl-ways { margin: 40px 0 0; padding: 0; list-style: none; border-block-start: 1px solid var(--rule); }
+.gl-way { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 16px; padding-block: 28px; border-block-end: 1px solid var(--rule); }
+.gl-way__n { font-size: 12px; line-height: 2.6; }
+.gl-way__t { font-size: clamp(24px, 2vw, 36px); font-weight: 400; line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); }
+.gl-way__p { max-width: 40rem; margin-block-start: 12px; font-size: 18px; line-height: var(--gl-lh-body); }
+
+/* 9. Teardown form (dark closing call to action) --------------------------- */
+.gl-form { margin-block-start: 0; padding-block-start: clamp(72px, 9vw, 128px); padding-block-end: clamp(72px, 9vw, 128px); }
+.gl-form h2 { max-width: none; padding-block-start: 0; margin-block-start: 16px; font-size: clamp(32px, 4.4vw, 64px); line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); text-wrap: balance; }
+html[lang="ja"] .gl-form h2 { line-height: 1.3 !important; letter-spacing: 0; }
+.gl-form .jcta__sub { max-width: 32em; }
+.gl-book { margin-block-start: 32px; }
+.jf--other { margin-block-start: 20px; }
+.gl-form .jchip span { text-align: start; }
+.gl-form .jform__submit { max-inline-size: 100%; text-align: start; }
+
+/* 10. FAQ ------------------------------------------------------------------- */
+.gl-faq { margin-block-start: 0; }
+.gl-faq__h { margin: 0; font: inherit; }
+.gl-faq .accordion__button { text-align: start; }
+.gl-faq .accordion__title { hyphens: auto; }
+.gl-faq .of-panel p { line-height: var(--gl-lh-body); }
+.work-footer--bar { margin-block-start: 0; }
+
+/* Privacy pages ------------------------------------------------------------- */
+.gl-pv h1 { font-size: clamp(38px, 5.2vw, 96px); line-height: 1.02; letter-spacing: -.05em; }
+html[lang="ja"] .gl-pv h1 { line-height: 1.3 !important; letter-spacing: 0 !important; white-space: normal; }
+.gl-pv__date { margin-block-start: 24px; font-size: var(--fs-small); line-height: 1.43; }
+.gl-pv__body { padding: 0 var(--gutter) 96px; max-width: calc(46rem + var(--gutter) * 2); }
+.gl-pv__sec p { margin-block-start: 16px; font-size: 18px; line-height: var(--gl-lh-body); }
+.gl-pv__h { margin-block-start: 48px; font-size: 24px; font-weight: 400; line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); }
+.gl-pv__sec a { text-decoration: underline; text-underline-offset: 3px; }

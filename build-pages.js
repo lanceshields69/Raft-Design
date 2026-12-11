@@ -26,6 +26,8 @@ const path = require('path');
 const ROOT = __dirname;
 const SITE = 'https://raftdesign.studio';
 const CHECK = process.argv.includes('--check');
+// --release also fails on any [bracket] placeholder left in content/global/*.json
+const RELEASE = process.argv.includes('--release');
 
 const PAGES = [
   {
@@ -642,6 +644,8 @@ function build() {
       outputs.push([page.terminal[lang], page.render(content, lang)]);
     }
   }
+  // Global brand launch page + privacy pages: rendered in full, one template, any number of languages.
+  outputs.push(...require('./scripts/global-page.js').build({ ROOT, release: RELEASE }));
   return outputs;
 }
 

@@ -10,8 +10,6 @@ body.page-studio { --subtle: #888888; }
 .ab-h2--xl { font-size: clamp(48px, 6.88vw, 130px); line-height: .92; letter-spacing: -.08em; }
 .ab-head { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); padding-top: clamp(56px, 7.4vw, 140px); align-items: end; }
 .ab-head__p { max-width: 570px; font-size: clamp(17px, 1vw, 19px); line-height: 1.45; }
-.ab-rec .ab-head__p { max-width: none; font-size: 27pt; line-height: 1.2; letter-spacing: -.02em; }
-html[lang="ja"] .ab-rec .ab-head__p { line-height: 1.4; letter-spacing: 0; }
 @media (min-width: 50rem) { .ab-head { grid-template-columns: minmax(0, 1029fr) minmax(0, 643fr); column-gap: 6vw; } }
 
 /* hero: single column, 140px headline, 48px subhead (Figma 62:952) */

@@ -1,6 +1,6 @@
 # Raft Design
 
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 Raft Design is an AI-native brand and product design studio based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
@@ -79,13 +79,28 @@ A site scanner that scores how well a site is designed and built, including how 
 
 Link: https://design-intelligence-engine.lovable.app/?lang=en
 
+### Global brand launch
+
+Tagline: Launch your brand in a new market before the first sales call.
+
+Raft helps B2B companies enter new markets with global branding and digital marketing. The English page is written for mid-size B2B companies. The Japanese page is written for Japanese B2B companies going overseas. The work covers a market positioning brief, creative direction and messaging adapted to the target market, a pilot site in the target language built on the platform the client already uses, social content, articles, case studies and product content written for local buyers, search and AI discovery setup so engines and assistants can read and cite each language version, video and visual content, and a monthly report.
+
+It runs in three stages: a market brief, a pilot market (one site, in one language, for one market, measured before anything is repeated), and ongoing monthly global marketing in the target language. There are three ways to start, and each stands alone: a market audit, a pilot market sprint, and monthly global marketing. A free site teardown is offered through a form on the page.
+
+Proof on the page: LegalOn, one identity across seven products and two markets, with bilingual site designs and brand guidelines; and Trident Rubber, a family-run US hose maker with no offices abroad, with a seven-language site for six new markets and Google PageSpeed scores of 98 on mobile and 100 on desktop. No traffic, ranking or lead results are published.
+
+Pricing is not published. The page names four things that set the price: the number of languages, the channels covered (brand, site, social, search and AI, content), the depth of market research, and the amount of content produced. No turnaround time for the teardown is stated.
+
+Link: https://raftdesign.studio/global/ (Japanese: https://raftdesign.studio/ja/global/)
+
 ### Studio services
 
-The Offerings page groups project work into five areas:
+The Offerings page groups project work into six areas:
 
 - Branding: brand strategy, identity systems, visual identity, voice and messaging, guidelines, and brand experiences.
 - Digital products: product design, UX research and strategy, interaction design, motion design, mobile and web apps, and design systems.
 - Websites: content strategy, web design, interactive experiences, content production, frontend and backend development, and CMS implementation.
+- Marketing: marketing strategy, SEO and search marketing, online advertising, social media marketing, email marketing, and content marketing. The page says a strong brand and website still have to be found, and describes planning who to reach, how to reach them and what each customer is worth, then running the launch and reporting on what works. Related work: California Walnuts and Trident Rubber.
 - AI interfaces and agents: AI product design, agentic workflows, conversational UI, model behavior, multimodal interaction, and AI-ready design systems.
 - Globalization: global brand platforms, localization, global research and strategy, market entry, bilingual design systems, and global websites.
 
@@ -175,4 +190,5 @@ Yes. Raft will sign an NDA before any detailed discussion if asked.
 - Phone: (415) 361-9584
 - Overview PDF: https://raftdesign.studio/assets/raft-design-overview.pdf
 - Office: 6662 Emmet Terrace, Los Angeles, CA 90068
+- Privacy policy: https://raftdesign.studio/privacy/
 - Site index for AI: https://raftdesign.studio/llms.txt

@@ -2,7 +2,7 @@
 
 > Raft Design is an AI-native brand and product design studio based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
-Last updated: 2026-12-08
+Last updated: 2026-12-11
 
 For a single-file summary of the whole site, read [ai.md](https://raftdesign.studio/ai.md) (Japanese: [ja/ai.md](https://raftdesign.studio/ja/ai.md)).
 
@@ -10,13 +10,14 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 - [Home (English)](https://raftdesign.studio/): Positioning, selected projects, the studio's offerings in brief, client list, and latest journal articles.
 - [Home (Japanese)](https://raftdesign.studio/ja/): Japanese version of the home page.
 - [About](https://raftdesign.studio/about/) / [日本語](https://raftdesign.studio/ja/about/): Who Raft helps (local businesses, startups going global, established companies entering new markets, technology companies reaching new audiences), five guiding beliefs, selected client experience, founder Lance Shields' background (Adobe, Walmart, a decade leading a Tokyo design team, an SF design studio), and awards.
-- [Offerings and services](https://raftdesign.studio/services/) / [日本語](https://raftdesign.studio/ja/services/): Five service areas: branding, digital products, websites, AI interfaces and agents, and globalization, and how Raft works with clients.
+- [Offerings and services](https://raftdesign.studio/services/) / [日本語](https://raftdesign.studio/ja/services/): Six service areas: branding, digital products, websites, marketing, AI interfaces and agents, and globalization, and how Raft works with clients.
 - [Labs](https://raftdesign.studio/labs/) / [日本語](https://raftdesign.studio/ja/labs/): Six self-initiated experiments in AI product design, prototyping, and emerging tools.
 - [News](https://raftdesign.studio/news/): Essays and launch announcements from the studio, as a card grid linking to each Journal article.
 - [Contact](https://raftdesign.studio/contact/) / [日本語](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.
 
 ## Offerings
 - [Design Foundation Sprint](https://raftdesign.studio/design-foundation/) / [日本語](https://raftdesign.studio/ja/design-foundation/): A four-week fixed-price engagement for funded startups. Brand first, then the product screens that express it, delivered as a tokenized, documented design system. Core is $28,000, Full System is $34,000, and Land & Expand fractional design leadership is $10,000 per month.
+- [Global brand launch](https://raftdesign.studio/global/) / [日本語](https://raftdesign.studio/ja/global/): Global branding and digital marketing for B2B companies entering new markets: a market positioning brief, creative direction, a pilot site in the target language, social, search and AI discovery setup, and content, in three stages (market brief, pilot market, monthly global marketing). Proof: LegalOn (one identity across seven products and two markets) and Trident Rubber (seven languages, six new markets, Google PageSpeed 98 on mobile and 100 on desktop). Pricing is not published; the page names four price drivers and offers a free site teardown. No traffic, ranking or lead results are published.
 - [AI-Ready Design Systems](https://raftdesign.studio/design-system/) / [日本語](https://raftdesign.studio/ja/design-system/): Design systems that give a team and its AI tools the same source of truth: brand rules, voice, tokens, components, templates, and DESIGN.md. Links to a real example, the [Raft Design & Brand System deck](https://raftdesign.studio/design-system-deck/) (English only; the Japanese page links to the English deck).
 
 ## Projects
@@ -61,6 +62,7 @@ Japanese versions of the site, at /ja/. Each page has an English counterpart lin
 - [プロジェクト](https://raftdesign.studio/ja/projects/): Selected work, with Japanese case studies for LegalOn, Walmart, Adobe Express, Modere, Fitbit, California Walnuts, That's Not Cool and AI Design LA.
 - [お問い合わせ](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.
 - [ニュース](https://raftdesign.studio/ja/news/): News and press.
+- [グローバルブランド立ち上げ](https://raftdesign.studio/ja/global/): Japanese version of the Global brand launch page, written for Japanese B2B companies going overseas.
 - [Design Foundation Sprint](https://raftdesign.studio/ja/design-foundation/)
 - [AI-Ready Design Systems](https://raftdesign.studio/ja/design-system/)
 - [ラボ](https://raftdesign.studio/ja/labs/) / [ツール](https://raftdesign.studio/ja/tools/)
@@ -70,6 +72,7 @@ Japanese versions of the site, at /ja/. Each page has an English counterpart lin
 - Email: hello@raftdesign.studio
 - [Contact page](https://raftdesign.studio/contact/) / [日本語](https://raftdesign.studio/ja/contact/)
 - [Book a 30-minute call](https://calendly.com/raftdesignstudio/30min)
+- [Privacy policy](https://raftdesign.studio/privacy/) / [日本語](https://raftdesign.studio/ja/privacy/)
 - [Raft Design overview (PDF)](https://raftdesign.studio/assets/raft-design-overview.pdf) / [日本語](https://raftdesign.studio/assets/raft-design-overview-ja.pdf)
 
 ## Optional

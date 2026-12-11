@@ -1,0 +1,186 @@
+{
+  "site": "https://raftdesign.studio",
+  "defaultLang": "en",
+  "dates": {
+    "published": "2026-12-11",
+    "modified": "2026-12-11"
+  },
+  "languages": [
+    {
+      "code": "en",
+      "htmlLang": "en",
+      "hreflang": "en",
+      "path": "/global/",
+      "privacyPath": "/privacy/",
+      "native": "English",
+      "ogLocale": "en_US",
+      "fontLinks": [],
+      "extraCss": []
+    },
+    {
+      "code": "ja",
+      "htmlLang": "ja",
+      "hreflang": "ja",
+      "path": "/ja/global/",
+      "privacyPath": "/ja/privacy/",
+      "native": "日本語",
+      "ogLocale": "ja_JP",
+      "fontLinks": [
+        "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap"
+      ],
+      "extraCss": [
+        "/css/ja.css?v=1"
+      ]
+    }
+  ],
+  "numbers": {
+    "languages": 7,
+    "markets": 6,
+    "pagespeedMobile": 98,
+    "pagespeedDesktop": 100
+  },
+  "contact": {
+    "email": "hello@raftdesign.studio",
+    "formAction": "https://formspree.io/f/xdennklr",
+    "calendly": "https://calendly.com/raftdesignstudio/30min"
+  },
+  "links": {
+    "trident": {
+      "en": "/projects/trident-rubber/",
+      "ja": "/ja/projects/trident-rubber/"
+    },
+    "legalon": {
+      "en": "/projects/legalon/",
+      "ja": "/ja/projects/legalon/"
+    },
+    "services": {
+      "en": "/services/",
+      "ja": "/ja/services/"
+    },
+    "about": {
+      "en": "/about/",
+      "ja": "/ja/about/"
+    },
+    "projects": {
+      "en": "/projects/",
+      "ja": "/ja/projects/"
+    },
+    "contact": {
+      "en": "/contact/",
+      "ja": "/ja/contact/"
+    },
+    "home": {
+      "en": "/",
+      "ja": "/ja/"
+    }
+  },
+  "hero": {
+    "intervalMs": 3000,
+    "images": [
+      {
+        "src": "/images/global-hero-ja.webp",
+        "width": 1920,
+        "height": 1280,
+        "position": "50% 38%"
+      },
+      {
+        "src": "/images/global-hero-2-ja.webp",
+        "width": 2400,
+        "height": 1597,
+        "position": "50% 58%"
+      }
+    ]
+  },
+  "trident": {
+    "slides": {
+      "en": [
+        {
+          "src": "/images/Trident-final-home.webp",
+          "width": 2500,
+          "height": 5355
+        },
+        {
+          "src": "/images/Trident-final-megamenu.webp",
+          "width": 2500,
+          "height": 1409
+        },
+        {
+          "src": "/images/Trident-final-industries.webp",
+          "width": 2500,
+          "height": 2444
+        },
+        {
+          "src": "/images/Trident-final-find-your-hose.webp",
+          "width": 2500,
+          "height": 3625
+        },
+        {
+          "src": "/images/Mobile-1.webp",
+          "width": 2500,
+          "height": 1425
+        }
+      ],
+      "ja": [
+        {
+          "src": "/images/Trident-final-home-jp.webp",
+          "width": 2466,
+          "height": 5735
+        },
+        {
+          "src": "/images/Trident-final-megamenu-jp.webp",
+          "width": 2500,
+          "height": 1409
+        },
+        {
+          "src": "/images/Trident-final-industries-jp.webp",
+          "width": 2800,
+          "height": 2737
+        },
+        {
+          "src": "/images/Trident-final-find-your-hose-jp.webp",
+          "width": 2800,
+          "height": 3971
+        },
+        {
+          "src": "/images/Mobile-1-jp.webp",
+          "width": 2500,
+          "height": 1425
+        }
+      ]
+    }
+  },
+  "team": [
+    {
+      "key": "lance",
+      "name": "Lance Shields",
+      "image": "/images/lance-shields.webp",
+      "width": 1500,
+      "height": 1500,
+      "linkedin": "https://www.linkedin.com/in/lanceshields/",
+      "personId": "https://raftdesign.studio/#lance-shields"
+    },
+    {
+      "key": "keith",
+      "name": "Keith Butler",
+      "image": "/images/keith-butler.webp",
+      "width": 1200,
+      "height": 1164,
+      "linkedin": "https://www.linkedin.com/in/krbutler/",
+      "personId": "https://raftdesign.studio/#keith-butler"
+    }
+  ],
+  "organizationId": "https://raftdesign.studio/#organization",
+  "regions": [
+    "us",
+    "europe",
+    "china",
+    "southeast_asia",
+    "other"
+  ],
+  "topics": [
+    "brand",
+    "web",
+    "seo_ai",
+    "undecided"
+  ]
+}

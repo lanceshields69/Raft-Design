@@ -103,6 +103,45 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/tools/" />
   </url>
 
+  <!--global:start-->
+  <url>
+    <loc>https://raftdesign.studio/global/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/global/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/global/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/global/" />
+  </url>
+  <url>
+    <loc>https://raftdesign.studio/ja/global/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/global/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/global/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/global/" />
+  </url>
+  <url>
+    <loc>https://raftdesign.studio/privacy/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/privacy/" />
+  </url>
+  <url>
+    <loc>https://raftdesign.studio/ja/privacy/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/privacy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/privacy/" />
+  </url>
+  <!--global:end-->
+
   <url>
     <loc>https://raftdesign.studio/design-foundation/</loc>
     <lastmod>2026-09-06</lastmod>

@@ -21,14 +21,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ALLOWED_PLACEHOLDERS = [
-  'proof.legalonResult',
-  'trident.resultNote',
-  'team.bioPlaceholder',
-  'ways.items.1.placeholder',
-  'ways.items.2.placeholder',
 ];
 // Keys that may be an empty string ("" means "not used in this language").
-const EMPTY_OK = ['ways.items.0.placeholder', 'form.furigana', 'form.consentBefore', 'privacy.sections.0.h'];
+const EMPTY_OK = ['form.furigana', 'form.consentBefore', 'privacy.sections.0.h'];
 const OPTIONAL_TOP = ['chrome'];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -211,7 +206,6 @@ function breadcrumb(c, name, p) {
 
 // ------------------------------------------------------------------ the page
 
-function ph(text) { return text ? `<span class="gl-ph">${esc(text)}</span>` : ''; }
 
 function sectionHead(n, title) {
   return `<div class="gl-head"><p class="of-label"><span aria-hidden="true">${String(n).padStart(2, '0')} /</span></p><h2 class="of-h2-sm gl-h2">${esc(title)}</h2></div>`;
@@ -275,7 +269,7 @@ function renderGlobal(c) {
       <div>
         <h1>${e(L.hero.h1)}</h1>
         <p class="st-hero__lead gl-hero__lead">${e(L.hero.lead)}</p>
-        <a class="action gl-hero__cta" href="#teardown">${e(L.hero.button)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
+        <a class="action gl-hero__cta" href="#goglobal">${e(L.hero.button)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
@@ -352,7 +346,7 @@ ${L.get.items.map((it, i) => `          <li><span class="gl-caps__n" aria-hidden
     <div class="of-split gl-split">
       ${sectionHead(6, L.proof.title)}
       <div class="gl-body">
-        <p class="gl-p"><strong>${e(L.proof.legalonName)}</strong> ${e(L.proof.legalonText)} ${ph(L.proof.legalonResult)}</p>
+        <p class="gl-p"><strong>${e(L.proof.legalonName)}</strong> ${e(L.proof.legalonText)}</p>
         <a class="action gl-link" href="${a(legalonHref)}">${e(L.proof.legalonLink)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>
     </div>
@@ -370,7 +364,7 @@ ${T.stats.map((s) => `        <div><dt class="label">${e(s.label)}</dt><dd class
           <ul class="gl-bullets">
 ${T.did.map((d) => `            <li>${e(d)}</li>`).join('\n')}
           </ul>
-          <p class="gl-p"><strong>${e(T.resultLabel)}</strong> ${e(T.result)} ${ph(T.resultNote)}</p>
+          <p class="gl-p"><strong>${e(T.resultLabel)}</strong> ${e(T.result)}</p>
           <a class="action gl-link" href="${a(tridentHref)}">${e(T.link)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
         </div>
         <div class="of-service__slides gl-case__slides" data-slides role="group" aria-label="${a(T.slidesLabel)}">
@@ -384,11 +378,11 @@ ${slides.map((s, i) => `          <img src="${a(s.src)}" alt="${a(T.slides[i].al
     <div class="of-split gl-split">
       ${sectionHead(7, L.team.title)}
       <div class="gl-body">
-        <p class="gl-p"><strong>${e(L.team.lead)}</strong> ${e(L.team.text)} ${ph(L.team.bioPlaceholder)}</p>
         <div class="gl-people">
 ${f.team.map((p, i) => `          <figure class="gl-person">
             <div class="gl-person__img"><img src="${a(p.image)}" alt="${a(L.team.cards[i].alt)}" width="${p.width}" height="${p.height}" loading="lazy"></div>
             <figcaption><h3 class="ab-lead__name"><span>${e(p.name)}</span><span class="ab-lead__role">${e(L.team.cards[i].role)}</span></h3>
+              <p class="gl-person__bio">${e(L.team.cards[i].bio)}</p>
               <a class="ab-lead__li" href="${a(p.linkedin)}" target="_blank" rel="noopener" aria-label="${a(L.team.cards[i].linkedin)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
             </figcaption>
           </figure>`).join('\n')}
@@ -403,17 +397,17 @@ ${f.team.map((p, i) => `          <figure class="gl-person">
       <div class="gl-body">
         <p class="gl-lead">${e(L.ways.intro)}</p>
         <ol class="gl-ways">
-${L.ways.items.map((w, i) => `          <li class="gl-way"><span class="gl-way__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3 class="gl-way__t">${e(w.title)}</h3><p class="gl-way__p">${e(w.text)} ${ph(w.placeholder)}</p></div></li>`).join('\n')}
+${L.ways.items.map((w, i) => `          <li class="gl-way"><span class="gl-way__n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3 class="gl-way__t">${e(w.title)}</h3><p class="gl-way__p">${e(w.text)}</p></div></li>`).join('\n')}
         </ol>
       </div>
     </div>
   </section>`;
 
-  const teardown = `  <section class="work-footer jcta gl-form" id="teardown" aria-labelledby="teardown-h" data-bg="#111210" data-fg="#f4f3ed">
+  const teardown = `  <section class="work-footer jcta gl-form" id="goglobal" aria-labelledby="goglobal-h" data-bg="#111210" data-fg="#f4f3ed">
     <div class="jcta__grid">
       <div class="jcta__intro">
         <p class="of-label"><span aria-hidden="true">09 /</span></p>
-        <h2 id="teardown-h">${e(L.teardown.title)}</h2>
+        <h2 id="goglobal-h">${e(L.teardown.title)}</h2>
         <p class="jcta__sub">${e(L.teardown.text)}</p>
         <a class="action gl-book" href="${a(f.contact.calendly)}" target="_blank" rel="noopener">${e(L.teardown.bookCall)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>

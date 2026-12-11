@@ -11,22 +11,34 @@
     "navLabel": "Main navigation",
     "mobileNavLabel": "Mobile navigation",
     "openMenu": "Open menu",
-    "nav": { "projects": "Projects", "services": "Services", "about": "About", "contact": "Contact" },
+    "nav": {
+      "projects": "Projects",
+      "services": "Services",
+      "about": "About",
+      "contact": "Contact"
+    },
     "footerLogoLabel": "Raft, back to top",
     "copyright": "© 2026 Raft Design LLC",
     "location": "Hollywood, Los Angeles, CA.",
     "backToTop": "Back to top",
     "privacy": "Privacy policy"
   },
-  "picker": { "label": "Language", "button": "Choose a language" },
+  "picker": {
+    "label": "Language",
+    "button": "Choose a language"
+  },
   "hero": {
     "h1": "Launch your brand in a new market before the first sales call.",
     "lead": "Raft helps B2B companies enter the US and other new markets with global branding and digital marketing. We set the positioning, shape the creative, and build the website, social, search, AI discovery and content work that gets you found and trusted.",
-    "button": "Are you considering global expansion?",
+    "button": "Thinking about going global?",
     "imageGroup": "Photographs of Tokyo and Los Angeles",
     "images": [
-      { "alt": "Black and white view of the Tokyo skyline at dusk, with Tokyo Tower and Mount Fuji" },
-      { "alt": "Black and white view of the downtown Los Angeles skyline through haze" }
+      {
+        "alt": "Black and white view of the Tokyo skyline at dusk, with Tokyo Tower and Mount Fuji"
+      },
+      {
+        "alt": "Black and white view of the downtown Los Angeles skyline through haze"
+      }
     ],
     "pause": "Pause image rotation",
     "play": "Play image rotation"
@@ -53,13 +65,28 @@
   "how": {
     "title": "How it works",
     "stages": [
-      { "title": "Market brief", "text": "We study how buyers in the target market find, judge and choose suppliers like you. Then we set your positioning for that market." },
-      { "title": "Pilot market", "text": "We build one site, in one language, for one market, and launch the first content and social posts with it. We measure it before anything is repeated." },
-      { "title": "Ongoing global marketing", "text": "Each month we produce articles, case studies, social posts and product content in the target language, and keep search and AI discovery working. Then we add the next market." }
+      {
+        "title": "Market brief",
+        "text": "We study how buyers in the target market find, judge and choose suppliers like you. Then we set your positioning for that market."
+      },
+      {
+        "title": "Pilot market",
+        "text": "We build one site, in one language, for one market, and launch the first content and social posts with it. We measure it before anything is repeated."
+      },
+      {
+        "title": "Ongoing global marketing",
+        "text": "Each month we produce articles, case studies, social posts and product content in the target language, and keep search and AI discovery working. Then we add the next market."
+      }
     ],
     "stagesLabel": "Three stages",
     "channelsLabel": "Five channels",
-    "channels": ["Brand", "Site", "Social", "Search and AI", "Content"],
+    "channels": [
+      "Brand",
+      "Site",
+      "Social",
+      "Search and AI",
+      "Content"
+    ],
     "caption": "The market brief sets positioning and creative direction once. The pilot and the monthly work then run across brand, site, social, search and AI discovery, and content, in the target language."
   },
   "get": {
@@ -83,7 +110,6 @@
     "title": "Proof",
     "legalonName": "LegalOn.",
     "legalonText": "A global brand system for a Japanese legal AI company: one identity across seven products and two markets, with bilingual site designs and brand guidelines.",
-    "legalonResult": "[Add a result you can state, or leave it as scope only.]",
     "legalonLink": "Read the LegalOn case study"
   },
   "trident": {
@@ -91,9 +117,18 @@
     "headline": "A family-run US hose maker with no offices abroad builds its website to reach six new markets.",
     "statsLabel": "Trident Rubber results",
     "stats": [
-      { "fact": "languages", "label": "languages" },
-      { "fact": "markets", "label": "new markets" },
-      { "fact": "pagespeed", "label": "mobile and desktop PageSpeed" }
+      {
+        "fact": "languages",
+        "label": "languages"
+      },
+      {
+        "fact": "markets",
+        "label": "new markets"
+      },
+      {
+        "fact": "pagespeed",
+        "label": "mobile and desktop PageSpeed"
+      }
     ],
     "intro": "Trident is America's last family-run rubber hose company, with about 25 years of making hose. It wanted to grow into four major European markets, Japan and mainland China. It had no offices, sales teams or agents in any of them, so buyers there had never heard of it.",
     "challengeLabel": "The challenge.",
@@ -107,34 +142,59 @@
     ],
     "resultLabel": "What came out of it.",
     "result": "Seven languages, six new markets, and Google PageSpeed scores of 98 on mobile and 100 on desktop. Before the rebuild, the Japanese and Chinese mobile scores were in the low 70s. The fix was to stop downloading web fonts and use the fonts already on each device. It is easy to miss if you only test in English.",
-    "resultNote": "[Add traffic, ranking or lead results if you have them. The case study reports none.]",
     "link": "Read the full Trident case study",
     "slidesLabel": "Screens from the Trident Rubber website",
     "slides": [
-      { "alt": "Trident Rubber home page on desktop" },
-      { "alt": "Trident Rubber product mega menu" },
-      { "alt": "Trident Rubber industry page" },
-      { "alt": "Trident Rubber Find Your Hose tool" },
-      { "alt": "Trident Rubber site on mobile screens" }
+      {
+        "alt": "Trident Rubber home page on desktop"
+      },
+      {
+        "alt": "Trident Rubber product mega menu"
+      },
+      {
+        "alt": "Trident Rubber industry page"
+      },
+      {
+        "alt": "Trident Rubber Find Your Hose tool"
+      },
+      {
+        "alt": "Trident Rubber site on mobile screens"
+      }
     ]
   },
   "team": {
     "title": "Team",
-    "lead": "Who does the work.",
-    "text": "Marketing is led by Keith Butler, Principal, Strategy and Growth.",
-    "bioPlaceholder": "[Add a one-sentence background from his bio on the About page.]",
     "cards": [
-      { "role": "Founder & Head of Design", "alt": "Portrait of Lance Shields", "linkedin": "Lance Shields on LinkedIn" },
-      { "role": "Principal, Strategy and Growth", "alt": "Portrait of Keith Butler", "linkedin": "Keith Butler on LinkedIn" }
+      {
+        "role": "Founder & Head of Design",
+        "bio": "Lance has more than 25 years of experience in brand and product design in the U.S. and Japan. He has led design at Adobe and Walmart and spent a decade leading a design team in Tokyo.",
+        "alt": "Portrait of Lance Shields",
+        "linkedin": "Lance Shields on LinkedIn"
+      },
+      {
+        "role": "Principal, Strategy and Growth",
+        "bio": "Keith has more than thirty years in digital marketing and e-commerce. He founded Office Depot's consumer e-commerce business and has built search, email, advertising and positioning programs for Fortune 100 companies and startups.",
+        "alt": "Portrait of Keith Butler",
+        "linkedin": "Keith Butler on LinkedIn"
+      }
     ]
   },
   "ways": {
     "title": "Ways to start",
     "intro": "Each one stands alone. If you're not sure where to begin, begin with the audit.",
     "items": [
-      { "title": "Market audit.", "text": "A review of how your current brand and site read in the target market, with a ranked list of fixes.", "placeholder": "" },
-      { "title": "Pilot market sprint.", "text": "The positioning, the creative, the site and the first content for one market.", "placeholder": "[Add fee language once published.]" },
-      { "title": "Monthly global marketing.", "text": "Social, content and search work in the target language, run as an ongoing retainer.", "placeholder": "[Add retainer language once published.]" }
+      {
+        "title": "Market audit.",
+        "text": "A review of how your current brand and site read in the target market, with a ranked list of fixes."
+      },
+      {
+        "title": "Pilot market sprint.",
+        "text": "The positioning, the creative, the site and the first content for one market."
+      },
+      {
+        "title": "Monthly global marketing.",
+        "text": "Social, content and search work in the target language, run as an ongoing retainer."
+      }
     ]
   },
   "teardown": {
@@ -151,14 +211,28 @@
     "email": "Work email",
     "website": "Website address",
     "regionsLegend": "Markets you plan to enter",
-    "regions": { "us": "United States", "europe": "Europe", "china": "China", "southeast_asia": "Southeast Asia", "other": "Other" },
+    "regions": {
+      "us": "United States",
+      "europe": "Europe",
+      "china": "China",
+      "southeast_asia": "Southeast Asia",
+      "other": "Other"
+    },
     "marketOther": "Another market (optional)",
     "topicsLegend": "What can we help with",
-    "topics": { "brand": "Global brand", "web": "Website design and build", "seo_ai": "Multilingual SEO and AI discovery", "undecided": "Not decided yet" },
+    "topics": {
+      "brand": "Global brand",
+      "web": "Website design and build",
+      "seo_ai": "Multilingual SEO and AI discovery",
+      "undecided": "Not decided yet"
+    },
     "message": "About your business and goals",
     "messageHint": "A few lines is enough",
     "replyLegend": "Reply to me in",
-    "replyOptions": { "en": "English", "ja": "Japanese" },
+    "replyOptions": {
+      "en": "English",
+      "ja": "Japanese"
+    },
     "consentBefore": "I agree to the ",
     "consentLink": "privacy policy",
     "consentAfter": ".",
@@ -175,16 +249,46 @@
   "faq": {
     "title": "Questions",
     "items": [
-      { "q": "How do we enter a new market when we have no local office or sales team?", "a": "Treat your website as your first office. It has to introduce the company, answer questions in the buyer's language, and be found by search engines and AI assistants. Trident built its site this way for six markets with no local staff." },
-      { "q": "Is translating our website enough?", "a": "No. Translation moves words. The meaning has to be rebuilt for each market. We define the brand first, because a clear position survives translation and a vague one doesn't." },
-      { "q": "How do AI assistants like ChatGPT and Claude find and describe our company?", "a": "They read your site. If your product pages, FAQs and articles are clearly structured and written in the buyer's language, an assistant can understand and cite them. No one can promise a place in an AI answer, but you can make your site easy for an assistant to read and cite." },
-      { "q": "Will our website work for buyers on their phones, in their own language?", "a": "It has to be tested there. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98. A site that scores well in English on desktop can still fail on a Japanese phone." },
-      { "q": "How many languages should we start with?", "a": "One. Prove the pilot market first, then add the next. Trident's site is built so languages can be added or updated without rebuilding pages." },
-      { "q": "Do we need a different brand for each country?", "a": "No. Define one brand that is simple enough to work across countries and industries, then adapt the messaging and content for each market. For LegalOn we built one identity across seven products and two markets." },
-      { "q": "How do we keep every country's site consistent as we add markets?", "a": "Start from one pilot market, then reuse what worked: the brand definition, the page structure and the content model. New languages and markets join without a rebuild." },
-      { "q": "What does it cost?", "a": "Every offering has a clear scope and a clear price, agreed before work starts. We don't publish a price list, because the right scope differs for every company and market. Four things set the price: how many languages are in scope, which channels we cover (brand, site, social, search and AI, content), how deep the market research goes, and how much content we produce. Start with one pilot market and expand once it works. The free site teardown is the fastest way to see what your situation would take." },
-      { "q": "How will we know it's working?", "a": "We measure the pilot before anything is repeated. Each month we report on search and AI visibility, traffic by country and inquiries." },
-      { "q": "Do you replace our current web team, agency or platform?", "a": "No. We work alongside them and hand over everything we make. Platform and CMS work can stay with your current vendor. They know your business, and we know globalization, so the two fit together." }
+      {
+        "q": "How do we enter a new market when we have no local office or sales team?",
+        "a": "Treat your website as your first office. It has to introduce the company, answer questions in the buyer's language, and be found by search engines and AI assistants. Trident built its site this way for six markets with no local staff."
+      },
+      {
+        "q": "Is translating our website enough?",
+        "a": "No. Translation moves words. The meaning has to be rebuilt for each market. We define the brand first, because a clear position survives translation and a vague one doesn't."
+      },
+      {
+        "q": "How do AI assistants like ChatGPT and Claude find and describe our company?",
+        "a": "They read your site. If your product pages, FAQs and articles are clearly structured and written in the buyer's language, an assistant can understand and cite them. No one can promise a place in an AI answer, but you can make your site easy for an assistant to read and cite."
+      },
+      {
+        "q": "Will our website work for buyers on their phones, in their own language?",
+        "a": "It has to be tested there. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98. A site that scores well in English on desktop can still fail on a Japanese phone."
+      },
+      {
+        "q": "How many languages should we start with?",
+        "a": "One. Prove the pilot market first, then add the next. Trident's site is built so languages can be added or updated without rebuilding pages."
+      },
+      {
+        "q": "Do we need a different brand for each country?",
+        "a": "No. Define one brand that is simple enough to work across countries and industries, then adapt the messaging and content for each market. For LegalOn we built one identity across seven products and two markets."
+      },
+      {
+        "q": "How do we keep every country's site consistent as we add markets?",
+        "a": "Start from one pilot market, then reuse what worked: the brand definition, the page structure and the content model. New languages and markets join without a rebuild."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "Every offering has a clear scope and a clear price, agreed before work starts. We don't publish a price list, because the right scope differs for every company and market. Four things set the price: how many languages are in scope, which channels we cover (brand, site, social, search and AI, content), how deep the market research goes, and how much content we produce. Start with one pilot market and expand once it works. The free site teardown is the fastest way to see what your situation would take."
+      },
+      {
+        "q": "How will we know it's working?",
+        "a": "We measure the pilot before anything is repeated. Each month we report on search and AI visibility, traffic by country and inquiries."
+      },
+      {
+        "q": "Do you replace our current web team, agency or platform?",
+        "a": "No. We work alongside them and hand over everything we make. Platform and CMS work can stay with your current vendor. They know your business, and we know globalization, so the two fit together."
+      }
     ]
   },
   "privacy": {
@@ -193,15 +297,60 @@
     "title": "Privacy policy",
     "updated": "Last updated: December 11, 2026",
     "sections": [
-      { "h": "", "p": ["Raft Design (\"Raft\", \"we\") runs raftdesign.studio. This page explains what we collect through the site and what we do with it."] },
-      { "h": "What we collect", "p": ["We collect what you send us through our contact forms: your name, company, job title, work email, website address, the market you are interested in, your message and the language you want us to reply in."] },
-      { "h": "How we use it", "p": ["We use it to reply to you, to send a site teardown if you asked for one, and to discuss work with you. We do not sell your information and we do not use it for advertising."] },
-      { "h": "Who handles it", "p": ["Formspree delivers form submissions to us. Our email provider is PrivateEmail. Calendly handles bookings if you book a call with us. It collects your name, email address and the time you pick, and may store them in the United States. Vercel hosts the site and keeps standard server logs. Google Analytics and Ahrefs Web Analytics measure site traffic. Google Fonts delivers the site's typefaces, so your browser requests them from Google. These services process your information for us and may store it in the United States."] },
-      { "h": "How long we keep it", "p": ["We keep your messages for as long as we need them to respond and to work with you, and then delete them. We delete your information sooner if you ask."] },
-      { "h": "Your choices", "p": ["You can ask us to show you, correct or delete the information we hold about you. Email {email} and we will respond within 30 days."] },
-      { "h": "Cookies and analytics", "p": ["This site does not use advertising cookies. It uses Google Analytics and Ahrefs Web Analytics to measure web traffic, and these may set analytics cookies or collect usage data such as the pages you view. Calendly may set its own cookies when you open its booking page."] },
-      { "h": "Changes", "p": ["If we change this page, we will update the date at the top."] },
-      { "h": "Contact", "p": ["Raft Design, Los Angeles, CA U.S.A · {email}"] }
+      {
+        "h": "",
+        "p": [
+          "Raft Design (\"Raft\", \"we\") runs raftdesign.studio. This page explains what we collect through the site and what we do with it."
+        ]
+      },
+      {
+        "h": "What we collect",
+        "p": [
+          "We collect what you send us through our contact forms: your name, company, job title, work email, website address, the market you are interested in, your message and the language you want us to reply in."
+        ]
+      },
+      {
+        "h": "How we use it",
+        "p": [
+          "We use it to reply to you, to send a site teardown if you asked for one, and to discuss work with you. We do not sell your information and we do not use it for advertising."
+        ]
+      },
+      {
+        "h": "Who handles it",
+        "p": [
+          "Formspree delivers form submissions to us. Our email provider is PrivateEmail. Calendly handles bookings if you book a call with us. It collects your name, email address and the time you pick, and may store them in the United States. Vercel hosts the site and keeps standard server logs. Google Analytics and Ahrefs Web Analytics measure site traffic. Google Fonts delivers the site's typefaces, so your browser requests them from Google. These services process your information for us and may store it in the United States."
+        ]
+      },
+      {
+        "h": "How long we keep it",
+        "p": [
+          "We keep your messages for as long as we need them to respond and to work with you, and then delete them. We delete your information sooner if you ask."
+        ]
+      },
+      {
+        "h": "Your choices",
+        "p": [
+          "You can ask us to show you, correct or delete the information we hold about you. Email {email} and we will respond within 30 days."
+        ]
+      },
+      {
+        "h": "Cookies and analytics",
+        "p": [
+          "This site does not use advertising cookies. It uses Google Analytics and Ahrefs Web Analytics to measure web traffic, and these may set analytics cookies or collect usage data such as the pages you view. Calendly may set its own cookies when you open its booking page."
+        ]
+      },
+      {
+        "h": "Changes",
+        "p": [
+          "If we change this page, we will update the date at the top."
+        ]
+      },
+      {
+        "h": "Contact",
+        "p": [
+          "Raft Design, Los Angeles, CA U.S.A · {email}"
+        ]
+      }
     ]
   }
 }

@@ -22,7 +22,7 @@
   "hero": {
     "h1": "Launch your brand in a new market before the first sales call.",
     "lead": "Raft helps B2B companies enter the US and other new markets with global branding and digital marketing. We set the positioning, shape the creative, and build the website, social, search, AI discovery and content work that gets you found and trusted.",
-    "button": "Ready to go global?",
+    "button": "Are you considering global expansion?",
     "imageGroup": "Photographs of Tokyo and Los Angeles",
     "images": [
       { "alt": "Black and white view of the Tokyo skyline at dusk, with Tokyo Tower and Mount Fuji" },
@@ -138,7 +138,7 @@
     ]
   },
   "teardown": {
-    "title": "Ready to go global?",
+    "title": "Are you considering global expansion?",
     "text": "Send us your site and the market you're heading to. We send back a short teardown: how it reads to buyers there, what's missing, and what we'd fix first.",
     "bookCall": "Book a call"
   },

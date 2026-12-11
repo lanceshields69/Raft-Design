@@ -85,6 +85,7 @@ html[lang] .gl-hero h1 { white-space: normal; }
 .gl-hero h1 { max-width: 16em; font-size: clamp(38px, 5.2vw, 96px); line-height: 1.02; letter-spacing: -.05em; text-wrap: balance; }
 .gl-hero__lead { max-width: 46rem; margin-block-start: 32px; font-size: clamp(19px, 1.6vw, 28px); line-height: 1.4; letter-spacing: -.02em; }
 .gl-hero__cta { margin-block-start: 40px; }
+.page-global .action { text-wrap: balance; }
 html[lang="ja"] .gl-hero h1, .page-global:lang(ko) .gl-hero h1, .page-global:lang(zh-Hans) .gl-hero h1 { font-size: clamp(30px, 4.2vw, 76px); line-height: var(--gl-lh-head) !important; letter-spacing: var(--gl-ls-head) !important; }
 html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing: 0; }
 

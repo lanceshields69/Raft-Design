@@ -66,3 +66,15 @@ html[lang="ja"] .about__h, html[lang="ja"] .about__p, html[lang="ja"] .about__li
 html[lang="ja"] .about__intro { line-height: 1.7; }
 html[lang="ja"] .about__list li::before { top: .9em; }
 html[lang="ja"] .about__p, html[lang="ja"] .about__list { font-size: clamp(18px, 1.48vw, 28px); line-height: 1.7; }
+
+/* Global expansion banner on the Japanese home page (ja/index.html). Fluid: no fixed width or height on text. */
+.ja-banner { background: #d7e97b; color: #171916; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(48px, 6vw, 96px); }
+.ja-banner__inner { display: flex; flex-direction: column; gap: var(--space-8); }
+.ja-banner__eyebrow { margin: 0; font-size: var(--fs-label); line-height: 1.33; font-weight: 500; }
+.ja-banner__body { display: flex; flex-direction: column; gap: var(--space-8); }
+.ja-banner__h { margin: 0; font-size: clamp(30px, 5.5vw, 80px); line-height: 1.25; font-weight: 500; text-wrap: balance; }
+.ja-banner__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); border-top: 1px solid rgba(23, 25, 22, .3); padding-top: var(--space-6); }
+.ja-banner__lead { margin: 0; flex: 1 1 320px; max-width: 40em; font-size: var(--fs-body-lg); line-height: 1.6; }
+.ja-banner__cta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--fs-lead); line-height: 1.375; font-weight: 500; color: inherit; text-decoration: none; }
+.ja-banner__cta svg { flex: none; }
+.ja-banner__cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

@@ -60,25 +60,6 @@
 /* ja.css pins the About-style hero headline to one line on mobile; this page has a long headline. */
 html[lang] .gl-hero h1 { white-space: normal; }
 
-/* 2. Language picker -------------------------------------------------------- */
-.lang-pick { position: relative; margin-inline-start: 8px; }
-.lang-pick__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
-.lang-pick__btn:hover { border-color: currentColor; }
-.lang-pick__btn:focus-visible, .lang-pick__menu a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.lang-pick__chev { width: 7px; height: 7px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
-.lang-pick__btn[aria-expanded="true"] .lang-pick__chev { transform: rotate(-135deg) translateY(-2px); }
-.lang-pick__menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 70; min-width: 168px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--color-night, #111210); color: var(--color-night-ink, #f4f3ed); box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
-.lang-pick__menu[hidden] { display: none; }
-.lang-pick__menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 16px; line-height: 1.2; }
-.lang-pick__menu a:hover { background: rgba(244, 243, 237, .12); }
-.lang-pick__menu a[aria-current="true"] { font-weight: 600; }
-.lang-pick__menu a[aria-current="true"]::after { content: ""; width: 6px; height: 6px; margin-inline-start: 10px; border-radius: 50%; background: currentColor; }
-.lang-pick--inline { margin: var(--space-8) 0 0; }
-.lang-pick--inline .lang-pick__menu { position: static; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 0; background: none; color: inherit; box-shadow: none; }
-.lang-pick--inline .lang-pick__menu a { min-height: 48px; padding: 0 20px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; }
-@media (max-width: 49.99rem) { .header__end .lang-pick { display: none; } }
-@media (prefers-reduced-motion: reduce) { .lang-pick__chev { transition: none; } }
-
 /* 3. Hero ------------------------------------------------------------------- */
 .gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 40px 56px; }
 @media (min-width: 50rem) { .gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 96px 72px; } }

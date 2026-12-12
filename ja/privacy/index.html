@@ -85,7 +85,7 @@
   <link rel="stylesheet" href="/css/about.css">
   <link rel="stylesheet" href="/css/ja.css?v=1">
   <link rel="stylesheet" href="/css/jcta.css">
-  <link rel="stylesheet" href="/css/global.css?v=7">
+  <link rel="stylesheet" href="/css/global.css?v=8">
 </head>
 <body class="page-work page-offerings page-global" id="top">
 <div class="site-header" data-site-header>
@@ -97,10 +97,7 @@
       <a class="nav-link" href="/ja/about/">Raftについて</a>
     </nav>
     <div class="header__end"><a class="nav-link nav-cta" href="/ja/contact/">お問い合わせ</a>
-      <div class="lang-pick" data-lang-pick>
-        <button class="lang-pick__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu-d" aria-label="言語を選ぶ"><span lang="ja">日本語</span><span class="lang-pick__chev" aria-hidden="true"></span></button>
-        <ul class="lang-pick__menu" id="lang-menu-d" hidden><li><a lang="en" hreflang="en" href="/global/">English</a></li><li><a lang="ja" hreflang="ja" href="/ja/global/" aria-current="true">日本語</a></li></ul>
-      </div></div>
+<div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/global/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
   </header>
   <nav class="nav-mobile" id="mobile-nav" aria-label="モバイルナビゲーション" hidden>
@@ -108,7 +105,7 @@
       <a class="nav-link" href="/ja/services/">サービス</a>
       <a class="nav-link" href="/ja/about/">Raftについて</a>
     <a class="nav-link" href="/ja/contact/">お問い合わせ</a>
-    <div class="lang-pick lang-pick--inline" role="group" aria-label="言語"><ul class="lang-pick__menu"><li><a lang="en" hreflang="en" href="/global/">English</a></li><li><a lang="ja" hreflang="ja" href="/ja/global/" aria-current="true">日本語</a></li></ul></div>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/global/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div>
   </nav>
 </div>
 <main>
@@ -161,6 +158,5 @@
   </div>
 </footer>
 <script src="/js/home.js" defer></script>
-<script src="/js/lang-picker.js" defer></script>
 </body>
 </html>

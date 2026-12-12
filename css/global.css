@@ -112,7 +112,7 @@ html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing:
 .gl-sec > .gl-split .gl-body > .gl-statement:first-child { margin-block-start: 0; }
 .gl-link { margin-block-start: 24px; display: inline-flex; }
 .gl-person__bio { margin: 12px 0 0; max-inline-size: 38em; font-size: var(--gl-fs-body, 1rem); line-height: 1.6; }
-.gl-callout { background: #e8e5dc; }
+.gl-callout { background: #9bcdef; }
 html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement, .page-global:lang(ko) .gl-lead, .page-global:lang(ko) .gl-statement, .page-global:lang(zh-Hans) .gl-lead, .page-global:lang(zh-Hans) .gl-statement { line-height: var(--gl-lh-head); letter-spacing: 0; }
 html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement { font-size: clamp(20px, 2vw, 32px); }
 

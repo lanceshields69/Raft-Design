@@ -35,6 +35,8 @@ body.page-offerings { --bg: #fff; }
 .of-service { display: grid; gap: 40px; padding-block: 48px 72px; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 110px; }
 @media (min-width: 50rem) { .of-service { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: 114px; padding-block: 56px 112px; align-items: start; } .of-service__slides { margin-top: 0; } .of-service h3 { padding-top: 0; margin-top: -.12em; } }
 .of-service__lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 70px; }
+/* CTA under the Globalization lists */
+.of-service__cta { margin-top: 40px; }
 @media (min-width: 36rem) { .of-service__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; } }
 .of-service__rel .of-sub { margin-top: 0; }
 /* work slideshow */

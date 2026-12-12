@@ -148,7 +148,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=5']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=6']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
@@ -296,7 +296,7 @@ ${L.problem.bullets.map((b) => `          <li>${e(b)}</li>`).join('\n')}
     </div>
   </section>`;
 
-  const ai = `  <section class="of-section gl-sec" id="ai" data-bg="#e8e5dc" data-fg="#171916">
+  const ai = `  <section class="of-section gl-sec" id="ai" data-bg="#ffffff" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(2, L.ai.title)}
       <div class="gl-body">

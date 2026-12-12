@@ -148,7 +148,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=2']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=3']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
@@ -312,11 +312,11 @@ ${L.ai.paragraphs.map((p) => `        <p class="gl-p">${e(p)}</p>`).join('\n')}
     </div>
     <div class="gl-diagram">
       <ol class="gl-stages" aria-label="${a(L.how.stagesLabel)}">
-${L.how.stages.map((s, i) => `        <li class="gl-stage"><span class="gl-stage__n" aria-hidden="true">${i + 1}</span><h3 class="gl-stage__t">${e(s.title)}</h3><p class="gl-stage__p">${e(s.text)}</p></li>`).join('\n')}
+${L.how.stages.map((s, i) => `        <li class="gl-stage"><div class="gl-stage__top"><span class="gl-stage__n" aria-hidden="true">${i + 1}</span><img class="gl-icon" src="${a(f.diagramIcons.stages[i])}" alt="" width="32" height="32" loading="lazy"></div><h3 class="gl-stage__t">${e(s.title)}</h3><p class="gl-stage__p">${e(s.text)}</p></li>`).join('\n')}
       </ol>
       <span class="gl-trunk" aria-hidden="true"></span>
       <ul class="gl-channels" aria-label="${a(L.how.channelsLabel)}">
-${L.how.channels.map((ch) => `        <li class="gl-channel"><span>${e(ch)}</span></li>`).join('\n')}
+${L.how.channels.map((ch, i) => `        <li class="gl-channel"><img class="gl-icon" src="${a(f.diagramIcons.channels[i])}" alt="" width="32" height="32" loading="lazy"><span>${e(ch)}</span></li>`).join('\n')}
       </ul>
     </div>
     <p class="gl-caption">${e(L.how.caption)}</p>

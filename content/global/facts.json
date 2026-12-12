@@ -182,5 +182,19 @@
     "web",
     "seo_ai",
     "undecided"
-  ]
+  ],
+  "diagramIcons": {
+    "stages": [
+      "/images/market-brief.svg",
+      "/images/pilot.svg",
+      "/images/ongoing.svg"
+    ],
+    "channels": [
+      "/images/brand.svg",
+      "/images/site.svg",
+      "/images/social.svg",
+      "/images/ai.svg",
+      "/images/content.svg"
+    ]
+  }
 }

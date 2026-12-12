@@ -148,7 +148,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=6']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=7']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');

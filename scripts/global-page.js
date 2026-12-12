@@ -93,19 +93,15 @@ function ctx(facts, langs, code) {
 const url = (c, p) => c.site + p;
 const link = (c, key) => c.facts.links[key][c.navLang];
 
-function pickerHtml(c, id, inline) {
-  const cur = c.reg;
-  const items = c.facts.languages.map((l) => {
-    const here = l.code === c.code;
-    return `<li><a lang="${attr(l.htmlLang)}" hreflang="${attr(l.hreflang)}" href="${attr(l.path)}"${here ? ' aria-current="true"' : ''}>${esc(l.native)}</a></li>`;
+// Same language switch as every other page (css/home.css .lang-switch): one button per language.
+function switchHtml(c) {
+  const btns = c.facts.languages.map((l) => {
+    const glyph = `<span><i>${esc(l.glyph)}</i></span>`;
+    return l.code === c.code
+      ? `<span class="lang-switch__btn is-active" lang="${attr(l.htmlLang)}" aria-current="true">${glyph}</span>`
+      : `<a class="lang-switch__btn" lang="${attr(l.htmlLang)}" hreflang="${attr(l.hreflang)}" href="${attr(l.path)}" aria-label="${attr(l.native)}">${glyph}</a>`;
   }).join('');
-  if (inline) {
-    return `<div class="lang-pick lang-pick--inline" role="group" aria-label="${attr(c.picker.label)}"><ul class="lang-pick__menu">${items}</ul></div>`;
-  }
-  return `<div class="lang-pick" data-lang-pick>
-        <button class="lang-pick__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="${id}" aria-label="${attr(c.picker.button)}"><span lang="${attr(cur.htmlLang)}">${esc(cur.native)}</span><span class="lang-pick__chev" aria-hidden="true"></span></button>
-        <ul class="lang-pick__menu" id="${id}" hidden>${items}</ul>
-      </div>`;
+  return `<div class="lang-switch" role="group" aria-label="${attr(c.picker.label)}">${btns}</div>`;
 }
 
 function headerHtml(c, current) {
@@ -119,13 +115,13 @@ function headerHtml(c, current) {
       ${nav}
     </nav>
     <div class="header__end"><a class="nav-link nav-cta" href="${attr(link(c, 'contact'))}">${esc(ch.nav.contact)}</a>
-      ${pickerHtml(c, 'lang-menu-d', false)}</div>
+${switchHtml(c)}</div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="${attr(ch.openMenu)}" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
   </header>
   <nav class="nav-mobile" id="mobile-nav" aria-label="${attr(ch.mobileNavLabel)}" hidden>
     ${nav}
     <a class="nav-link" href="${attr(link(c, 'contact'))}">${esc(ch.nav.contact)}</a>
-    ${pickerHtml(c, 'lang-menu-m', true)}
+    ${switchHtml(c)}
   </nav>
 </div>`;
 }
@@ -148,7 +144,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=2']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=8']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
@@ -296,7 +292,7 @@ ${L.problem.bullets.map((b) => `          <li>${e(b)}</li>`).join('\n')}
     </div>
   </section>`;
 
-  const ai = `  <section class="of-section gl-sec gl-callout" id="ai" data-bg="#9bcdef" data-fg="#171916">
+  const ai = `  <section class="of-section gl-sec" id="ai" data-bg="#ffffff" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(2, L.ai.title)}
       <div class="gl-body">
@@ -306,17 +302,17 @@ ${L.ai.paragraphs.map((p) => `        <p class="gl-p">${e(p)}</p>`).join('\n')}
     </div>
   </section>`;
 
-  const how = `  <section class="of-section gl-sec" id="how" data-bg="#ffffff" data-fg="#171916">
+  const how = `  <section class="of-section gl-sec" id="how" data-bg="#9bcdef" data-fg="#171916">
     <div class="of-split gl-split gl-split--head">
       ${sectionHead(3, L.how.title)}
     </div>
     <div class="gl-diagram">
       <ol class="gl-stages" aria-label="${a(L.how.stagesLabel)}">
-${L.how.stages.map((s, i) => `        <li class="gl-stage"><span class="gl-stage__n" aria-hidden="true">${i + 1}</span><h3 class="gl-stage__t">${e(s.title)}</h3><p class="gl-stage__p">${e(s.text)}</p></li>`).join('\n')}
+${L.how.stages.map((s, i) => `        <li class="gl-stage"><div class="gl-stage__top"><span class="gl-stage__n" aria-hidden="true">${i + 1}</span><img class="gl-icon" src="${a(f.diagramIcons.stages[i])}" alt="" width="32" height="32" loading="lazy"></div><h3 class="gl-stage__t">${e(s.title)}</h3><p class="gl-stage__p">${e(s.text)}</p></li>`).join('\n')}
       </ol>
       <span class="gl-trunk" aria-hidden="true"></span>
       <ul class="gl-channels" aria-label="${a(L.how.channelsLabel)}">
-${L.how.channels.map((ch) => `        <li class="gl-channel"><span>${e(ch)}</span></li>`).join('\n')}
+${L.how.channels.map((ch, i) => `        <li class="gl-channel"><img class="gl-icon" src="${a(f.diagramIcons.channels[i])}" alt="" width="32" height="32" loading="lazy"><span>${e(ch)}</span></li>`).join('\n')}
       </ul>
     </div>
     <p class="gl-caption">${e(L.how.caption)}</p>
@@ -472,7 +468,6 @@ ${[hero, problem, ai, how, get, about, proof, team, ways, teardown, faq].join('\
 ${footerHtml(c, reg.privacyPath)}
 <script src="/js/home.js" defer></script>
 <script src="/js/service-slides.js" defer></script>
-<script src="/js/lang-picker.js" defer></script>
 <script src="/js/global-hero.js" defer></script>
 <script src="/js/global-form.js" defer></script>
 </body>
@@ -518,7 +513,6 @@ ${sections}
 </main>
 ${footerHtml(c, reg.privacyPath)}
 <script src="/js/home.js" defer></script>
-<script src="/js/lang-picker.js" defer></script>
 </body>
 </html>
 `;

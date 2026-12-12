@@ -218,7 +218,7 @@
   <link rel="stylesheet" href="/css/about.css">
   <link rel="stylesheet" href="/css/ja.css?v=1">
   <link rel="stylesheet" href="/css/jcta.css">
-  <link rel="stylesheet" href="/css/global.css?v=2">
+  <link rel="stylesheet" href="/css/global.css?v=8">
 </head>
 <body class="page-work page-offerings page-global" id="top">
 <div class="site-header" data-site-header>
@@ -230,10 +230,7 @@
       <a class="nav-link" href="/ja/about/">Raftについて</a>
     </nav>
     <div class="header__end"><a class="nav-link nav-cta" href="/ja/contact/">お問い合わせ</a>
-      <div class="lang-pick" data-lang-pick>
-        <button class="lang-pick__btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="lang-menu-d" aria-label="言語を選ぶ"><span lang="ja">日本語</span><span class="lang-pick__chev" aria-hidden="true"></span></button>
-        <ul class="lang-pick__menu" id="lang-menu-d" hidden><li><a lang="en" hreflang="en" href="/global/">English</a></li><li><a lang="ja" hreflang="ja" href="/ja/global/" aria-current="true">日本語</a></li></ul>
-      </div></div>
+<div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/global/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
   </header>
   <nav class="nav-mobile" id="mobile-nav" aria-label="モバイルナビゲーション" hidden>
@@ -241,7 +238,7 @@
       <a class="nav-link" href="/ja/services/">サービス</a>
       <a class="nav-link" href="/ja/about/">Raftについて</a>
     <a class="nav-link" href="/ja/contact/">お問い合わせ</a>
-    <div class="lang-pick lang-pick--inline" role="group" aria-label="言語"><ul class="lang-pick__menu"><li><a lang="en" hreflang="en" href="/global/">English</a></li><li><a lang="ja" hreflang="ja" href="/ja/global/" aria-current="true">日本語</a></li></ul></div>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/global/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div>
   </nav>
 </div>
 <main>
@@ -282,7 +279,7 @@
     </div>
   </section>
 
-  <section class="of-section gl-sec gl-callout" id="ai" data-bg="#9bcdef" data-fg="#171916">
+  <section class="of-section gl-sec" id="ai" data-bg="#ffffff" data-fg="#171916">
     <div class="of-split gl-split">
       <div class="gl-head"><p class="of-label"><span aria-hidden="true">02 /</span></p><h2 class="of-h2-sm gl-h2">いま、AIが重要な理由</h2></div>
       <div class="gl-body">
@@ -294,23 +291,23 @@
     </div>
   </section>
 
-  <section class="of-section gl-sec" id="how" data-bg="#ffffff" data-fg="#171916">
+  <section class="of-section gl-sec" id="how" data-bg="#9bcdef" data-fg="#171916">
     <div class="of-split gl-split gl-split--head">
       <div class="gl-head"><p class="of-label"><span aria-hidden="true">03 /</span></p><h2 class="of-h2-sm gl-h2">進め方</h2></div>
     </div>
     <div class="gl-diagram">
       <ol class="gl-stages" aria-label="3つの段階">
-        <li class="gl-stage"><span class="gl-stage__n" aria-hidden="true">1</span><h3 class="gl-stage__t">市場ブリーフ</h3><p class="gl-stage__p">進出先の買い手が、貴社のような企業をどう探し、どう比べ、どう選ぶかを調べます。そのうえで、その市場での打ち出し方を決めます。</p></li>
-        <li class="gl-stage"><span class="gl-stage__n" aria-hidden="true">2</span><h3 class="gl-stage__t">パイロット市場</h3><p class="gl-stage__p">一つの市場、一つの言語で、サイトを一つ立ち上げ、最初のコンテンツとSNS投稿も同時に出します。次に広げる前に、必ず成果を測ります。</p></li>
-        <li class="gl-stage"><span class="gl-stage__n" aria-hidden="true">3</span><h3 class="gl-stage__t">継続的なグローバルマーケティング</h3><p class="gl-stage__p">毎月、進出先の言語で記事、事例、SNS投稿、製品コンテンツを制作し、検索とAIでの見つけられ方を保ちます。そのうえで、次の市場を加えます。</p></li>
+        <li class="gl-stage"><div class="gl-stage__top"><span class="gl-stage__n" aria-hidden="true">1</span><img class="gl-icon" src="/images/market-brief.svg" alt="" width="32" height="32" loading="lazy"></div><h3 class="gl-stage__t">市場ブリーフ</h3><p class="gl-stage__p">進出先の買い手が、貴社のような企業をどう探し、どう比べ、どう選ぶかを調べます。そのうえで、その市場での打ち出し方を決めます。</p></li>
+        <li class="gl-stage"><div class="gl-stage__top"><span class="gl-stage__n" aria-hidden="true">2</span><img class="gl-icon" src="/images/pilot.svg" alt="" width="32" height="32" loading="lazy"></div><h3 class="gl-stage__t">パイロット市場</h3><p class="gl-stage__p">一つの市場、一つの言語で、サイトを一つ立ち上げ、最初のコンテンツとSNS投稿も同時に出します。次に広げる前に、必ず成果を測ります。</p></li>
+        <li class="gl-stage"><div class="gl-stage__top"><span class="gl-stage__n" aria-hidden="true">3</span><img class="gl-icon" src="/images/ongoing.svg" alt="" width="32" height="32" loading="lazy"></div><h3 class="gl-stage__t">継続的なグローバルマーケティング</h3><p class="gl-stage__p">毎月、進出先の言語で記事、事例、SNS投稿、製品コンテンツを制作し、検索とAIでの見つけられ方を保ちます。そのうえで、次の市場を加えます。</p></li>
       </ol>
       <span class="gl-trunk" aria-hidden="true"></span>
       <ul class="gl-channels" aria-label="5つのチャネル">
-        <li class="gl-channel"><span>ブランド</span></li>
-        <li class="gl-channel"><span>サイト</span></li>
-        <li class="gl-channel"><span>SNS</span></li>
-        <li class="gl-channel"><span>検索とAI</span></li>
-        <li class="gl-channel"><span>コンテンツ</span></li>
+        <li class="gl-channel"><img class="gl-icon" src="/images/brand.svg" alt="" width="32" height="32" loading="lazy"><span>ブランド</span></li>
+        <li class="gl-channel"><img class="gl-icon" src="/images/site.svg" alt="" width="32" height="32" loading="lazy"><span>サイト</span></li>
+        <li class="gl-channel"><img class="gl-icon" src="/images/social.svg" alt="" width="32" height="32" loading="lazy"><span>SNS</span></li>
+        <li class="gl-channel"><img class="gl-icon" src="/images/ai.svg" alt="" width="32" height="32" loading="lazy"><span>検索とAI</span></li>
+        <li class="gl-channel"><img class="gl-icon" src="/images/content.svg" alt="" width="32" height="32" loading="lazy"><span>コンテンツ</span></li>
       </ul>
     </div>
     <p class="gl-caption">市場ブリーフで、ポジショニングと方向性を一度決めます。パイロットと毎月の運用は、5つのチャネルすべてで、進出先の言語で行います。</p>
@@ -546,7 +543,6 @@
 </footer>
 <script src="/js/home.js" defer></script>
 <script src="/js/service-slides.js" defer></script>
-<script src="/js/lang-picker.js" defer></script>
 <script src="/js/global-hero.js" defer></script>
 <script src="/js/global-form.js" defer></script>
 </body>

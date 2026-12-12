@@ -60,25 +60,6 @@
 /* ja.css pins the About-style hero headline to one line on mobile; this page has a long headline. */
 html[lang] .gl-hero h1 { white-space: normal; }
 
-/* 2. Language picker -------------------------------------------------------- */
-.lang-pick { position: relative; margin-inline-start: 8px; }
-.lang-pick__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
-.lang-pick__btn:hover { border-color: currentColor; }
-.lang-pick__btn:focus-visible, .lang-pick__menu a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.lang-pick__chev { width: 7px; height: 7px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
-.lang-pick__btn[aria-expanded="true"] .lang-pick__chev { transform: rotate(-135deg) translateY(-2px); }
-.lang-pick__menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 70; min-width: 168px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: var(--color-night, #111210); color: var(--color-night-ink, #f4f3ed); box-shadow: 0 12px 32px rgba(0, 0, 0, .25); }
-.lang-pick__menu[hidden] { display: none; }
-.lang-pick__menu a { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 16px; line-height: 1.2; }
-.lang-pick__menu a:hover { background: rgba(244, 243, 237, .12); }
-.lang-pick__menu a[aria-current="true"] { font-weight: 600; }
-.lang-pick__menu a[aria-current="true"]::after { content: ""; width: 6px; height: 6px; margin-inline-start: 10px; border-radius: 50%; background: currentColor; }
-.lang-pick--inline { margin: var(--space-8) 0 0; }
-.lang-pick--inline .lang-pick__menu { position: static; display: flex; flex-wrap: wrap; gap: 10px; min-width: 0; padding: 0; background: none; color: inherit; box-shadow: none; }
-.lang-pick--inline .lang-pick__menu a { min-height: 48px; padding: 0 20px; border: 1px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 999px; }
-@media (max-width: 49.99rem) { .header__end .lang-pick { display: none; } }
-@media (prefers-reduced-motion: reduce) { .lang-pick__chev { transition: none; } }
-
 /* 3. Hero ------------------------------------------------------------------- */
 .gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 40px 56px; }
 @media (min-width: 50rem) { .gl-hero__grid { grid-template-columns: minmax(0, 1fr); padding-block: 96px 72px; } }
@@ -112,7 +93,6 @@ html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing:
 .gl-sec > .gl-split .gl-body > .gl-statement:first-child { margin-block-start: 0; }
 .gl-link { margin-block-start: 24px; display: inline-flex; }
 .gl-person__bio { margin: 12px 0 0; max-inline-size: 38em; font-size: var(--gl-fs-body, 1rem); line-height: 1.6; }
-.gl-callout { background: #9bcdef; }
 html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement, .page-global:lang(ko) .gl-lead, .page-global:lang(ko) .gl-statement, .page-global:lang(zh-Hans) .gl-lead, .page-global:lang(zh-Hans) .gl-statement { line-height: var(--gl-lh-head); letter-spacing: 0; }
 html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement { font-size: clamp(20px, 2vw, 32px); }
 
@@ -127,14 +107,16 @@ html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement { font-size: clamp(20px,
 /* 5. Diagram: three stages, five channels ------------------------------------ */
 .gl-diagram { --g: 16px; margin-block-start: 48px; }
 .gl-stages { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--g); }
-.gl-stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; }
+.gl-stage { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 24px; border: 1px solid var(--rule); border-radius: 12px; background: rgb(255 255 255 / .15); }
+.gl-stage__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .gl-stage__n { font-size: 12px; line-height: 1.33; }
+.gl-icon { display: block; flex: none; inline-size: 32px; block-size: 32px; }
 .gl-stage__t { font-size: 24px; font-weight: 400; line-height: var(--gl-lh-head); letter-spacing: var(--gl-ls-head); hyphens: auto; }
 .gl-stage__p { font-size: 16px; line-height: var(--gl-lh-body); }
 .gl-trunk { display: block; block-size: 28px; inline-size: 1px; margin-inline-start: calc(10% - .4 * var(--g)); background: var(--rule); }
 .gl-channels { position: relative; margin: 0; padding: 28px 0 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--g); }
 .gl-channels::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: calc(10% - .4 * var(--g)); border-block-start: 1px solid var(--rule); }
-.gl-channel { position: relative; display: grid; place-items: center; min-width: 0; min-block-size: 72px; padding: 16px 12px; border: 1px solid var(--rule); border-radius: 12px; text-align: center; font-size: 18px; line-height: var(--gl-lh-head); text-wrap: balance; hyphens: auto; }
+.gl-channel { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-width: 0; min-block-size: 72px; padding: 16px 12px; border: 1px solid var(--rule); border-radius: 12px; background: rgb(255 255 255 / .15); text-align: center; font-size: 18px; line-height: var(--gl-lh-head); text-wrap: balance; hyphens: auto; }
 .gl-channel::before { content: ""; position: absolute; inset-block-start: -29px; inset-inline-start: 50%; block-size: 28px; border-inline-start: 1px solid var(--rule); }
 .gl-caption { max-width: 46rem; margin-block-start: 32px; font-size: 18px; line-height: var(--gl-lh-body); }
 
@@ -148,7 +130,7 @@ html[lang="ja"] .gl-lead, html[lang="ja"] .gl-statement { font-size: clamp(20px,
   .gl-stages { grid-template-columns: minmax(0, 1fr); }
   .gl-trunk { display: none; }
   .gl-channels { grid-template-columns: minmax(0, 1fr); margin-block-start: 16px; }
-  .gl-channel { text-align: start; place-items: center start; min-block-size: 56px; }
+  .gl-channel { flex-direction: row; justify-content: flex-start; gap: 14px; text-align: start; min-block-size: 56px; }
 }
 
 /* 6. Trident case study ----------------------------------------------------- */

@@ -249,20 +249,20 @@
     "title": "Questions",
     "items": [
       {
-        "q": "How do we enter a new market when we have no local office or sales team?",
-        "a": "Treat your website as your first office. It has to introduce the company, answer questions in the buyer's language, and be found by search engines and AI assistants. Trident built its site this way for six markets with no local staff."
+        "q": "How do we enter a new market when no one there knows us?",
+        "a": "Treat your website as your first office. It has to introduce the company clearly, because no one there knows it yet. Build awareness with plain descriptions of what you do, third-party proof such as trade press, certifications and awards, and a presence on the platforms local buyers use. Trident built its site this way for six markets with no local staff."
       },
       {
         "q": "Is translating our website enough?",
-        "a": "No. Translation moves words. The meaning has to be rebuilt for each market. We define the brand first, because a clear position survives translation and a vague one doesn't."
+        "a": "No. Translation moves words, but buyers judge meaning, tone and proof. Word-for-word translation reads stiffly, and unreviewed machine translation makes mistakes that cost trust. Translated pages also drift from the English site as it changes, so buyers see different information. We define the brand first, because a clear position survives translation and a vague one doesn't. Native reviewers check every page buyers will judge you by."
       },
       {
-        "q": "How do AI assistants like ChatGPT and Claude find and describe our company?",
-        "a": "They read your site. If your product pages, FAQs and articles are clearly structured and written in the buyer's language, an assistant can understand and cite them. No one can promise a place in an AI answer, but you can make your site easy for an assistant to read and cite."
+        "q": "How do search engines and AI assistants find and describe our company?",
+        "a": "Search engines rank pages for the terms local buyers actually use, so we research those terms in each language before translating. AI assistants answer in the buyer's language and cite sources they can read. If your product pages, FAQs and articles are clearly structured and written in that language, an assistant can understand and cite them. No one can promise a place in an AI answer, but you can make your site easy to find and easy to cite."
       },
       {
-        "q": "Will our website work for buyers on their phones, in their own language?",
-        "a": "It has to be tested there. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98. A site that scores well in English on desktop can still fail on a Japanese phone."
+        "q": "What technical problems do global websites usually have?",
+        "a": "Most problems come from a few early choices. Language versions that aren't linked to each other can show buyers the wrong page. Automatic redirects based on location can keep buyers from the page they want. Pages can share one address or repeat the same content, which makes them compete with each other. Code errors, such as missing or conflicting language tags, are easy to miss. Some pages also load slowly or display poorly in certain languages. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98."
       },
       {
         "q": "How many languages should we start with?",
@@ -270,11 +270,11 @@
       },
       {
         "q": "Do we need a different brand for each country?",
-        "a": "No. Define one brand that is simple enough to work across countries and industries, then adapt the messaging and content for each market. For LegalOn we built one identity across seven products and two markets."
+        "a": "No. Define one brand that is simple enough to work across countries and industries, then adapt the messaging, content and visual presentation for each market. Colors, photography and style carry different meanings across cultures. A color that signals trust in one country can read as caution in another. Test the visual identity with people in each target market before launch. For LegalOn we built one identity across seven products and several markets."
       },
       {
         "q": "How do we keep every country's site consistent as we add markets?",
-        "a": "Start from one pilot market, then reuse what worked: the brand definition, the page structure and the content model. New languages and markets join without a rebuild."
+        "a": "Start from one pilot market, then reuse what worked: the brand definition, the page structure and the content model. New languages and markets join without a rebuild. Keep a shared glossary, so terms stay the same across languages, and flag English changes for update in every translated version."
       },
       {
         "q": "What does it cost?",

@@ -261,8 +261,8 @@
         "a": "Search engines rank pages for the terms local buyers actually use, so we research those terms in each language before translating. AI assistants answer in the buyer's language and cite sources they can read. If your product pages, FAQs and articles are clearly structured and written in that language, an assistant can understand and cite them. No one can promise a place in an AI answer, but you can make your site easy to find and easy to cite."
       },
       {
-        "q": "What technical problems do global websites usually have?",
-        "a": "Most problems come from a few early choices. Language versions that aren't linked to each other can show buyers the wrong page. Automatic redirects based on location can keep buyers from the page they want. Pages can share one address or repeat the same content, which makes them compete with each other. Code errors, such as missing or conflicting language tags, are easy to miss. Some pages also load slowly or display poorly in certain languages. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98."
+        "q": "Will our website work for buyers on their phones, in their own language?",
+        "a": "It has to be tested in real conditions. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98. A site that scores well on desktop in English can still break on a Japanese phone."
       },
       {
         "q": "How many languages should we start with?",
@@ -287,6 +287,10 @@
       {
         "q": "Do you replace our current web team, agency or platform?",
         "a": "No. We work alongside them and hand over everything we make. Platform and CMS work can stay with your current vendor. They know your business, and we know globalization, so the two fit together."
+      },
+      {
+        "q": "What technical problems do global websites usually have?",
+        "a": "Most problems come from a few early choices. Language versions that aren't linked to each other can show buyers the wrong page. Automatic redirects based on location can keep buyers from the page they want. Pages can share one address or repeat the same content, which makes them compete with each other. Code errors, such as missing or conflicting language tags, are easy to miss. Some pages also load slowly or display poorly in certain languages. Trident's Japanese and Chinese mobile pages scored in the low 70s on PageSpeed until we stopped downloading web fonts. They now score 98."
       }
     ]
   },

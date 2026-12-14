@@ -1,12 +1,12 @@
 # Raft Design
 
-Last updated: 2026-12-11
+Last updated: 2026-12-13
 
-Raft Design is an AI-native brand and product design studio based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
+Raft is a design-led studio for growing businesses. We plan, design and market your brand, website and app, so customers find you and choose you. Based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
 ## At a glance
 
-- Type: AI-native brand and product design studio
+- Type: design-led studio for growing businesses
 - Location: Los Angeles, CA 90068 (Hollywood)
 - Founder: Lance Shields, Founder and Head of Design
 - Experience: 25+ years, including design leadership at Adobe and Walmart and a decade leading a design team in Tokyo

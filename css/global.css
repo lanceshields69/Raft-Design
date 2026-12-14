@@ -68,6 +68,7 @@ html[lang] .gl-hero h1 { white-space: normal; }
 .gl-hero__cta { margin-block-start: 40px; }
 .page-global .action { text-wrap: balance; }
 html[lang="ja"] .gl-hero h1, .page-global:lang(ko) .gl-hero h1, .page-global:lang(zh-Hans) .gl-hero h1 { font-size: clamp(30px, 4.2vw, 76px); line-height: var(--gl-lh-head) !important; letter-spacing: var(--gl-ls-head) !important; }
+html[lang="ja"] .st-hero__lead.gl-hero__lead { font-size: clamp(21px, 2.1vw, 32px); }
 html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing: 0; }
 
 .gl-photo { position: relative; }

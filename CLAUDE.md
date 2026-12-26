@@ -12,7 +12,7 @@ After a deploy that changes page content, remind Lance to run `node scripts/inde
 
 ## Global brand launch page (any number of languages)
 
-`/global/` and `/ja/global/` (plus `/privacy/` and `/ja/privacy/`) are rendered in full by `node build-pages.js`, using the template in `scripts/global-page.js`. This is a different model from the two pages above: there are no hand-authored HTML files with markers.
+`/services/globalization/` and `/ja/services/globalization/` (plus `/privacy/` and `/ja/privacy/`) are rendered in full by `node build-pages.js`, using the template in `scripts/global-page.js`. This is a different model from the two pages above: there are no hand-authored HTML files with markers.
 
 - Content: `content/global/facts.json` (numbers, URLs, images, the language registry) plus one `content/global/<lang>.json` per language. Every visible string, alt text, form message, JS message, aria-label and structured-data field lives in the language file. The list of languages comes from those files.
 - The build fails on a missing or extra key, an empty string, a dash character (em or en dash), or a `[bracket]` placeholder that is not on the allowed list in `scripts/global-page.js`. `node build-pages.js --release` fails on any placeholder at all: run it before merging.

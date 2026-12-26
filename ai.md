@@ -91,7 +91,7 @@ Proof on the page: LegalOn, one identity across seven products and two markets, 
 
 Pricing is not published. The page names four things that set the price: the number of languages, the channels covered (brand, site, social, search and AI, content), the depth of market research, and the amount of content produced. No turnaround time for the teardown is stated.
 
-Link: https://raftdesign.studio/global/ (Japanese: https://raftdesign.studio/ja/global/)
+Link: https://raftdesign.studio/services/globalization/ (Japanese: https://raftdesign.studio/ja/services/globalization/)
 
 ### Studio services
 

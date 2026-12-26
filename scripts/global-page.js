@@ -1,5 +1,5 @@
 /*
- * Global brand launch page (/global/, /ja/global/, and any language added later)
+ * Global brand launch page (/services/globalization/, /ja/services/globalization/, and any language added later)
  * plus the privacy pages (/privacy/, /ja/privacy/).
  *
  * Called from build-pages.js. Everything on these pages is rendered in full from:
@@ -107,7 +107,7 @@ function switchHtml(c) {
 function headerHtml(c, current) {
   const ch = c.chrome;
   const links = [['projects', 'projects'], ['services', 'services'], ['about', 'about']];
-  const nav = links.map(([k, key]) => `<a class="nav-link" href="${attr(link(c, key))}">${esc(ch.nav[k])}</a>`).join('\n      ');
+  const nav = links.map(([k, key]) => `<a class="nav-link" href="${attr(link(c, key))}"${k === current ? ' aria-current="page"' : ''}>${esc(ch.nav[k])}</a>`).join('\n      ');
   return `<div class="site-header" data-site-header>
   <header class="header">
     <a class="logo" href="${attr(link(c, 'home'))}" aria-label="${attr(ch.logoLabel)}">RAFT</a>
@@ -144,7 +144,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=10']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=11']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
@@ -259,18 +259,17 @@ function renderGlobal(c) {
   const tridentHref = f.links.trident[c.code] || f.links.trident[c.navLang];
   const legalonHref = f.links.legalon[c.code] || f.links.legalon[c.navLang];
 
-  const hero = `  <section class="st-hero gl-hero" id="hero" data-bg="#ffffff" data-fg="#171916">
+  const hero = `  <section class="st-hero gl-hero" id="hero" data-bg="#fcefec" data-fg="#171916">
     <div class="header-spacer" aria-hidden="true"></div>
     <div class="st-hero__grid gl-hero__grid">
       <div>
-        <h1>${e(L.hero.h1)}</h1>
+        <h1><span class="gl-tag">${e(L.hero.tag)}</span> <span class="gl-hero__title">${e(L.hero.h1)}</span></h1>
         <p class="st-hero__lead gl-hero__lead">${e(L.hero.lead)}</p>
-        <a class="action gl-hero__cta" href="#goglobal">${e(L.hero.button)} <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>
 
-  <section class="st-photo gl-photo" data-nav-blend data-bg="#ffffff" data-fg="#171916">
+  <section class="st-photo gl-photo" data-nav-blend data-bg="#fcefec" data-fg="#171916">
     <div class="st-slides gl-fade" role="group" aria-label="${a(L.hero.imageGroup)}" data-gl-fade data-interval="${f.hero.intervalMs}">
 ${f.hero.images.map((im, i) => `      <img${i === 0 ? ' class="is-active" fetchpriority="high"' : ' loading="lazy"'} src="${a(im.src)}" alt="${a(L.hero.images[i].alt)}" width="${im.width}" height="${im.height}" style="object-position:${a(im.position)}">`).join('\n')}
     </div>
@@ -280,7 +279,7 @@ ${f.hero.images.map((im, i) => `      <img${i === 0 ? ' class="is-active" fetchp
     </button>
   </section>`;
 
-  const problem = `  <section class="of-section gl-sec" id="problem" data-bg="#ffffff" data-fg="#171916">
+  const problem = `  <section class="of-section gl-sec" id="problem" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(1, L.problem.title)}
       <div class="gl-body">
@@ -292,7 +291,7 @@ ${L.problem.bullets.map((b) => `          <li>${e(b)}</li>`).join('\n')}
     </div>
   </section>`;
 
-  const ai = `  <section class="of-section gl-sec" id="ai" data-bg="#ffffff" data-fg="#171916">
+  const ai = `  <section class="of-section gl-sec" id="ai" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(2, L.ai.title)}
       <div class="gl-body">
@@ -302,7 +301,7 @@ ${L.ai.paragraphs.map((p) => `        <p class="gl-p">${e(p)}</p>`).join('\n')}
     </div>
   </section>`;
 
-  const how = `  <section class="of-section gl-sec" id="how" data-bg="#9bcdef" data-fg="#171916">
+  const how = `  <section class="of-section gl-sec" id="how" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split gl-split--head">
       ${sectionHead(3, L.how.title)}
     </div>
@@ -318,7 +317,7 @@ ${L.how.channels.map((ch, i) => `        <li class="gl-channel"><img class="gl-i
     <p class="gl-caption">${e(L.how.caption)}</p>
   </section>`;
 
-  const get = `  <section class="of-section gl-sec" id="get" data-bg="#ffffff" data-fg="#171916">
+  const get = `  <section class="of-section gl-sec" id="get" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(4, L.get.title)}
       <div class="gl-body">
@@ -329,7 +328,7 @@ ${L.get.items.map((it, i) => `          <li><span class="gl-caps__n" aria-hidden
     </div>
   </section>`;
 
-  const about = `  <section class="of-section gl-sec" id="about" data-bg="#ffffff" data-fg="#171916">
+  const about = `  <section class="of-section gl-sec" id="about" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(5, L.about.title)}
       <div class="gl-body"><p class="gl-statement">${e(L.about.text)}</p></div>
@@ -338,7 +337,7 @@ ${L.get.items.map((it, i) => `          <li><span class="gl-caps__n" aria-hidden
 
   const T = L.trident;
   const slides = f.trident.slides[c.code] || f.trident.slides[f.defaultLang];
-  const proof = `  <section class="of-section gl-sec" id="proof" data-bg="#ffffff" data-fg="#171916">
+  const proof = `  <section class="of-section gl-sec" id="proof" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(6, L.proof.title)}
       <div class="gl-body">
@@ -370,7 +369,7 @@ ${slides.map((s, i) => `          <img src="${a(s.src)}" alt="${a(T.slides[i].al
     </article>
   </section>`;
 
-  const team = `  <section class="of-section gl-sec" id="team" data-bg="#ffffff" data-fg="#171916">
+  const team = `  <section class="of-section gl-sec" id="team" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(7, L.team.title)}
       <div class="gl-body">
@@ -387,7 +386,7 @@ ${f.team.map((p, i) => `          <figure class="gl-person">
     </div>
   </section>`;
 
-  const ways = `  <section class="of-section gl-sec" id="ways" data-bg="#ffffff" data-fg="#171916">
+  const ways = `  <section class="of-section gl-sec" id="ways" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
       ${sectionHead(8, L.ways.title)}
       <div class="gl-body">
@@ -461,7 +460,7 @@ ${L.faq.items.map((it, i) => `          <div class="accordion__item">
 
   return `${head}
 <body class="page-work page-offerings page-global" id="top">
-${headerHtml(c)}
+${headerHtml(c, 'services')}
 <main>
 ${[hero, problem, ai, how, get, about, proof, team, ways, teardown, faq].join('\n\n')}
 </main>

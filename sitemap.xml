@@ -105,22 +105,22 @@
 
   <!--global:start-->
   <url>
-    <loc>https://raftdesign.studio/global/</loc>
+    <loc>https://raftdesign.studio/services/globalization/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/global/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/global/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/global/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/globalization/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/globalization/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/globalization/" />
   </url>
   <url>
-    <loc>https://raftdesign.studio/ja/global/</loc>
+    <loc>https://raftdesign.studio/ja/services/globalization/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/global/" />
-    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/global/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/global/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/globalization/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/globalization/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/globalization/" />
   </url>
   <url>
     <loc>https://raftdesign.studio/privacy/</loc>

@@ -17,7 +17,7 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 
 ## Offerings
 - [Design Foundation Sprint](https://raftdesign.studio/design-foundation/) / [日本語](https://raftdesign.studio/ja/design-foundation/): A four-week fixed-price engagement for funded startups. Brand first, then the product screens that express it, delivered as a tokenized, documented design system. Core is $28,000, Full System is $34,000, and Land & Expand fractional design leadership is $10,000 per month.
-- [Global brand launch](https://raftdesign.studio/global/) / [日本語](https://raftdesign.studio/ja/global/): Global branding and digital marketing for B2B companies entering new markets: a market positioning brief, creative direction, a pilot site in the target language, social, search and AI discovery setup, and content, in three stages (market brief, pilot market, monthly global marketing). Proof: LegalOn (one identity across seven products and two markets) and Trident Rubber (seven languages, six new markets, Google PageSpeed 98 on mobile and 100 on desktop). Pricing is not published; the page names four price drivers and offers a free site teardown. No traffic, ranking or lead results are published.
+- [Global brand launch](https://raftdesign.studio/services/globalization/) / [日本語](https://raftdesign.studio/ja/services/globalization/): Global branding and digital marketing for B2B companies entering new markets: a market positioning brief, creative direction, a pilot site in the target language, social, search and AI discovery setup, and content, in three stages (market brief, pilot market, monthly global marketing). Proof: LegalOn (one identity across seven products and two markets) and Trident Rubber (seven languages, six new markets, Google PageSpeed 98 on mobile and 100 on desktop). Pricing is not published; the page names four price drivers and offers a free site teardown. No traffic, ranking or lead results are published.
 - [AI-Ready Design Systems](https://raftdesign.studio/design-system/) / [日本語](https://raftdesign.studio/ja/design-system/): Design systems that give a team and its AI tools the same source of truth: brand rules, voice, tokens, components, templates, and DESIGN.md. Links to a real example, the [Raft Design & Brand System deck](https://raftdesign.studio/design-system-deck/) (English only; the Japanese page links to the English deck).
 
 ## Projects
@@ -62,7 +62,7 @@ Japanese versions of the site, at /ja/. Each page has an English counterpart lin
 - [プロジェクト](https://raftdesign.studio/ja/projects/): Selected work, with Japanese case studies for LegalOn, Walmart, Adobe Express, Modere, Fitbit, California Walnuts, That's Not Cool and AI Design LA.
 - [お問い合わせ](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.
 - [ニュース](https://raftdesign.studio/ja/news/): News and press.
-- [グローバルブランド立ち上げ](https://raftdesign.studio/ja/global/): Japanese version of the Global brand launch page, written for Japanese B2B companies going overseas.
+- [グローバルブランド立ち上げ](https://raftdesign.studio/ja/services/globalization/): Japanese version of the Global brand launch page, written for Japanese B2B companies going overseas.
 - [Design Foundation Sprint](https://raftdesign.studio/ja/design-foundation/)
 - [AI-Ready Design Systems](https://raftdesign.studio/ja/design-system/)
 - [ラボ](https://raftdesign.studio/ja/labs/) / [ツール](https://raftdesign.studio/ja/tools/)

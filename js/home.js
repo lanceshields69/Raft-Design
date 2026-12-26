@@ -291,3 +291,94 @@
     addEventListener('blur', () => show(false));
   }
 })();
+
+// Services menu: opens under the "Services" nav link on hover or keyboard focus.
+// It sits outside the header so the header's photo blend mode does not invert it.
+(() => {
+  const nav = document.querySelector('[data-site-header] .nav-main');
+  const trigger = nav && [...nav.querySelectorAll('a.nav-link')].find(a => /^(\/ja)?\/services\/(index\.html)?$/.test(a.pathname));
+  if (!trigger || !window.matchMedia('(hover: hover)').matches) return;
+  const header = document.querySelector('[data-site-header]');
+  const ja = trigger.pathname.startsWith('/ja/');
+  const base = ja ? '/ja/services/' : '/services/';
+  const items = [
+    ['branding', 'Branding', 'ブランディング', 16, 17],
+    ['websites', 'Websites', 'ウェブサイト', 16, 13],
+    ['digital-products', 'Digital Product Design', 'デジタルプロダクトデザイン', 16, 16],
+    ['design-systems', 'Design Systems', 'デザインシステム', 16, 16],
+    ['marketing', 'Marketing', 'マーケティング', 16, 16],
+    ['ai-interfaces-agents', 'AI Interfaces & Agents', 'AIインターフェースとエージェント', 16, 16],
+    ['globalization', 'Globalization', 'グローバル展開', 16, 16],
+  ];
+  // Pages under /services/. Anything not listed jumps to its section on the Services page.
+  const root = ja ? '/ja/services/' : '/services/';
+  const pages = {
+    branding: root + 'branding/',
+    'digital-products': root + 'digital-product-design/',
+    marketing: root + 'marketing/',
+    'ai-interfaces-agents': root + 'ai-interfaces-agents/',
+    globalization: root + 'globalization/',
+  };
+  if (!ja) pages['design-systems'] = '/services/design-systems/';
+
+  const menu = document.createElement('nav');
+  menu.className = 'services-menu';
+  menu.id = 'services-menu';
+  menu.setAttribute('aria-label', ja ? 'サービス一覧' : 'Services');
+  menu.innerHTML = '<ul>' + items.map(([id, en, jp, w, h]) =>
+    `<li><a href="${pages[id] || base + '#' + id}"><span class="services-menu__icon"><img src="/images/menu/${id}.svg" alt="" width="${w}" height="${h}"></span>${(ja ? jp : en).replace('&', '&amp;')}</a></li>`).join('') + '</ul>';
+  header.after(menu);
+  trigger.setAttribute('aria-expanded', 'false');
+  trigger.setAttribute('aria-controls', menu.id);
+  trigger.insertAdjacentHTML('beforeend', '<svg class="services-caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>');
+
+  const links = [...menu.querySelectorAll('a')];
+  let timer;
+  const isOpen = () => menu.classList.contains('is-open');
+  function open() {
+    clearTimeout(timer);
+    const r = trigger.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(r.left - 36, innerWidth - menu.offsetWidth - 8)) + 'px';
+    menu.style.top = r.bottom + 'px';
+    menu.classList.add('is-open');
+    trigger.setAttribute('aria-expanded', 'true');
+  }
+  function close() {
+    clearTimeout(timer);
+    menu.classList.remove('is-open');
+    trigger.setAttribute('aria-expanded', 'false');
+  }
+  // A short delay lets the pointer cross from the link to the menu.
+  const closeSoon = () => { clearTimeout(timer); timer = setTimeout(close, 180); };
+
+  [trigger, menu].forEach(el => {
+    el.addEventListener('pointerenter', open);
+    el.addEventListener('pointerleave', closeSoon);
+    el.addEventListener('focusin', open);
+    el.addEventListener('focusout', e => { if (e.relatedTarget !== trigger && !menu.contains(e.relatedTarget)) closeSoon(); });
+  });
+  menu.addEventListener('click', close);
+
+  // Keyboard: Tab goes from "Services" through the menu, then on to the next nav link.
+  trigger.addEventListener('keydown', e => {
+    if (isOpen() && (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey))) { e.preventDefault(); links[0].focus(); }
+  });
+  menu.addEventListener('keydown', e => {
+    const i = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      links[(i + (e.key === 'ArrowDown' ? 1 : -1) + links.length) % links.length].focus();
+    } else if (e.key === 'Tab' && e.shiftKey && i === 0) { e.preventDefault(); trigger.focus(); }
+    else if (e.key === 'Tab' && !e.shiftKey && i === links.length - 1) {
+      const next = trigger.nextElementSibling;
+      if (next) { e.preventDefault(); close(); next.focus(); }
+    }
+  });
+  addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    if (menu.contains(document.activeElement)) trigger.focus();
+    close();
+  });
+  addEventListener('scroll', close, { passive: true });
+  addEventListener('resize', close);
+})();

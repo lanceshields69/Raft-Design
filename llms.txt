@@ -2,7 +2,7 @@
 
 > Raft is a design-led studio for growing businesses. We plan, design and market your brand, website and app, so customers find you and choose you. Based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
-Last updated: 2026-12-13
+Last updated: 2026-12-26
 
 For a single-file summary of the whole site, read [ai.md](https://raftdesign.studio/ai.md) (Japanese: [ja/ai.md](https://raftdesign.studio/ja/ai.md)).
 
@@ -77,6 +77,7 @@ Japanese versions of the site, at /ja/. Each page has an English counterpart lin
 
 ## Optional
 - [Journal index (English)](https://raftdesign.studio/journal/)
+- [The Design Recipe: What AI Needs From Your Brand and Product](https://raftdesign.studio/journal/design-recipe-what-ai-needs-from-your-brand-product/): English only.
 - [Raft relaunches as a Brand Launch Studio](https://raftdesign.studio/journal/raft-relaunches-as-a-brand-launch-studio/) / [日本語](https://raftdesign.studio/ja/news/raft-relaunches-as-a-brand-launch-studio/): 「Raft、Brand Launch Studioとして生まれ変わる」
 - [5 Best Brand and AI Product Design Studios for Startups in Los Angeles (2026)](https://raftdesign.studio/journal/best-ai-product-design-studios-los-angeles/): English only.
 - [Introducing the Design Foundation Sprint](https://raftdesign.studio/journal/introducing-the-design-foundation/): English only.

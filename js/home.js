@@ -319,7 +319,7 @@
     'ai-interfaces-agents': root + 'ai-interfaces-agents/',
     globalization: root + 'globalization/',
   };
-  if (!ja) pages['design-systems'] = '/services/design-systems/';
+  if (!ja) { pages['design-systems'] = '/services/design-systems/'; pages.websites = '/services/websites/'; }
 
   const menu = document.createElement('nav');
   menu.className = 'services-menu';

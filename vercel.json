@@ -1,5 +1,11 @@
 {
   "redirects": [
+    { "source": "/global", "destination": "/services/globalization/", "permanent": true },
+    { "source": "/global/", "destination": "/services/globalization/", "permanent": true },
+    { "source": "/global/index.html", "destination": "/services/globalization/", "permanent": true },
+    { "source": "/ja/global", "destination": "/ja/services/globalization/", "permanent": true },
+    { "source": "/ja/global/", "destination": "/ja/services/globalization/", "permanent": true },
+    { "source": "/ja/global/index.html", "destination": "/ja/services/globalization/", "permanent": true },
     {
       "source": "/ja/journal/i-built-a-version-of-my-website-for-machines",
       "destination": "/ja/news/",

@@ -89,7 +89,7 @@ Raftは、BtoB企業の海外進出を、グローバルブランディングと
 
 料金は公開していません。ページでは、価格を左右する4つの要素として、対象とする言語の数、扱うチャネル（ブランド、サイト、SNS、検索とAI、コンテンツ）、市場調査の深さ、制作するコンテンツの量を挙げています。診断のお返しにかかる日数は記載していません。
 
-リンク: https://raftdesign.studio/ja/global/（英語: https://raftdesign.studio/global/）
+リンク: https://raftdesign.studio/ja/services/globalization/（英語: https://raftdesign.studio/services/globalization/）
 
 ### スタジオのサービス領域
 

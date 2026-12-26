@@ -121,3 +121,5 @@ html[lang="ja"] .of-block h3 { font-size: clamp(28px, 2.4vw, 44px); }
 .of-hero { padding-bottom: clamp(64px, 8vw, 128px); }
 .of-what { padding-top: 0; }
 .of-service__slides img[src*="Trident-final"] { object-position: top; }
+/* The design system boards are 16:10; show them uncropped. */
+#design-systems .of-service__slides { aspect-ratio: 8 / 5; }

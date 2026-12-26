@@ -10,7 +10,7 @@ For a single-file summary of the whole site, read [ai.md](https://raftdesign.stu
 - [Home (English)](https://raftdesign.studio/): Positioning, selected projects, the studio's offerings in brief, client list, and latest journal articles.
 - [Home (Japanese)](https://raftdesign.studio/ja/): Japanese version of the home page.
 - [About](https://raftdesign.studio/about/) / [日本語](https://raftdesign.studio/ja/about/): Who Raft helps (local businesses, startups going global, established companies entering new markets, technology companies reaching new audiences), five guiding beliefs, selected client experience, founder Lance Shields' background (Adobe, Walmart, a decade leading a Tokyo design team, an SF design studio), and awards.
-- [Offerings and services](https://raftdesign.studio/services/) / [日本語](https://raftdesign.studio/ja/services/): Six service areas: branding, digital products, websites, marketing, AI interfaces and agents, and globalization, and how Raft works with clients.
+- [Offerings and services](https://raftdesign.studio/services/) / [日本語](https://raftdesign.studio/ja/services/): Seven service areas: branding, websites, digital product design, design systems, marketing, AI interfaces and agents, and globalization, and how Raft works with clients.
 - [Labs](https://raftdesign.studio/labs/) / [日本語](https://raftdesign.studio/ja/labs/): Six self-initiated experiments in AI product design, prototyping, and emerging tools.
 - [News](https://raftdesign.studio/news/): Essays and launch announcements from the studio, as a card grid linking to each Journal article.
 - [Contact](https://raftdesign.studio/contact/) / [日本語](https://raftdesign.studio/ja/contact/): Contact form, email, phone, and office address.

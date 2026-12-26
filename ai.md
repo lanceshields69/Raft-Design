@@ -1,6 +1,6 @@
 # Raft Design
 
-Last updated: 2026-12-13
+Last updated: 2026-12-26
 
 Raft is a design-led studio for growing businesses. We plan, design and market your brand, website and app, so customers find you and choose you. Based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
@@ -95,11 +95,12 @@ Link: https://raftdesign.studio/global/ (Japanese: https://raftdesign.studio/ja/
 
 ### Studio services
 
-The Offerings page groups project work into six areas:
+The Offerings page groups project work into seven areas:
 
 - Branding: brand strategy, identity systems, visual identity, voice and messaging, guidelines, and brand experiences.
-- Digital products: product design, UX research and strategy, interaction design, motion design, mobile and web apps, and design systems.
 - Websites: content strategy, web design, interactive experiences, content production, frontend and backend development, and CMS implementation.
+- Digital product design: product design, UX research and strategy, interaction design, motion design, mobile and web apps, and design systems.
+- Design systems: design system audit, brand foundations, design tokens, core components, templates and guidelines, and AI-ready guidelines. The page says Raft turns a brand into shared rules and working pieces, so a website and app stay consistent as the business grows, prepared for teams and AI tools. Related work: Trident Rubber, LegalOn and the Raft design system.
 - Marketing: marketing strategy, SEO and search marketing, online advertising, social media marketing, email marketing, and content marketing. The page says a strong brand and website still have to be found, and describes planning who to reach, how to reach them and what each customer is worth, then running the launch and reporting on what works. Related work: California Walnuts and Trident Rubber.
 - AI interfaces and agents: AI product design, agentic workflows, conversational UI, model behavior, multimodal interaction, and AI-ready design systems.
 - Globalization: global brand platforms, localization, global research and strategy, market entry, bilingual design systems, and global websites.

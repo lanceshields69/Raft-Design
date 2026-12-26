@@ -1,0 +1,120 @@
+{
+  "slug": "design-recipe-what-ai-needs-from-your-brand-product",
+  "date": "2026-12-17",
+  "image": "design-recipe-cover.jpg",
+  "imageWidth": 1280,
+  "imageHeight": 720,
+  "en": {
+    "title": "The Design Recipe: What AI Needs From Your Brand and Product",
+    "excerpt": "AI didn't create brand drift. It made drift free and fast. Every tool now produces something plausible, and none of them know who you are unless something tells them.",
+    "subhead": "AI didn't create brand drift. It made drift free and fast.",
+    "body": [
+      {
+        "html": "Every tool now produces something plausible, and none of them know who you are unless something tells them. I call that something a Design Recipe™."
+      },
+      {
+        "html": "Your guidelines are a menu. AI needs the recipe."
+      },
+      {
+        "html": "I've spent 20 years writing the documents that keep brands and products consistent: brand guides, campaign guidelines, specs, redlines, and design systems in Sketch, XD and Figma. Every one of them assumed the same thing. The reader could ask."
+      },
+      {
+        "h2": "Every guideline we wrote assumed a reader who could ask"
+      },
+      {
+        "html": "On the brand side, guidelines told agencies what a logo could and couldn't do. On the product side, specs and libraries told developers what a button was. When something was unclear, someone walked over and asked. Shared libraries and design to code tightened the loop, but they were still built for teams of designers and developers."
+      },
+      {
+        "html": "Now there's a new reader. McKinsey's 2025 survey found 88% of organizations report using AI in at least one business function (self-reported). Many of those AI users are making brand and product decisions. AI is now a first-class reader of your system, and humans and machines depend on it equally."
+      },
+      {
+        "html": "Brand and product are different kitchens, and they need the same thing. Brand and product are the meal. The guidelines are the menu. The Design Recipe is how you make it, every time."
+      },
+      {
+        "html": "A Design Recipe is the complete, tested set of rules that tells any reader, human or machine, how to make your brand or your product."
+      },
+      {
+        "html": "It has three parts. The ingredients are your tokens, components, type, voice and imagery. The method is how they combine, in what order and in what proportion. The taste test is the checks that catch drift before it ships."
+      },
+      {
+        "html": "A brand guide or a design system is a menu. It describes the dish. A recipe tells you how to make it, and anyone can follow it, including a reader who has never tasted it."
+      },
+      {
+        "image": {
+          "file": "design-recipe-model.png",
+          "w": 618,
+          "h": 400,
+          "alt": "Diagram of the Design Recipe, kept living: ingredients, method and taste test feed people and AI, which make the brand and product. Drift found in the taste test goes back to fix the recipe.",
+          "caption": "Design Recipe model"
+        }
+      },
+      {
+        "h2": "AI doesn't ask. It fills every gap with something plausible"
+      },
+      {
+        "html": "In my own work, models do a fair job with color. They're weaker on type, spacing and how design elements get used. Where context is missing, they fill the gap with generically nifty artifacts nobody asked for. It's like watching someone put the right objects in nearly the right drawers."
+      },
+      {
+        "html": "Hamza Oza at Tessl described the same pattern in September 2026. Agents built screens where every component came from the design system, every color was a token and every spacing value was legal, and the composition was still wrong. Ingredients are not a method."
+      },
+      {
+        "html": "That's drift. It's not loud like slop. It's quiet. Each output is close enough to pass, until you line up ten of them."
+      },
+      {
+        "h2": "A Design Recipe has to be tested like code"
+      },
+      {
+        "html": "I built the system first. Then I told Claude to use every variable and style and to invent nothing outside it. I wrote DESIGN.md files for agents, ran the same tasks to see whether drift showed up, and fixed the file wherever it did. Skills help too, for designing on brand and writing on brand, and they're easy to set up."
+      },
+      {
+        "html": "The format is catching up. Google Labs open sourced DESIGN.md in April 2026, with tokens in YAML and the rationale in markdown. That covers the ingredients and the reason for them. The method and the taste test are still on you."
+      },
+      {
+        "h2": "The payoff is real, and it arrives slowly"
+      },
+      {
+        "html": "With a tested Design Recipe, I need far fewer rounds in Figma Make, Claude Design and Claude Code. My estimate is 3 to 4 times fewer iterations. That's my experience, not a study."
+      },
+      {
+        "html": "The cost comes first. For a quick one-off, the recipe never pays for itself. It's a long game."
+      },
+      {
+        "html": "Canva's December 2026 report, from a Harris Poll survey of 2,827 professionals, found 58% manually rebuild logos, colors and fonts after AI produces them. Canva commissioned it and sells in this space, so read it as a signal, not proof. Still, rework is what a missing recipe looks like on a calendar."
+      },
+      {
+        "h2": "A recipe nobody maintains becomes the next source of drift"
+      },
+      {
+        "html": "Markdown files and skills go stale. The brand moves, the product ships, and the file stays put. The agent then follows the old recipe perfectly. That's drift with perfect obedience."
+      },
+      {
+        "html": "Today's tooling is rudimentary. Keeping a Design Recipe current is still mostly discipline, and discipline loses to deadlines. This is the open problem."
+      },
+      {
+        "html": "The strongest counterargument is that teams will generate on the fly. Daniel Curtis made the case on InfoQ in October 2026: regenerate components instead of maintaining shared libraries. He keeps the design system, tokens, guidelines and tests central, and warns that models drift toward generic output without an opinionated system. I agree. The dishes can be remade each time. The recipe can't be skipped."
+      },
+      {
+        "h2": "Taste still decides what is worth making"
+      },
+      {
+        "html": "AI isn't replacing designers. A recipe can't taste. It can't fully check its own work or know what looks good. It can copy and speed things up, which makes it an amazing tool with the right people in the driver's seat."
+      },
+      {
+        "html": "The toolkit is changing. People who write good recipes and keep sharpening their own taste will make the best brands and products. A great recipe in careless hands still makes a mediocre meal."
+      },
+      {
+        "html": "The tools will evolve. The Design Recipe is the asset, and people with taste still write it."
+      },
+      {
+        "html": "Sources: McKinsey, \"The state of AI in 2025\" (Nov 5, 2025). Canva, \"Cut Through\" report (Dec 2026). Hamza Oza, Tessl, \"What your design system can't teach AI agents\" (Sept 2, 2026). Daniel Curtis, InfoQ (Oct 2, 2026)."
+      },
+      {
+        "html": "Lance Shields is a design director and principal product designer, an Adobe and Walmart alum, and the founder of Raft Design."
+      },
+      {
+        "html": "<a href=\"https://raftdesign.studio\">raftdesign.studio</a>"
+      }
+    ],
+    "originalDate": "2026-12-17"
+  }
+}

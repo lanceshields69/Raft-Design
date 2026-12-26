@@ -74,6 +74,7 @@ html[lang="ja"] .st-hero__lead.gl-hero__lead { font-size: clamp(19px, 1.6vw, 27p
 html[lang="ja"] .gl-hero__lead { line-height: var(--gl-lh-body); letter-spacing: 0; }
 
 .gl-photo { position: relative; }
+.gl-photo .st-slides { aspect-ratio: 8 / 5; }  /* product screens: crop less than the old photo band */
 .gl-fade img { transition: opacity 1s ease-in-out; }
 .gl-fade__btn { position: absolute; inset-block-end: 16px; inset-inline-end: calc(var(--gutter) + 16px); z-index: 2; display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255, 255, 255, .75); border-radius: 50%; background: rgba(17, 18, 16, .55); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .gl-photo.is-ready .gl-fade__btn { display: grid; }

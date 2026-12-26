@@ -79,18 +79,12 @@
   "hero": {
     "intervalMs": 3000,
     "images": [
-      {
-        "src": "/images/global-hero-ja.webp",
-        "width": 1920,
-        "height": 1280,
-        "position": "50% 38%"
-      },
-      {
-        "src": "/images/global-hero-2-ja.webp",
-        "width": 2400,
-        "height": 1597,
-        "position": "50% 58%"
-      }
+      {"src": "/images/legalon-detail-3.webp", "width": 1600, "height": 1200, "position": "50% 50%"},
+      {"src": "/images/legalon-detail-2.webp", "width": 1600, "height": 1200, "position": "50% 50%"},
+      {"src": "/images/legalon-detail-4.webp", "width": 1600, "height": 1200, "position": "50% 50%"},
+      {"src": "/images/modere-3.webp", "width": 1600, "height": 1341, "position": "50% 0%"},
+      {"src": "/images/modere-4.webp", "width": 1600, "height": 1094, "position": "50% 0%"},
+      {"src": "/images/modere-2.webp", "width": 1600, "height": 1799, "position": "50% 50%"}
     ]
   },
   "trident": {

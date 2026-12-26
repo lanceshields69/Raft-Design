@@ -30,14 +30,14 @@
     "tag": "Globalization",
     "h1": "Launch your brand in a new market before the first sales call.",
     "lead": "Raft helps B2B companies enter the US and other new markets with global branding and digital marketing. We set the positioning, shape the creative, and build the website, social, search, AI discovery and content work that gets you found and trusted.",
-    "imageGroup": "Photographs of Tokyo and Los Angeles",
+    "imageGroup": "Screens from our LegalOn and Modere work",
     "images": [
-      {
-        "alt": "Black and white view of the Tokyo skyline at dusk, with Tokyo Tower and Mount Fuji"
-      },
-      {
-        "alt": "Black and white view of the downtown Los Angeles skyline through haze"
-      }
+      {"alt": "LegalOn Japanese mobile screens"},
+      {"alt": "LegalOn product dashboard"},
+      {"alt": "LegalOn bilingual product pages"},
+      {"alt": "Modere localized category page"},
+      {"alt": "Modere product listing page"},
+      {"alt": "Modere localized product pages"}
     ],
     "pause": "Pause image rotation",
     "play": "Play image rotation"

@@ -123,3 +123,12 @@ html[lang="ja"] .of-block h3 { font-size: clamp(28px, 2.4vw, 44px); }
 .of-service__slides img[src*="Trident-final"] { object-position: top; }
 /* The design system boards are 16:10; show them uncropped. */
 #design-systems .of-service__slides { aspect-ratio: 8 / 5; }
+/* Service titles link to their pages; the arrow scales with the title. */
+.of-title__end { white-space: nowrap; }
+.of-service h3 .icon { width: .6em; height: .6em; margin-left: .2em; vertical-align: baseline; }
+.of-service h3 a:hover .icon, .of-service h3 a:focus-visible .icon { transform: translateX(4px) rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .of-service h3 a:hover .icon { transform: none; } }
+/* Same animated underline as other links. Drawn as a background so it follows titles that wrap. */
+.of-service h3 a { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px; transition: background-size var(--wipe-time) var(--wipe-ease); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.of-service h3 a:hover, .of-service h3 a:focus-visible { background-size: 100% 2px; }
+@media (prefers-reduced-motion: reduce) { .of-service h3 a { transition: none; } }

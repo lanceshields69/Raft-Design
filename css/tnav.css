@@ -21,3 +21,7 @@ html[lang="ja"] .tnav a, html[lang="ja"] .tnav__gal { letter-spacing: 0; padding
 html[lang="ja"] .tnav ol { gap: 2px; }
 html[lang="ja"] .tnav__in { gap: var(--space-6); }
 main:has([data-tnav]) section[id] { scroll-margin-top: var(--navh); }
+/* Service pages: exactly 32px between the hero image and the bar. */
+.sv-showcase:has(+ .tnav) { padding-bottom: 0; }
+.sv-showcase:has(+ .tnav) > :last-child { margin-bottom: 0; }
+.sv-showcase + .tnav, .gl-photo + .tnav { margin-top: 32px; }

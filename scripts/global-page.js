@@ -144,7 +144,7 @@ function headCommon(c, o) {
   const alts = facts.languages.map((l) => `  <link rel="alternate" hreflang="${attr(l.hreflang)}" href="${attr(url(c, o.pathOf(l)))}">`).join('\n');
   const xdef = facts.languages.find((l) => l.code === facts.defaultLang);
   const css = ['/css/tokens.css', '/css/components.css', '/css/home.css', '/css/projects.css', '/css/studio.css?v=9', '/css/offerings.css?v=3', '/css/about.css']
-    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=12']);
+    .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=12', '/css/tnav.css']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
@@ -278,6 +278,8 @@ ${f.hero.images.map((im, i) => `      <img${i === 0 ? ' class="is-active" fetchp
       <svg class="gl-fade__ico gl-fade__ico--play" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
     </button>
   </section>`;
+
+  const anchors = `  <nav class="tnav" aria-labelledby="tnav-t" data-tnav><div class="tnav__in"><p class="tnav__t" id="tnav-t">${e(L.anchors.title)}</p><ol>${Object.keys(L.anchors.items).map((id, i) => `<li><a href="#${id}"><span class="n">${String(i + 1).padStart(2, '0')}</span>${e(L.anchors.items[id])}</a></li>`).join('')}</ol><span class="tnav__bar" aria-hidden="true"></span></div></nav>`;
 
   const problem = `  <section class="of-section gl-sec" id="problem" data-bg="#fcefec" data-fg="#171916">
     <div class="of-split gl-split">
@@ -462,10 +464,11 @@ ${L.faq.items.map((it, i) => `          <div class="accordion__item">
 <body class="page-work page-offerings page-global" id="top">
 ${headerHtml(c, 'services')}
 <main>
-${[hero, problem, ai, how, get, about, proof, team, ways, teardown, faq].join('\n\n')}
+${[hero, anchors, problem, ai, how, get, about, proof, team, ways, teardown, faq].join('\n\n')}
 </main>
 ${footerHtml(c, reg.privacyPath)}
 <script src="/js/home.js" defer></script>
+<script src="/js/tnav.js" defer></script>
 <script src="/js/service-slides.js" defer></script>
 <script src="/js/global-hero.js" defer></script>
 <script src="/js/global-form.js" defer></script>

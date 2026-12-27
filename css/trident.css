@@ -25,22 +25,6 @@ section[id], article[id] { scroll-margin-top: calc(var(--hdr) + 16px); }
 .detail-meta .wide { grid-column: 1 / -1; }
 .detail-intro h1 { overflow-wrap: normal; }
 
-/* ---- Sticky navigator ---- */
-/* in normal flow: it must not cover the design while scrolling */
-.tnav { position: relative; border-block: 1px solid var(--rule); transition: background-color var(--ease-theme); }
-.tnav__in { position: relative; display: flex; align-items: center; gap: var(--space-8); min-height: var(--navh); padding-inline: var(--gutter); }
-.tnav__t { flex: none; font-size: var(--fs-small); color: var(--muted); white-space: nowrap; }
-.tnav ol { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; min-width: 0; }
-.tnav ol::-webkit-scrollbar { display: none; }
-.tnav a, .tnav__gal { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; transition: background-color .25s ease, color .25s ease; }
-.tnav a .n { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .6; }
-.tnav__gal { cursor: pointer; }
-.tnav__ic { flex: none; }
-.tnav a:hover, .tnav__gal:hover { background: color-mix(in srgb, var(--fg) 10%, transparent); }
-.tnav a[aria-current="location"] { background: var(--fg); color: var(--bg); }
-.tnav a[aria-current="location"] .n { opacity: .75; }
-.tnav__bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: currentColor; transform: scaleX(var(--p, 0)); transform-origin: left; pointer-events: none; }
-@media (max-width: 49.99rem) { .tnav__t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .tnav__in { padding-inline: 12px; } .tnav a { padding: 0 12px; font-size: 14px; } }
 
 /* ---- Section frame: sticky left label, content right ---- */
 .sec { padding: 96px var(--gutter); display: grid; gap: var(--space-8); grid-template-columns: minmax(0, 1fr); }
@@ -237,9 +221,6 @@ html[lang="ja"] .dir__text h3 { font-size: clamp(24px, 2.6vw, 38px); line-height
 html[lang="ja"] .dir__text h3 .k { font-family: var(--font-sans); letter-spacing: 0; text-transform: none; font-size: 13px; }
 html[lang="ja"] .dir__text p { line-height: 1.95; }
 html[lang="ja"] .dpick a { line-height: 1.5; letter-spacing: 0; }
-html[lang="ja"] .tnav a, html[lang="ja"] .tnav__gal { letter-spacing: 0; padding: 0 10px; gap: 6px; font-size: 14px; }
-html[lang="ja"] .tnav ol { gap: 2px; }
-html[lang="ja"] .tnav__in { gap: var(--space-6); }
 html[lang="ja"] .pull { font-style: normal; font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.6; letter-spacing: 0; }
 html[lang="ja"] .feat .pull { font-size: clamp(20px, 1.9vw, 28px); }
 html[lang="ja"] .langs { font-size: clamp(26px, 3.4vw, 50px); line-height: 1.35; gap: 0 .3em; }

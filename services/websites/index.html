@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="/css/studio.css">
 <link rel="stylesheet" href="/css/offerings.css">
 <link rel="stylesheet" href="/services/design-systems/mock.css">
+<link rel="stylesheet" href="/css/tnav.css">
 <style>
 /* Revision 2. Content is visible on load: the site-wide page fade is switched off and no scroll reveals are loaded. */
 main { animation: none; }
@@ -317,6 +318,7 @@ section.sv-mist { background: transparent; }
 <section class="sv-showcase" data-bg="#f2f0ff" data-fg="#171916" style="padding-inline:0">
 <div style="padding-inline:var(--gutter)"><div class="sw-slides" data-hero-slides><video src="/images/svc-trident.mp4" aria-label="Trident Rubber website in motion" muted playsinline preload="auto" width="1280" height="720"></video><img src="/images/walnuts-2.webp" alt="California Walnuts recipe pages" width="1600" height="1200"><img src="/images/walnuts-3.webp" alt="California Walnuts website pages" width="1600" height="1200" loading="lazy"><img src="/images/walnuts-4.webp" alt="California Walnuts recipe detail page" width="1600" height="1200" loading="lazy"><img src="/images/TNC-3.jpg" alt="That’s Not Cool website on desktop and mobile" width="1600" height="1200" loading="lazy"><img src="/images/TNC-5.jpg" alt="That’s Not Cool campaign graphics" width="1600" height="1200" loading="lazy"><img src="/images/TNC-4.jpg" alt="That’s Not Cool mobile and desktop pages" width="1600" height="1200" loading="lazy"></div></div>
 </section>
+<nav class="tnav" aria-labelledby="tnav-t" data-tnav><div class="tnav__in"><p class="tnav__t" id="tnav-t">On this page</p><ol><li><a href="#when"><span class="n">01</span>When you need one</a></li><li><a href="#work"><span class="n">02</span>Case studies</a></li><li><a href="#get"><span class="n">03</span>What you get</a></li><li><a href="#search"><span class="n">04</span>Search</a></li><li><a href="#how"><span class="n">05</span>How it works</a></li><li><a href="#start"><span class="n">06</span>Ways to start</a></li><li><a href="#faq"><span class="n">07</span>FAQ</a></li></ol><span class="tnav__bar" aria-hidden="true"></span></div></nav>
 <section class="of-section " id="when" data-bg="#f2f0ff" data-fg="#171916">
 <div class="sv-pair">
 <figure class="sv-fig sv-pair__media"><img src="/assets/websites/trident-megamenu.webp" alt="Trident Rubber navigation menu showing product categories" width="1600" height="902" loading="lazy"><figcaption class="sv-cap t-small">Trident Rubber: product navigation</figcaption></figure>
@@ -368,6 +370,7 @@ section.sv-mist { background: transparent; }
 </footer>
 <script>document.querySelectorAll('[data-accordion] .accordion__button').forEach(function(b,i){if(i){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;}});</script>
 <script src="/js/home.js" defer></script>
+<script src="/js/tnav.js" defer></script>
 <script>
 /* Cross-fade every 2.5s; a video holds for 5s. Runs only while on screen. With reduced motion on, the first slide stays. */
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-hero-slides]').forEach(function (box) {

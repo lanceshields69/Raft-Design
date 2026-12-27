@@ -81,7 +81,7 @@ Link: https://design-intelligence-engine.lovable.app/?lang=en
 
 ### Global brand launch
 
-Tagline: Launch your brand in a new market before the first sales call.
+Tagline: Brands ready for new markets.
 
 Raft helps B2B companies enter new markets with global branding and digital marketing. The English page is written for mid-size B2B companies. The Japanese page is written for Japanese B2B companies going overseas. The work covers a market positioning brief, creative direction and messaging adapted to the target market, a pilot site in the target language built on the platform the client already uses, social content, articles, case studies and product content written for local buyers, search and AI discovery setup so engines and assistants can read and cite each language version, video and visual content, and a monthly report.
 

@@ -1,6 +1,6 @@
 # Raft Design
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 Raft is a design-led studio for growing businesses. We plan, design and market your brand, website and app, so customers find you and choose you. Based in Los Angeles, working in English and Japanese. It was founded by Lance Shields, a designer with 25+ years of experience who previously led design at Adobe and Walmart. Raft helps startups and established companies turn new technology into brands and products people trust. The core offer is the Design Foundation Sprint, a four-week fixed-price engagement for funded startups that delivers a brand system, core product screens, and a documented design system.
 
@@ -98,6 +98,7 @@ Link: https://raftdesign.studio/services/globalization/ (Japanese: https://raftd
 The Offerings page groups project work into seven areas:
 
 - Branding: brand strategy, identity systems, visual identity, voice and messaging, guidelines, and brand experiences.
+- Branding: brand strategy, identity system, visual identity, voice and messaging, brand guidelines and brand experiences. Four steps: discover, position, design, roll out. It starts with a brand audit, a brand refresh or a new brand. Pricing is not published. Page (English only): https://raftdesign.studio/services/branding/
 - Websites: content strategy, web design, interactive experiences, content production, frontend and backend development, and CMS implementation. Four steps: plan, design, build, launch. It starts with a website audit, a new website or ongoing support. Pricing is not published. Page (English only): https://raftdesign.studio/services/websites/
 - Digital product design: product design, UX research and strategy, interaction design, motion design, mobile and web apps, and design systems.
 - Design systems: design system audit, brand foundations, design tokens, core components, templates and guidelines, and AI-ready guidelines. The page says Raft turns a brand into shared rules and working pieces, so a website and app stay consistent as the business grows, prepared for teams and AI tools. Related work: Trident Rubber, LegalOn and the Raft design system. The service page describes three steps (audit, build, handover) and three ways to start (design system audit, foundation sprint, ongoing support). Page (English only): https://raftdesign.studio/services/design-systems/

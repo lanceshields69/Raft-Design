@@ -302,13 +302,13 @@
   const ja = trigger.pathname.startsWith('/ja/');
   const base = ja ? '/ja/services/' : '/services/';
   const items = [
-    ['branding', 'Branding', 'ブランディング', 16, 17],
-    ['websites', 'Websites', 'ウェブサイト', 16, 13],
-    ['digital-products', 'Digital Product Design', 'デジタルプロダクトデザイン', 16, 16],
-    ['design-systems', 'Design Systems', 'デザインシステム', 16, 16],
-    ['marketing', 'Marketing', 'マーケティング', 16, 16],
-    ['ai-interfaces-agents', 'AI Interfaces & Agents', 'AIインターフェースとエージェント', 16, 16],
-    ['globalization', 'Globalization', 'グローバル展開', 16, 16],
+    ['branding', 'Branding', 'ブランディング'],
+    ['websites', 'Websites', 'ウェブサイト'],
+    ['digital-products', 'Digital Product Design', 'デジタルプロダクトデザイン'],
+    ['design-systems', 'Design Systems', 'デザインシステム'],
+    ['marketing', 'Marketing', 'マーケティング'],
+    ['ai-interfaces-agents', 'AI Interfaces & Agents', 'AIインターフェースとエージェント'],
+    ['globalization', 'Globalization', 'グローバル展開'],
   ];
   // Pages under /services/. Anything not listed jumps to its section on the Services page.
   const root = ja ? '/ja/services/' : '/services/';
@@ -325,8 +325,8 @@
   menu.className = 'services-menu';
   menu.id = 'services-menu';
   menu.setAttribute('aria-label', ja ? 'サービス一覧' : 'Services');
-  menu.innerHTML = '<ul>' + items.map(([id, en, jp, w, h]) =>
-    `<li><a href="${pages[id] || base + '#' + id}"><span class="services-menu__icon"><img src="/images/menu/${id}.svg" alt="" width="${w}" height="${h}"></span>${(ja ? jp : en).replace('&', '&amp;')}</a></li>`).join('') + '</ul>';
+  menu.innerHTML = '<ul>' + items.map(([id, en, jp]) =>
+    `<li><a href="${pages[id] || base + '#' + id}"><img class="services-menu__dot" src="/images/menu/dot-${id}.svg" alt="" width="8" height="8">${(ja ? jp : en).replace('&', '&amp;')}</a></li>`).join('') + '</ul>';
   header.after(menu);
   trigger.setAttribute('aria-expanded', 'false');
   trigger.setAttribute('aria-controls', menu.id);

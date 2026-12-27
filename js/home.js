@@ -311,7 +311,6 @@
     ['digital-products', 'Digital Product Design', 'デジタルプロダクトデザイン'],
     ['design-systems', 'Design Systems', 'デザインシステム'],
     ['marketing', 'Marketing', 'マーケティング'],
-    ['ai-interfaces-agents', 'AI Interfaces & Agents', 'AIインターフェースとエージェント'],
     ['globalization', 'Globalization', 'グローバル展開'],
   ];
   // Pages under /services/. Anything not listed jumps to its section on the Services page.
@@ -320,7 +319,6 @@
     branding: root + 'branding/',
     'digital-products': root + 'digital-product-design/',
     marketing: root + 'marketing/',
-    'ai-interfaces-agents': root + 'ai-interfaces-agents/',
     globalization: root + 'globalization/',
   };
   if (!ja) { pages['design-systems'] = '/services/design-systems/'; pages.websites = '/services/websites/'; }

@@ -149,7 +149,7 @@ Audience: funded startups, pre-seed through Series B+.
 
 ## Grounding: Digital Product Design
 
-Raft designs apps and platforms (websites are a separate service). Services: product design, UX research and strategy, CX, UX and interaction design, motion design, mobile and web apps, and design systems.
+Raft designs apps and platforms (websites are a separate service). Services: product design, UX research and strategy, CX, UX and interaction design, motion design, mobile and web apps, and design systems. AI work is part of this service, not a separate one: AI product design, agentic workflows, conversational UI, model behavior and multimodal interaction.
 
 **Four steps:** product strategy and vision, research, design, build and hand off. Raft uses AI tools such as Claude Code to build prototypes and production-ready code for the client's engineering team. If a client has no team, Raft brings in engineers.
 

@@ -1,5 +1,11 @@
 {
   "redirects": [
+    { "source": "/services/ai-interfaces-agents", "destination": "/services/digital-product-design/", "permanent": true },
+    { "source": "/services/ai-interfaces-agents/", "destination": "/services/digital-product-design/", "permanent": true },
+    { "source": "/services/ai-interfaces-agents/index.html", "destination": "/services/digital-product-design/", "permanent": true },
+    { "source": "/ja/services/ai-interfaces-agents", "destination": "/ja/services/#digital-products", "permanent": true },
+    { "source": "/ja/services/ai-interfaces-agents/", "destination": "/ja/services/#digital-products", "permanent": true },
+    { "source": "/ja/services/ai-interfaces-agents/index.html", "destination": "/ja/services/#digital-products", "permanent": true },
     { "source": "/global", "destination": "/services/globalization/", "permanent": true },
     { "source": "/global/", "destination": "/services/globalization/", "permanent": true },
     { "source": "/global/index.html", "destination": "/services/globalization/", "permanent": true },

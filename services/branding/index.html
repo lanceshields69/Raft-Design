@@ -201,7 +201,14 @@ body { --bg: #eef6fc; }
 .br-visual, .br-card { aspect-ratio: 4 / 3; object-fit: cover; }
 .br-card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-media); background: var(--color-paper); }
 .br-card p { margin: 0; }
-.br-line { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.035em; }
+.br-card { justify-content: center; gap: var(--space-3); color: var(--color-ink); }
+/* YLOH brand colors, used only in the two YLOH examples. */
+.br-card--strategy { background: #332820; color: #f7f4ef; }
+.br-card--voice { background: #d9ccb9; color: #211f1b; }
+.br-card .t-label { font-size: 16px; }
+.br-card .t-small { font-size: clamp(14px, 4.4cqi, 19px); line-height: 1.35; }
+.br-parts li { container-type: inline-size; }
+.br-line { font-size: clamp(24px, 10cqi, 48px); line-height: 1.1; letter-spacing: -.035em; }
 .br-world { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-12); }
 .br-world .sv-ph { aspect-ratio: 4 / 3; }
 @media (min-width: 50rem) { .br-world { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; } .br-world__site { grid-column: span 4; grid-row: span 2; } .br-world__app, .br-world__deck { grid-column: span 2; } .br-world__merch { grid-column: 1 / -1; } .br-world .br-world__merch { aspect-ratio: 5 / 1; } }
@@ -234,7 +241,6 @@ div.br-say__media { display: grid; color: var(--color-ink); }
 .br-fit--origin { background: #ffffff; }
 .br-fit--sheet { background: #f0f0f0; }
 @media (min-width: 50rem) and (max-width: 89.99rem) { .tnav__in { gap: var(--space-4); } .tnav ol a { padding-inline: 8px; } }
-.br-world__site { grid-column: span 4; } .br-world__app { grid-column: span 2; align-self: center; }
 .gl-form { --gl-lh-head: 1.1; --gl-ls-head: -.04em; }
 </style>
 <link rel="canonical" href="https://raftdesign.studio/services/branding/">
@@ -413,7 +419,7 @@ div.br-say__media { display: grid; color: var(--color-ink); }
 </section>
 <section class="of-section " id="get" data-bg="#eef6fc" data-fg="#171916">
 <div><h2 class="of-h2-sm sv-flush">From position to everyday use</h2></div>
-<ul class="sv-parts br-parts"><li><div class="br-card"><p class="t-label">Positioning line · Raft</p><p class="br-line">We design brands, websites and apps for growing businesses.</p></div><h3 class="t-lead">Brand strategy</h3><p class="t-body">Who you’re for, what sets you apart and what you want to be known for</p></li><li><img class="br-visual" src="/images/ai-design-la-6.webp" alt="AI Design LA logo lockups" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Identity system</h3><p class="t-body">How the company, products and services relate as you add more</p></li><li><img class="br-visual" src="/images/Raft-foundations.webp" alt="Raft color, type and layout foundations" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Visual identity</h3><p class="t-body">Logo, color, type, imagery and layout</p></li><li><div class="br-card"><p class="t-label">Voice · Raft</p><p class="br-line">Plain, direct, short sentences.</p><p class="t-small">We design brands, websites and apps.</p></div><h3 class="t-lead">Voice and messaging</h3><p class="t-body">How you sound, your key messages and examples your team can reuse</p></li><li><img class="br-visual" src="/images/legalon-detail-1.webp" alt="LegalOn guideline pages: palette, type, logo and icons" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand guidelines</h3><p class="t-body">How to use it all, written for people and AI tools</p></li><li><img class="br-visual" src="/images/Raft-Trident-system.webp" alt="Trident Rubber identity across catalog and web screens" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand experiences</h3><p class="t-body">The brand applied to your site, product, decks, events and merchandise</p></li></ul>
+<ul class="sv-parts br-parts"><li><div class="br-card br-card--strategy"><p class="t-label">Big idea · YLOH</p><p class="br-line">Premium without the velvet rope.</p><p class="t-small">The quality of a high-end club, the heart of a neighborhood studio.</p></div><h3 class="t-lead">Brand strategy</h3><p class="t-body">Who you’re for, what sets you apart and what you want to be known for</p></li><li><img class="br-visual" src="/images/ai-design-la-6.webp" alt="AI Design LA logo lockups" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Identity system</h3><p class="t-body">How the company, products and services relate as you add more</p></li><li><img class="br-visual" src="/images/Raft-foundations.webp" alt="Raft color, type and layout foundations" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Visual identity</h3><p class="t-body">Logo, color, type, imagery and layout</p></li><li><div class="br-card br-card--voice"><p class="t-label">Voice · YLOH</p><p class="br-line">Your body is a temple.</p><p class="t-small">Intimate. Intentional. Elevated.<br>Good energy. Great humans.</p></div><h3 class="t-lead">Voice and messaging</h3><p class="t-body">How you sound, your key messages and examples your team can reuse</p></li><li><img class="br-visual" src="/images/legalon-detail-1.webp" alt="LegalOn guideline pages: palette, type, logo and icons" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand guidelines</h3><p class="t-body">How to use it all, written for people and AI tools</p></li><li><img class="br-visual" src="/images/Raft-Trident-system.webp" alt="Trident Rubber identity across catalog and web screens" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand experiences</h3><p class="t-body">The brand applied to your site, product, decks, events and merchandise</p></li></ul>
 </section>
 <section class="of-section " id="refresh" data-bg="#eef6fc" data-fg="#171916">
 <div class="sv-pair sv-pair--flip">
@@ -423,7 +429,7 @@ div.br-say__media { display: grid; color: var(--color-ink); }
 </section>
 <section class="of-section " id="world" data-bg="#eef6fc" data-fg="#171916">
 <div class="of-split"><div><h2 class="of-h2-sm sv-flush">A logo is the start</h2></div><div class="sv-body sv-body--flush"><p class="t-statement">People meet your brand on a phone screen, a truck, a proposal or a shelf. We design it in those places early, so weak ideas show up while they’re easy to change.</p></div></div>
-<div class="br-world"><figure class="sv-fig br-world__site"><img src="/images/legalon-detail-4.webp" alt="ON Technologies desktop website" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Site: LegalOn</figcaption></figure><figure class="sv-fig br-world__app"><img src="/images/legalon-detail-2.webp" alt="LegalOn AI product dashboard" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Product screen: LegalOn</figcaption></figure></div>
+<div class="br-world"><figure class="sv-fig br-world__site"><img src="/images/legalon-detail-4.webp" alt="ON Technologies desktop website" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Site: LegalOn</figcaption></figure><figure class="sv-fig br-world__app"><img src="/images/legalon-detail-2.webp" alt="LegalOn AI product dashboard" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Product screen: LegalOn</figcaption></figure><figure class="sv-fig br-world__deck"><img src="/images/legalon-deck.webp" alt="LegalOn presentation cover slide reading AI That Works for Legal" width="2500" height="1875" loading="lazy"><figcaption class="sv-cap t-small">Presentation: LegalOn</figcaption></figure></div>
 </section>
 <section class="of-section sv-ruled" id="who" data-bg="#eef6fc" data-fg="#171916">
 <div class="of-split">

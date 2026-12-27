@@ -42,6 +42,7 @@
     "pause": "Pause image rotation",
     "play": "Play image rotation"
   },
+  "anchors": {"title": "On this page", "items": {"problem": "The problem", "ai": "AI", "how": "How it works", "get": "What you get", "about": "About", "proof": "Proof", "team": "Team", "ways": "Ways to start", "faq": "FAQ"}},
   "problem": {
     "title": "The problem",
     "intro": "Most B2B companies enter a new market with the site they already have. Buyers can tell.",

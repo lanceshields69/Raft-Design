@@ -55,6 +55,9 @@
 
   // Hide on scroll down, slide back in on scroll up with a solid background that follows the section underneath.
   let lastY = Math.max(0, scrollY);
+  // Pages with in-page links (css/tnav.css): while that bar is at the top of the window, the header stays out of its way.
+  const pageNav = document.querySelector('[data-tnav]');
+  const pageNavOnTop = () => { if (!pageNav) return false; const r = pageNav.getBoundingClientRect(); return r.top < 70 && r.bottom > 0; };
   function navScroll() {
     if (!header) return;
     const y = Math.max(0, scrollY), dy = y - lastY;
@@ -63,6 +66,7 @@
     const menuOpen = header.classList.contains('is-menu-open');
     let hidden = header.classList.contains('is-hidden'), solid = header.classList.contains('is-solid');
     if (y <= 8) { hidden = false; solid = false; }
+    else if (pageNavOnTop() && !menuOpen) { hidden = true; solid = true; }
     else if (dy > 0 && y > 80 && !menuOpen) { hidden = true; solid = true; }
     else if (dy < 0) { hidden = false; solid = true; }
     header.classList.toggle('is-hidden', hidden);

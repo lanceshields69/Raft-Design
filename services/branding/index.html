@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
+<!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RW873N0SWM"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -11,35 +11,359 @@
     gtag('config', 'G-RW873N0SWM');
   </script>
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="JP3/LvYmI24t5w4Tro8ARQ" async></script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--seo:start-->
-  <meta name="robots" content="noindex">
-  <title>Branding | Raft</title>
-  <!--seo:end-->
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/components.css">
-  <link rel="stylesheet" href="/css/home.css">
-  <link rel="stylesheet" href="/css/projects.css">
-  <link rel="stylesheet" href="/css/offerings.css?v=5">
-  <link rel="stylesheet" href="/css/reveal.css">
-  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-split");window.__rvTimer=setTimeout(function(){document.documentElement.classList.remove("js-split")},3000)}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branding and Identity Design in Los Angeles | Raft</title>
+<meta name="description" content="Raft builds brands for growing businesses, from strategy and identity to voice, guidelines and launch.">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Barlow&family=Barlow+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/projects.css">
+<link rel="stylesheet" href="/css/studio.css">
+<link rel="stylesheet" href="/css/offerings.css">
+<link rel="stylesheet" href="/services/design-systems/mock.css">
+<link rel="stylesheet" href="/css/tnav.css">
+<link rel="stylesheet" href="/css/about.css">
+<link rel="stylesheet" href="/css/jcta.css">
+<link rel="stylesheet" href="/css/global.css?v=12">
+<style>
+/* Revision 2. Content is visible on load: the site-wide page fade is switched off and no scroll reveals are loaded. */
+main { animation: none; }
+
+/* Section spacing comes from .of-section, the same as /services/. One heading style. */
+.of-section h2.of-h2-sm, .sv-panel h3.of-h2-sm { margin-top: 0; }
+.of-section .of-pillars { margin-top: var(--space-12); }
+.sv-wide { margin-top: var(--space-8); }
+.sv-parts { margin-top: var(--space-12); }
+.sv-duo { margin-top: var(--space-12); }
+.sv-cases { margin-top: var(--space-8); }
+.sv-table { margin-top: var(--space-8); }
+.st-cards--3 { padding-top: var(--space-8); }
+
+/* Hero */
+.sv-hero__inner { gap: var(--space-6); padding-block: var(--space-16); }
+@media (min-width: 50rem) { .sv-hero__inner { padding-block: var(--space-24); } }
+.sv-hero h1 { max-width: none; font-weight: 400; }
+/* Figma "H1 tag" (Raft - V2, node 108:173) */
+.sv-hero h1 .sv-tag { display: table; margin-bottom: var(--space-4); padding: var(--space-1) var(--space-3); border-radius: 4px; background: #aea1f2; color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 32px; letter-spacing: 0; }
+.sv-hero h1 .t-display { display: block; max-width: 12em; text-wrap: balance; }
+.sv-hero__lead { max-width: 34em; }
+.sv-showcase { padding-bottom: var(--space-4); }
+.sv-brands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sv-brands li:first-child { grid-column: 1 / -1; }
+@media (min-width: 50rem) {
+  .sv-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .sv-brands li:first-child { grid-column: auto; }
+}
+.sv-brands img { aspect-ratio: 1000 / 683; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+
+/* What you get */
+.sv-part__visual { min-height: min-content; gap: var(--space-3); background: var(--color-paper); }
+.sv-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.sv-swatches .sv-chip { aspect-ratio: auto; height: var(--space-8); margin-bottom: var(--space-1); }
+.sv-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.sv-mosaic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+.sv-part__visual:has(.sv-mosaic) { padding: var(--space-3); gap: 0; }
+@media (min-width: 50rem) { .sv-part__visual:has(.sv-mosaic) { aspect-ratio: auto; align-self: stretch; } }
+
+/* Written rule beside DESIGN.md */
+.sv-rules { list-style: none; margin: 0; padding: 0; }
+.sv-rules li { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr); align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-rules .sv-chip { margin: 0; }
+.sv-duo__pane { justify-content: flex-start; }
+
+/* Case studies: screen plus specimen */
+.sv-case--low { padding-top: 0; }
+.sv-case__media { aspect-ratio: 3 / 2; margin-bottom: var(--space-3); }
+.sv-case__media img { object-position: top; }
+.sv-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); background: var(--color-paper); border-radius: var(--radius-media); }
+.sv-spec > :last-child { grid-column: 1 / -1; }
+.sv-spec .sv-chips { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-spec .sv-chip { width: var(--space-12); height: var(--space-12); aspect-ratio: auto; margin: 0; }
+.sv-spec__aa { font-size: var(--fs-media); line-height: 1.1; }
+.sv-barlow { font-family: 'Barlow', var(--font-sans); }
+.sv-barlow-c { font-family: 'Barlow Condensed', var(--font-sans); font-weight: 600; }
+.sv-spec__buttons { display: block; width: min(100%, 360px); height: auto; margin-top: var(--space-2); }
+.sv-panel img { aspect-ratio: 16 / 9; }
+.sv-wide--full img { aspect-ratio: auto; }
+.sv-case .action { justify-self: start; align-self: start; }
+@media (min-width: 50rem) { .sv-case { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
+@media (max-width: 49.99rem) { .sv-part__visual { aspect-ratio: auto; } }
+/* Lime section: fades in with the page color, as on /services/ */
+#ai .sv-duo__pane { background: var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+.sv-spec__type { display: block; width: auto; height: calc(var(--fs-media) * .68); margin-block: calc(var(--fs-media) * .21); }
+.sv-yloh-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-yloh-buttons img { width: 160px; max-width: 100%; height: auto; }
+.sv-todo { border: 1px dashed var(--rule); padding: var(--space-2) var(--space-3); margin-block: var(--space-2); }
+.sv-slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-media); }
+.sv-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-slides img { opacity: 0; transition: opacity 800ms ease; }
+.sv-slides img:first-child { opacity: 1; }
+.sv-slides.is-running img { opacity: 0; }
+.sv-slides.is-running img.is-on { opacity: 1; }
+</style>
+<style>
+/* Page tint and pill color, as given for this page */
+body { --bg: #f2f0ff; }
+.sv-mist:not(section), section .sv-mist:not(section) { background: var(--color-paper); }
+section.sv-mist { background: transparent; }
+/* No borders around boxes. Color swatches keep theirs, or the white ones would disappear. */
+.sv-fig img, .sv-brands img, .sv-mosaic img, .sv-duo__pane, .sv-slides, .sv-slides img, .sv-note, .sv-panel img { border: 0; }
+</style>
+<style>
+/* NEW on this page: desktop + phone device pairs. No existing block shows one screen at two widths. */
+.sw-devices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8) var(--col-gap); padding-inline: var(--gutter); }
+.sw-pair { margin: 0; display: grid; grid-template-columns: minmax(0, 1440fr) minmax(0, 340fr); gap: var(--space-2); align-items: end; }
+.sw-pair figcaption { grid-column: 1 / -1; }
+.sw-pair img, .sw-pair .sv-ph { display: block; width: 100%; height: auto; border-radius: var(--radius-media); }
+.sw-desk { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-phone { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.sw-pair img.sw-phone[src*="tnc-phone"] { aspect-ratio: auto; }
+.sw-pair .sv-ph { padding: var(--space-1); }
+@media (min-width: 50rem) { .sw-devices--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Hero slideshow: the Design Systems page cross-fade, with video. */
+.sw-slides { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-media); background: #ececec; }
+.sw-slides > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: 0; transition: opacity 800ms ease; }
+.sw-slides > video { object-position: top; }  /* square source: show the hero */
+.sw-slides > :first-child { opacity: 1; }
+.sw-slides.is-running > * { opacity: 0; }
+.sw-slides.is-running > .is-on { opacity: 1; }
+/* Case studies: same format as the Design Systems page. */
+.sv-cases { margin-top: var(--space-8); }
+.sv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--space-4); margin: var(--space-6) 0 var(--space-12); }
+.sv-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-stats dd { margin: 0; font-size: 40px; line-height: 1; letter-spacing: -.04em; }
+.sv-case--low { padding-top: 0; }
+.sv-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); background: var(--color-paper); border-radius: var(--radius-media); }
+.sv-spec > :last-child { grid-column: 1 / -1; }
+.sv-spec .sv-chips { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-spec .sv-chip { width: var(--space-12); height: var(--space-12); aspect-ratio: auto; margin: 0; }
+.sv-case .action { justify-self: start; align-self: start; }
+@media (min-width: 50rem) { .sv-case { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .sv-case__text { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; } }
+.sw-type { display: block; width: 100%; height: auto; margin-top: var(--space-2); border-radius: 4px; }
+.sw-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.sw-buttons img { display: block; max-width: 100%; height: auto; }
+.sw-credit { margin-top: var(--space-4); }
+/* Hero spacing: the same as the Design Systems page. */
+.sv-hero__inner { gap: var(--space-6); padding-block: var(--space-16); }
+@media (min-width: 50rem) { .sv-hero__inner { padding-block: var(--space-24); } }
+.sv-hero__inner { padding-bottom: calc(clamp(64px, 8vw, 128px) + 120px); } /* same as About */
+.sv-hero__lead { max-width: 34em; }
+.sv-hero h1 .t-display { max-width: 13em; }
+/* How it works: a drawing over each step; "From you" lines start level across the row. */
+.sv-step > img { display: block; width: 100%; height: auto; margin-bottom: var(--space-6); border-radius: 4px; }
+.sw-from { margin-top: var(--space-4); }
+@media (min-width: 64rem) { #how .sv-step { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { #how .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sv-how__intro { margin-top: var(--space-6); max-width: 34em; }
+/* What you get: one screen per part */
+.sw-visual { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; margin-bottom: var(--space-4); border-radius: var(--radius-media); }
+.sv-parts .sv-ph, .sw-ph { aspect-ratio: 4 / 3; margin-bottom: var(--space-4); align-content: center; }
+.sw-ph { margin: 0; }
+.sw-note { margin-top: var(--space-8); }
+.sw-run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--col-gap); margin-top: var(--space-12); }
+@media (min-width: 50rem) { .sw-run { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw-run .sw-ph { aspect-ratio: 16 / 10; }
+.sw-run img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-every { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-12); }
+@media (min-width: 50rem) { .sw-every { max-width: 1100px; margin-inline: auto; } }
+.sw-case { margin-top: var(--space-8); }
+.sw-case__text { margin-top: var(--space-8); }
+.sw-four { grid-template-columns: minmax(0, 1fr); }
+.sw-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16) var(--col-gap); margin-top: var(--space-16); }
+@media (min-width: 50rem) { .sw-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw-shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-credit { margin-bottom: var(--space-4); color: var(--muted); }
+@media (min-width: 50rem) { .sw-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+<style>
+/* Branding page. */
+body { --bg: #eef6fc; }
+.sv-hero h1 .sv-tag { background: #8ec3e8; }
+.br-based { margin: 0; }
+.br-case { margin-top: var(--space-8); }
+.br-case + .br-case { margin-top: var(--space-24); }
+.br-lead img, .br-thumbs img, .br-visual, .br-world img { display: block; width: 100%; height: auto; border: 0; border-radius: var(--radius-media); }
+.br-thumbs { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
+.br-thumbs img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+@media (min-width: 50rem) { .br-thumbs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .br-thumbs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .br-thumbs--2 img { aspect-ratio: 16 / 9; } }
+.br-case__text { margin-top: var(--space-6); }
+.br-case__text .action { justify-self: start; align-self: start; display: inline-flex; margin-top: var(--space-6); }
+.br-case__text h3 { margin: 0 0 var(--space-2); }
+.br-quote { margin: var(--space-8) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--rule); }
+.br-quote p { margin: 0 0 var(--space-3); }
+.br-visual, .br-card { aspect-ratio: 4 / 3; object-fit: cover; }
+.br-card { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-4); padding: var(--space-6); border-radius: var(--radius-media); background: var(--color-paper); }
+.br-card p { margin: 0; }
+.br-line { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; letter-spacing: -.035em; }
+.br-world { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-12); }
+.br-world .sv-ph { aspect-ratio: 4 / 3; }
+@media (min-width: 50rem) { .br-world { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; } .br-world__site { grid-column: span 4; grid-row: span 2; } .br-world__app, .br-world__deck { grid-column: span 2; } .br-world__merch { grid-column: 1 / -1; } .br-world .br-world__merch { aspect-ratio: 5 / 1; } }
+.br-says { list-style: none; margin: var(--space-8) 0 0; padding: 0; display: grid; gap: var(--space-8); }
+.br-say { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding: var(--space-4); border-radius: 32px; }
+.br-say--a { background: #190025; color: #fff; }
+.br-say--b { background: #8ec3e8; color: var(--color-ink); }
+.br-say--c { background: #111210; color: #f4f3ed; }
+.br-say__media { box-sizing: border-box; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+.br-say--c img.br-say__media { object-fit: contain; background: #004672; }
+.br-say--b img.br-say__media { object-fit: contain; background: #efefef; }
+div.br-say__media { display: grid; color: var(--color-ink); }
+.br-say__body { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-8); margin: 0; padding: 0 var(--space-2) var(--space-3); }
+.br-say blockquote, .br-say blockquote p { margin: 0; }
+.br-say blockquote p { font-size: clamp(20px, 2.2vw, 34px); line-height: 1.25; letter-spacing: -.025em; }
+.br-say figcaption { display: flex; flex-direction: column; font-size: 16px; line-height: 1.4; }
+.br-say figcaption strong { font-weight: 600; font-size: 18px; }
+@media (min-width: 68rem) {
+  /* Cards stick under the page links and stack as you scroll. */
+  .br-say { position: sticky; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--col-gap); height: min(600px, calc(100vh - var(--navh) - 80px)); box-sizing: border-box; padding: var(--space-8); border-radius: 48px; top: calc(var(--navh) + 16px); }
+  .br-say:nth-child(2) { top: calc(var(--navh) + 36px); }
+  .br-say:nth-child(3) { top: calc(var(--navh) + 56px); }
+  .br-say__media { height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 28px; }
+  .br-say__body { padding: var(--space-3) 0 0; min-height: 0; }
+  .br-say blockquote p { font-size: clamp(20px, min(2.2vw, 3.6vh), 34px); }
+}
+.sw-slides > .br-top { object-position: top; }
+.sw-slides > .br-fit { object-fit: contain; }
+.br-fit--tri { background: #c4c6cc; }
+.br-fit--origin { background: #ffffff; }
+.br-fit--sheet { background: #f0f0f0; }
+@media (min-width: 50rem) and (max-width: 89.99rem) { .tnav__in { gap: var(--space-4); } .tnav ol a { padding-inline: 8px; } }
+.br-world__site { grid-column: span 4; } .br-world__app { grid-column: span 2; align-self: center; }
+.gl-form { --gl-lh-head: 1.1; --gl-ls-head: -.04em; }
+</style>
+<link rel="canonical" href="https://raftdesign.studio/services/branding/">
+<meta property="og:site_name" content="Raft Design">
+<meta property="og:title" content="Branding | Raft Design">
+<meta property="og:description" content="Raft builds brands for growing businesses, from strategy and identity to voice, guidelines and launch.">
+<meta property="og:image" content="https://raftdesign.studio/images/social.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://raftdesign.studio/services/branding/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Branding | Raft Design">
+<meta name="twitter:description" content="Raft builds brands for growing businesses, from strategy and identity to voice, guidelines and launch.">
+<meta name="twitter:image" content="https://raftdesign.studio/images/social.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Branding",
+  "serviceType": "Branding",
+  "url": "https://raftdesign.studio/services/branding/",
+  "description": "Raft builds brands for growing businesses, from strategy and identity to voice, guidelines and launch.",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://raftdesign.studio/#organization",
+    "name": "Raft Design",
+    "url": "https://raftdesign.studio/"
+  },
+  "areaServed": [
+    "US",
+    "JP"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Services",
+      "item": "https://raftdesign.studio/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Branding",
+      "item": "https://raftdesign.studio/services/branding/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does branding cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on how much strategy is needed, how many products you have and where the brand has to appear. We scope it after a first conversation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The number of decision makers and applications drives the schedule. We agree on dates once we know the scope."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What’s the difference between a refresh and a rebrand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A refresh improves what you have. A rebrand changes what the company stands for or how people recognize it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can you just design a logo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A logo works best with a clear position and a few rules around it. We can keep that small for an early business."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will we lose the customers who know us?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We start by finding what they recognize and keep what still works. Then we plan how to introduce the change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will a rebrand affect our search rankings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It can if your name, domain or page addresses change. We plan redirects and update your listings as part of the rollout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the brand work in other languages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. We plan type, naming and messages with that in mind. See Globalization."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body class="page-work page-offerings" id="top">
 <div class="site-header" data-site-header>
   <header class="header">
-    <a class="logo" href="//" aria-label="Raft home">RAFT</a>
+    <a class="logo" href="/" aria-label="Raft home">RAFT</a>
     <nav class="nav-main" aria-label="Main navigation">
       <a class="nav-link" href="/projects/">Projects</a>
       <a class="nav-link" href="/services/" aria-current="page">Services</a>
       <a class="nav-link" href="/about/">About</a>
     </nav>
-    <div class="header__end"><a class="nav-link nav-cta" href="/contact/">Contact</a><div class="lang-switch" role="group" aria-label="Language"><span class="lang-switch__btn is-active" lang="en" aria-current="true"><span><i>A</i></span></span><a class="lang-switch__btn" lang="ja" hreflang="ja" href="/ja/services/branding/" aria-label="日本語"><span><i>あ</i></span></a></div></div>
+    <div class="header__end"><a class="nav-link nav-cta" href="/contact/">Contact</a><div class="lang-switch" role="group" aria-label="Language"><span class="lang-switch__btn is-active" lang="en" aria-current="true"><span><i>A</i></span></span><a class="lang-switch__btn" lang="ja" hreflang="ja" href="/ja/services/" aria-label="日本語"><span><i>あ</i></span></a></div></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
   </header>
   <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation" hidden>
@@ -48,32 +372,137 @@
     <a class="nav-link" href="/about/">About</a>
     <a class="nav-link" href="/contact/">Contact</a>
   
-    <div class="lang-switch" role="group" aria-label="Language"><span class="lang-switch__btn is-active" lang="en" aria-current="true"><span><i>A</i></span></span><a class="lang-switch__btn" lang="ja" hreflang="ja" href="/ja/services/branding/" aria-label="日本語"><span><i>あ</i></span></a></div>
+    <div class="lang-switch" role="group" aria-label="Language"><span class="lang-switch__btn is-active" lang="en" aria-current="true"><span><i>A</i></span></span><a class="lang-switch__btn" lang="ja" hreflang="ja" href="/ja/services/" aria-label="日本語"><span><i>あ</i></span></a></div>
   </nav>
 </div>
-<main class="soon">
-  <section class="soon__hero" data-bg="#ffffff" data-fg="#171916">
-    <div class="header-spacer" aria-hidden="true"></div>
-    <h1 class="soon__title">Branding is coming soon!</h1>
-  </section>
-</main>
-<footer class="work-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
-  <div class="work-footer__grid">
-    <p class="work-footer__label">Have something in mind?</p>
-    <div>
-      <h2 data-split>Tell us about<br>your business.</h2>
-      <a class="action work-footer__cta" href="/contact/">Start a conversation <span class="icon icon--arrow" aria-hidden="true"></span></a>
+<main>
+<section class="sv-hero" id="hero" data-bg="#eef6fc" data-fg="#171916">
+<div class="header-spacer" aria-hidden="true"></div>
+<div class="sv-hero__inner">
+<h1><span class="sv-tag">Branding</span> <span class="t-display">Brands built to grow with you</span></h1>
+<p class="t-statement sv-hero__lead">We help growing businesses decide what they stand for, then design how they look and sound everywhere people find them.</p>
+</div>
+</section>
+<section class="sv-showcase" data-bg="#eef6fc" data-fg="#171916" style="padding-inline:0">
+<div style="padding-inline:var(--gutter)"><div class="sw-slides" data-hero-slides><img src="/images/legalon-1.webp" alt="LegalOn logo mark on a brand sheet" width="1600" height="1200"><img class="br-fit br-fit--tri" src="/images/Trident-Directions_1-5.webp" alt="Home page screens from five Trident Rubber design directions" width="2500" height="1406" loading="lazy"><img src="/images/rebrand-article-header.jpg" alt="The new Raft logo beside the RAFT wordmark" width="1920" height="1080" loading="lazy"><img src="/images/besure-duo.webp" alt="BeSure logo sheet beside the BeSure home page design" width="1920" height="1271" loading="lazy"><img src="/images/legalon-8.webp" alt="LegalOn brand guidelines pages" width="1600" height="1200" loading="lazy"><img src="/images/ai-design-la-6.webp" alt="AI Design LA logo and identity sheet" width="1600" height="1200" loading="lazy"><img class="br-top" src="/images/Trident-final-home.webp" alt="Trident Rubber home page on desktop" width="2500" height="5355" loading="lazy"><img src="/images/LeadSpace-1.jpg" alt="Leadspace website on desktop and phone" width="1292" height="855" loading="lazy"><img src="/images/legalon-detail-1.webp" alt="LegalOn color and type system" width="1600" height="1200" loading="lazy"><img class="br-fit br-fit--origin" src="/images/raft-logo-origin.webp" alt="Origin slide: the mark is part raft, part road" width="2400" height="1350" loading="lazy"><img src="/images/ai-design-la-7.webp" alt="AI Design LA icon set" width="1600" height="1200" loading="lazy"><img src="/images/legalon-3.webp" alt="ON Technologies brand architecture with distinct product identities" width="1600" height="1200" loading="lazy"><img class="br-top" src="/images/Trident-final-products.webp" alt="Trident Rubber Products page on desktop" width="2500" height="3900" loading="lazy"><img class="br-fit br-fit--sheet" src="/images/article-logo.jpg" alt="The Raft identity sheet: mark, type specimen and lockups" width="1920" height="1080" loading="lazy"><img src="/images/legalon-detail-3.webp" alt="Bilingual mobile website designs" width="1600" height="1200" loading="lazy"><img src="/images/ai-design-la-3.webp" alt="AI Design LA website pages" width="1600" height="1200" loading="lazy"><img class="br-top" src="/images/Trident-final-product-category.webp" alt="Trident Rubber product detail page" width="2500" height="2856" loading="lazy"></div></div>
+</section>
+<nav class="tnav" aria-labelledby="tnav-t" data-tnav><div class="tnav__in"><p class="tnav__t" id="tnav-t">On this page</p><ol><li><a href="#when"><span class="n">01</span>When you need one</a></li><li><a href="#work"><span class="n">02</span>Case studies</a></li><li><a href="#clients"><span class="n">03</span>What clients say</a></li><li><a href="#get"><span class="n">04</span>What you get</a></li><li><a href="#refresh"><span class="n">05</span>Refresh or rebrand</a></li><li><a href="#how"><span class="n">06</span>How it works</a></li><li><a href="#start"><span class="n">07</span>Ways to start</a></li><li><a href="#faq"><span class="n">08</span>FAQ</a></li></ol><span class="tnav__bar" aria-hidden="true"></span></div></nav>
+<section class="of-section " id="problem" data-bg="#eef6fc" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm sv-flush">Your business outgrew its brand</h2></div>
+<div class="sv-body sv-body--flush"><p class="t-statement">The logo was made when the company was smaller. Since then you’ve added services, found better customers and gone into places you never planned for. The brand still introduces you the old way.</p><p class="t-body-lg">A good brand makes it clear who you are and why someone should choose you.</p></div>
+</div>
+</section>
+<section class="of-section " id="when" data-bg="#eef6fc" data-fg="#171916">
+<div class="sv-pair">
+<figure class="sv-fig sv-pair__media"><img src="/images/legalon-2-v2.webp" alt="The ON visual identity" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">LegalOn: the ON visual identity</figcaption></figure>
+<div><h2 class="of-h2-sm sv-flush">When you need one</h2><ul class="sv-rows t-body-lg"><li>You’re launching and need to look credible from the first day.</li><li>People are surprised by how good you are once they meet you.</li><li>Your site, sales deck and packaging look like different companies.</li><li>You’re moving into a new market or selling to a new kind of buyer.</li><li>You’ve added products and the names and logos no longer fit together.</li><li>Two companies are becoming one, or your direction has changed.</li></ul></div>
+</div>
+</section>
+<section class="of-section " id="work" data-bg="#eef6fc" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">Case studies</h2>
+<article class="br-case"><figure class="sv-fig br-lead"><img src="/images/legalon-3.webp" alt="ON Technologies brand architecture with distinct product identities" width="1600" height="1200" loading="lazy"></figure><div class="br-thumbs br-thumbs--3"><figure class="sv-fig"><img src="/images/legalon-1.webp" alt="The ON logo concept" width="1600" height="1200" loading="lazy"></figure><figure class="sv-fig"><img src="/images/legalon-8.webp" alt="Brand guidelines: mission and characteristics" width="1600" height="1200" loading="lazy"></figure><figure class="sv-fig"><img src="/images/legalon-detail-3.webp" alt="Bilingual mobile website designs" width="1600" height="1200" loading="lazy"></figure></div><div class="of-split br-case__text"><div><h3 class="project-card__title">LegalOn</h3><p class="t-statement">One identity for seven products</p></div><div class="sv-body sv-body--flush"><p class="t-body-lg">LegalOn was growing from legal AI into a wider suite of business tools. We built the identity around "ON", as in always on. It became a shared lockup that ties seven products together while each keeps its own color and character. The work covered guidelines, motion, websites and the product dashboard.</p><a class="action" href="/projects/legalon/">Read the LegalOn story <span class="icon icon--arrow" aria-hidden="true"></span></a></div></div></article><article class="br-case"><figure class="sv-fig br-lead"><img src="/images/Trident-Directions_1-5.webp" alt="Grid of home page screens from all five Trident Rubber design directions, shown together." width="2500" height="1406" loading="lazy"></figure><div class="br-thumbs br-thumbs--3"><figure class="sv-fig"><img src="/images/Trident-final-home.webp" alt="Trident Rubber home page on desktop" width="1600" height="1200" loading="lazy"></figure><figure class="sv-fig"><img src="/images/Trident-final-products.webp" alt="Trident Rubber Products page on desktop" width="1600" height="1200" loading="lazy"></figure><figure class="sv-fig"><img src="/images/Trident-final-product-category.webp" alt="Trident Rubber product detail page" width="1600" height="1200" loading="lazy"></figure></div><div class="of-split br-case__text"><div><h3 class="project-card__title">Trident Rubber</h3><p class="t-statement">A boating brand ready for new industries</p></div><div class="sv-body sv-body--flush"><p class="t-body-lg">Trident had mostly sold to boaters and wanted to reach transportation, industrial and data center buyers. We kept the logo people knew and set a new position. A mostly black and white visual language with one type family lets the products carry the color. We carried it into a new site in seven languages.</p><a class="action" href="/projects/trident-rubber/">Read the Trident Rubber story <span class="icon icon--arrow" aria-hidden="true"></span></a></div></div></article><article class="br-case"><figure class="sv-fig br-lead"><img src="/images/rebrand-article-header.jpg" alt="The new Raft logo beside the RAFT wordmark" width="1920" height="1080" loading="lazy"></figure><div class="br-thumbs br-thumbs--2"><figure class="sv-fig"><img src="/images/raft-logo-origin.webp" alt="Origin slide: the mark is part raft, part road" width="2400" height="1350" loading="lazy"></figure><figure class="sv-fig"><img src="/images/article-logo.jpg" alt="The Raft identity sheet: mark, type specimen and lockups" width="1920" height="1080" loading="lazy"></figure></div><div class="of-split br-case__text"><div><h3 class="project-card__title">Raft</h3><p class="t-statement">Our own rebrand</p></div><div class="sv-body sv-body--flush"><p class="t-body-lg">Our first identity spoke to startups and tech. We wanted to work with growing businesses in Los Angeles, and a new layout wasn’t going to get us there. We drew a new mark that reads as a raft or a road to the horizon, went black and white and rebuilt the site around it.</p><a class="action" href="/journal/raft-relaunches-as-a-brand-launch-studio/">Read about the Raft rebrand <span class="icon icon--arrow" aria-hidden="true"></span></a></div></div></article>
+</section>
+<section class="of-section " id="clients" data-bg="#eef6fc" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">What clients say</h2>
+<ul class="br-says"><li class="br-say br-say--a"><img class="br-say__media" src="/images/legalon-detail-3.webp" alt="LegalOn bilingual mobile website designs" width="1600" height="1200" loading="lazy"><figure class="br-say__body"><blockquote><p>“Raft seamlessly connected LegalOn’s U.S.-born brand with the cultural context of Japan. The brand architecture and framework they created gave us a clear way to express our core idea of ‘ON’ while keeping the brand cohesive as our product portfolio expanded.”</p></blockquote><figcaption><strong>Rin Yano</strong><span>Chief Design Officer, LegalOn</span></figcaption></figure></li><li class="br-say br-say--b"><img class="br-say__media" src="/images/besure-duo.webp" alt="BeSure logo sheet beside the BeSure home page design" width="1920" height="1271" loading="lazy"><figure class="br-say__body"><blockquote><p>“Lance and his team did a fantastic job bringing the BeSure brand to life. From brand strategy and visual identity to website design and marketing collateral, they created a cohesive and distinctive brand experience. Their work extended into developing a digital brand and design system for our platform, ensuring a consistent experience across every customer touchpoint.”</p></blockquote><figcaption><strong>Jason Alleyne</strong><span>CEO, BeSure</span></figcaption></figure></li><li class="br-say br-say--c"><img class="br-say__media" src="/images/LeadSpace-1.jpg" alt="Leadspace website on desktop and phone" width="1292" height="855" loading="lazy"><figure class="br-say__body"><blockquote><p>“I first worked with Lance’s team at OrderDynamics on a website redesign. I thought their work was great and brought them in to redo our website at Leadspace. We went through an RFP process and reviewed several other vendors, but Lance’s team stood out in terms of their creative talent and their unique experience in designing B2B websites focused on generating leads.”</p></blockquote><figcaption><strong>Kylee Hall</strong><span>Director of Product Marketing, OrderDynamics and Leadspace</span></figcaption></figure></li></ul>
+</section>
+<section class="of-section " id="why" data-bg="#eef6fc" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">Why it pays off</h2>
+<div class="of-pillars"><div><h3>Easier to choose</h3><p>Buyers understand what you do and why you’re different before the first call.</p></div><div><h3>Fewer decisions from scratch</h3><p>Your team starts each page, post and proposal from the same foundation.</p></div><div><h3>Room to grow</h3><p>New products and markets have a place to go.</p></div></div>
+</section>
+<section class="of-section " id="get" data-bg="#eef6fc" data-fg="#171916">
+<div><h2 class="of-h2-sm sv-flush">From position to everyday use</h2></div>
+<ul class="sv-parts br-parts"><li><div class="br-card"><p class="t-label">Positioning line · Raft</p><p class="br-line">We design brands, websites and apps for growing businesses.</p></div><h3 class="t-lead">Brand strategy</h3><p class="t-body">Who you’re for, what sets you apart and what you want to be known for</p></li><li><img class="br-visual" src="/images/ai-design-la-6.webp" alt="AI Design LA logo lockups" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Identity system</h3><p class="t-body">How the company, products and services relate as you add more</p></li><li><img class="br-visual" src="/images/Raft-foundations.webp" alt="Raft color, type and layout foundations" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Visual identity</h3><p class="t-body">Logo, color, type, imagery and layout</p></li><li><div class="br-card"><p class="t-label">Voice · Raft</p><p class="br-line">Plain, direct, short sentences.</p><p class="t-small">We design brands, websites and apps.</p></div><h3 class="t-lead">Voice and messaging</h3><p class="t-body">How you sound, your key messages and examples your team can reuse</p></li><li><img class="br-visual" src="/images/legalon-detail-1.webp" alt="LegalOn guideline pages: palette, type, logo and icons" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand guidelines</h3><p class="t-body">How to use it all, written for people and AI tools</p></li><li><img class="br-visual" src="/images/Raft-Trident-system.webp" alt="Trident Rubber identity across catalog and web screens" width="1600" height="1200" loading="lazy"><h3 class="t-lead">Brand experiences</h3><p class="t-body">The brand applied to your site, product, decks, events and merchandise</p></li></ul>
+</section>
+<section class="of-section " id="refresh" data-bg="#eef6fc" data-fg="#171916">
+<div class="sv-pair sv-pair--flip">
+<div><h2 class="of-h2-sm sv-flush">Keep what people already know</h2><p class="t-body-lg sv-gap">Some brands need a new direction. Many need sharper type, a clearer message and rules that people follow. We look at what customers already recognize before we change anything, and we’ll tell you if a refresh is enough.</p></div>
+<figure class="sv-fig "><img src="/images/Trident-hero.webp" alt="A Trident Rubber worker in a warehouse with the Trident Rubber logo" width="1818" height="1022" loading="lazy"><figcaption class="sv-cap t-small">Trident Rubber: the logo people knew, kept</figcaption></figure>
+</div>
+</section>
+<section class="of-section " id="world" data-bg="#eef6fc" data-fg="#171916">
+<div class="of-split"><div><h2 class="of-h2-sm sv-flush">A logo is the start</h2></div><div class="sv-body sv-body--flush"><p class="t-statement">People meet your brand on a phone screen, a truck, a proposal or a shelf. We design it in those places early, so weak ideas show up while they’re easy to change.</p></div></div>
+<div class="br-world"><figure class="sv-fig br-world__site"><img src="/images/legalon-detail-4.webp" alt="ON Technologies desktop website" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Site: LegalOn</figcaption></figure><figure class="sv-fig br-world__app"><img src="/images/legalon-detail-2.webp" alt="LegalOn AI product dashboard" width="1600" height="1200" loading="lazy"><figcaption class="sv-cap t-small">Product screen: LegalOn</figcaption></figure></div>
+</section>
+<section class="of-section sv-ruled" id="who" data-bg="#eef6fc" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm sv-flush">Strategy and design in one conversation</h2></div>
+<div class="sv-body sv-body--flush"><p class="t-statement">The people asking about your business are the ones designing the brand. We pull in specialists as the work needs them, and you won’t be passed between departments.</p></div>
+</div>
+</section>
+<section class="of-section " id="how" data-bg="#eef6fc" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">How it works</h2>
+<p class="t-body-lg sv-how__intro">A brand goes through four steps. You see the work at each one.</p>
+<ol class="st-cards sv-ol sw-four"><li class="st-card sv-step"><span class="st-num" aria-hidden="true">01</span><h3>Discover</h3><p>We talk with your leadership and, where we can, your customers. We review your competitors and everything you’ve already put out. You leave with a clear picture of what’s working and what’s holding you back.</p><p class="sw-from">From you: time for a few conversations and the people who know your customers.</p></li><li class="st-card sv-step"><span class="st-num" aria-hidden="true">02</span><h3>Position</h3><p>We agree on who you’re for, what makes you different and how you should sound. This is written in plain language and settled before any logo work, so design has something to answer to.</p><p class="sw-from">From you: honest feedback and someone who can make the final call.</p></li><li class="st-card sv-step"><span class="st-num" aria-hidden="true">03</span><h3>Design</h3><p>We explore a few distinct directions and show each one on real things, such as your home page or a sales deck. Once you choose, we develop it into the full identity.</p><p class="sw-from">From you: reactions to the work and examples of where the brand has to perform.</p></li><li class="st-card sv-step"><span class="st-num" aria-hidden="true">04</span><h3>Roll out</h3><p>We deliver the files, guidelines and templates, then help you put them to use in the places customers see first. We can stay on as the brand grows, or your team can run it.</p><p class="sw-from">From you: a list of what needs updating and the order that matters to you.</p></li></ol>
+</section>
+<section class="of-section " id="start" data-bg="#eef6fc" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">Ways to start</h2>
+<table class="sv-table"><thead><tr><th scope="col" class="t-label">Start with</th><th scope="col" class="t-label">Best when</th></tr></thead><tbody><tr><th scope="row" class="t-statement">Brand audit</th><td class="t-body-lg">Something feels off and you want to know what to fix</td></tr><tr><th scope="row" class="t-statement">Brand refresh</th><td class="t-body-lg">People know you, but the brand looks dated or inconsistent</td></tr><tr><th scope="row" class="t-statement">New brand</th><td class="t-body-lg">You’re launching, merging or changing direction</td></tr></tbody></table>
+</section>
+<section class="of-section of-faq" id="faq" data-bg="#eef6fc" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm sv-flush">FAQ</h2></div>
+<div class="sv-body sv-body--flush"><div class="of-accordion" data-accordion><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-1"><span class="accordion__num" aria-hidden="true">01</span><span class="accordion__title">How much does branding cost?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-1"><p>It depends on how much strategy is needed, how many products you have and where the brand has to appear. We scope it after a first conversation.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-2"><span class="accordion__num" aria-hidden="true">02</span><span class="accordion__title">How long does it take?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-2"><p>The number of decision makers and applications drives the schedule. We agree on dates once we know the scope.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-3"><span class="accordion__num" aria-hidden="true">03</span><span class="accordion__title">What’s the difference between a refresh and a rebrand?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-3"><p>A refresh improves what you have. A rebrand changes what the company stands for or how people recognize it.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-4"><span class="accordion__num" aria-hidden="true">04</span><span class="accordion__title">Can you just design a logo?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-4"><p>A logo works best with a clear position and a few rules around it. We can keep that small for an early business.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-5"><span class="accordion__num" aria-hidden="true">05</span><span class="accordion__title">Will we lose the customers who know us?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-5"><p>We start by finding what they recognize and keep what still works. Then we plan how to introduce the change.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-6"><span class="accordion__num" aria-hidden="true">06</span><span class="accordion__title">Will a rebrand affect our search rankings?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-6"><p>It can if your name, domain or page addresses change. We plan redirects and update your listings as part of the rollout.</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-7"><span class="accordion__num" aria-hidden="true">07</span><span class="accordion__title">Can the brand work in other languages?</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-7"><p>Yes. We plan type, naming and messages with that in mind. See <a href="/services/globalization/">Globalization</a>.</p></div></div></div></div>
+</div>
+</section>
+<section class="work-footer jcta gl-form" id="branding-brief" aria-labelledby="branding-brief-h" data-bg="#111210" data-fg="#f4f3ed">
+    <div class="jcta__grid">
+      <div class="jcta__intro">
+                <h2 id="branding-brief-h">Tell us about your brand</h2>
+        <p class="jcta__sub">Send us your site or whatever you have. We send back a short review: what your brand says today, where it falls short and what we’d fix first.</p>
+      </div>
+      <div class="jcta__body">
+        <div class="jcta__ok" role="status" tabindex="-1" hidden data-gok><p>Thank you. We have your message and will reply by email.</p></div>
+        <form class="jform" action="https://formspree.io/f/xdennklr" method="POST" aria-label="Brand review request" novalidate data-gform data-msg-topics="Please choose at least one." data-msg-sending="Sending...">
+          <div class="jf"><label for="bf-name">Name<b aria-hidden="true"> *</b></label><input id="bf-name" name="name" type="text" autocomplete="name" required maxlength="200"></div><div class="jform__row"><div class="jf"><label for="bf-co">Company<b aria-hidden="true"> *</b></label><input id="bf-co" name="company" type="text" autocomplete="organization" required maxlength="200"></div><div class="jf"><label for="bf-role">Job title</label><input id="bf-role" name="role" type="text" autocomplete="organization-title" maxlength="200"></div></div><div class="jform__row"><div class="jf"><label for="bf-mail">Work email<b aria-hidden="true"> *</b></label><input id="bf-mail" name="email" type="email" autocomplete="email" required maxlength="200"></div><div class="jf"><label for="bf-site">Website or social page</label><input id="bf-site" name="website" type="text" maxlength="300"></div></div><fieldset class="jfs"><legend>Where is your business now<b aria-hidden="true"> *</b></legend><div class="jchips"><label class="jchip"><input type="radio" name="stage" value="Launching something new" required><span>Launching something new</span></label><label class="jchip"><input type="radio" name="stage" value="Outgrowing our brand" required><span>Outgrowing our brand</span></label><label class="jchip"><input type="radio" name="stage" value="Merging or changing direction" required><span>Merging or changing direction</span></label><label class="jchip"><input type="radio" name="stage" value="Adding products or locations" required><span>Adding products or locations</span></label></div></fieldset><fieldset class="jfs" data-gtopics><legend>What can we help with<b aria-hidden="true"> *</b></legend><div class="jchips"><label class="jchip"><input type="checkbox" name="topics" value="Brand strategy"><span>Brand strategy</span></label><label class="jchip"><input type="checkbox" name="topics" value="Identity system"><span>Identity system</span></label><label class="jchip"><input type="checkbox" name="topics" value="Visual identity"><span>Visual identity</span></label><label class="jchip"><input type="checkbox" name="topics" value="Voice and messaging"><span>Voice and messaging</span></label><label class="jchip"><input type="checkbox" name="topics" value="Brand guidelines"><span>Brand guidelines</span></label><label class="jchip"><input type="checkbox" name="topics" value="Brand experiences"><span>Brand experiences</span></label><label class="jchip"><input type="checkbox" name="topics" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset><fieldset class="jfs"><legend>Where the brand needs to work</legend><div class="jchips"><label class="jchip"><input type="checkbox" name="touchpoints" value="Website"><span>Website</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="App or product"><span>App or product</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="Sales materials"><span>Sales materials</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="Packaging or merchandise"><span>Packaging or merchandise</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="Signs and spaces"><span>Signs and spaces</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="Social media"><span>Social media</span></label><label class="jchip"><input type="checkbox" name="touchpoints" value="Events"><span>Events</span></label></div></fieldset><div class="jf"><label for="bf-not">What isn’t working today</label><textarea id="bf-not" name="not_working" rows="4" maxlength="10000" aria-describedby="bf-not-h"></textarea><p class="jf__hint" id="bf-not-h">For example, people don’t understand what we do</p></div><div class="jf"><label for="bf-keep">What should we keep</label><textarea id="bf-keep" name="keep" rows="4" maxlength="10000" aria-describedby="bf-keep-h"></textarea><p class="jf__hint" id="bf-keep-h">A name, logo, color or anything customers already recognize</p></div><fieldset class="jfs"><legend>When you need it</legend><div class="jchips"><label class="jchip"><input type="radio" name="timing" value="As soon as possible"><span>As soon as possible</span></label><label class="jchip"><input type="radio" name="timing" value="1 to 3 months"><span>1 to 3 months</span></label><label class="jchip"><input type="radio" name="timing" value="3 to 6 months"><span>3 to 6 months</span></label><label class="jchip"><input type="radio" name="timing" value="Just exploring"><span>Just exploring</span></label></div></fieldset>
+          <label class="jconsent"><input type="checkbox" name="consent" value="agreed" required><span>I agree to the <a href="/privacy/" target="_blank" rel="noopener">privacy policy</a>.<b aria-hidden="true"> *</b></span></label>
+          <input type="hidden" name="_language" value="en">
+          <input type="hidden" name="_subject" value="New inquiry from Raft Design: Branding page (EN)">
+          <input type="hidden" name="source" value="/services/branding/">
+          <input type="hidden" name="form" value="branding">
+          <div class="ct-honey" aria-hidden="true"><label for="gf-honey">Leave this field empty</label><input id="gf-honey" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <p class="jform__err" role="alert" hidden data-gerr>Something went wrong. Please try again, or email us directly at <a href="mailto:hello@raftdesign.studio">hello@raftdesign.studio</a>.</p>
+          <p class="jf__hint jform__req"><b aria-hidden="true">*</b> is required.</p>
+          <button class="action jform__submit" type="submit" data-gsubmit><span data-glabel>Send us your brand</span> <span class="icon icon--arrow" aria-hidden="true"></span></button>
+        </form>
+      </div>
     </div>
-  </div>
-  <div class="work-footer__bar">
+  </section>
+<section class="sv-related" aria-label="Related services" data-bg="#eef6fc" data-fg="#171916"><ul><li><a class="sv-panel sv-mist" href="/services/websites/"><img src="/assets/websites/walnuts-desktop.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">Websites</h3><p class="t-body-lg">The place most people will meet your new brand.</p><span class="action">Explore Websites <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li><li><a class="sv-panel sv-mist" href="/services/design-systems/"><img src="/assets/design-systems/panel-digital.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">Design Systems</h3><p class="t-body-lg">Shared rules and working pieces that keep the brand consistent.</p><span class="action">Explore Design Systems <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li></ul></section>
+</main>
+<footer class="work-footer work-footer--bar sv-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
+<div class="work-footer__bar">
     <a class="logo" href="#top" aria-label="Raft, back to top">RAFT</a>
     <span>© 2026 Raft Design LLC</span>
     <span>Hollywood, Los Angeles, CA.</span>
     <a class="action" href="#top">Back to top <span class="icon icon--arrow" aria-hidden="true"></span></a>
   </div>
 </footer>
+<script>document.querySelectorAll('[data-accordion] .accordion__button').forEach(function(b,i){if(i){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;}});</script>
 <script src="/js/home.js" defer></script>
-<script src="/js/reveal.js" defer></script>
-<script src="/js/service-slides.js" defer></script>
+<script src="/js/tnav.js" defer></script>
+<script src="/js/global-form.js" defer></script>
+<script>
+/* Cross-fade every 1.5s; a video holds for 5s. Runs only while on screen. With reduced motion on, the first slide stays. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-hero-slides]').forEach(function (box) {
+  var slides = box.children, i = 0, timer = null;
+  Array.prototype.forEach.call(slides, function (el) { if (el.tagName === 'IMG') el.loading = 'eager'; });
+  function play(el) { if (el.tagName !== 'VIDEO') return; el.currentTime = 0; var p = el.play(); if (p) p.catch(function () {}); }
+  function wait() { timer = setTimeout(next, slides[i].tagName === 'VIDEO' ? 5000 : 1500); }
+  function next() {
+    var n = (i + 1) % slides.length, old = slides[i];
+    if (slides[n].tagName === 'IMG' && !slides[n].complete) return wait();
+    old.classList.remove('is-on'); slides[n].classList.add('is-on'); play(slides[n]); i = n;
+    setTimeout(function () { if (old.tagName === 'VIDEO' && slides[i] !== old) old.pause(); }, 800);
+    wait();
+  }
+  slides[0].classList.add('is-on'); box.classList.add('is-running');
+  new IntersectionObserver(function (es) {
+    clearTimeout(timer);
+    if (es[0].isIntersecting) { play(slides[i]); wait(); } else if (slides[i].tagName === 'VIDEO') slides[i].pause();
+  }, { threshold: .25 }).observe(box);
+});
+</script>
 </body>
 </html>

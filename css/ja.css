@@ -81,3 +81,5 @@ html[lang="ja"] .about__p, html[lang="ja"] .about__list { font-size: clamp(18px,
 .ja-banner__cta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: var(--fs-lead); line-height: 1.375; font-weight: 500; color: inherit; text-decoration: none; }
 .ja-banner__cta svg { flex: none; }
 .ja-banner__cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+html[lang="ja"] .accordion__num { white-space: nowrap; }
+html[lang="ja"] .offer__name { word-break: keep-all; }

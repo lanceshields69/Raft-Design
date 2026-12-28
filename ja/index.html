@@ -162,6 +162,32 @@
         <a class="action about__more" href="/ja/about/">Raftについて詳しく見る <span class="icon icon--arrow" aria-hidden="true"></span></a>
       </div>
     </div>
+    <div class="logo-marquee">
+      <p class="section-tag">これまでのクライアント</p>
+      <button class="logo-marquee__pause" type="button" aria-pressed="false" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed') !== 'true')">ロゴのスクロールを停止</button>
+      <div class="logo-marquee__view">
+        <div class="logo-marquee__set">
+          <span class="client"><img src="/images/Walmart.svg" alt="Walmart" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/Trident.svg" alt="Trident" style="--w:142px" loading="lazy"></span>
+          <span class="client"><img src="/images/YLOH.svg" alt="YLOH" style="--w:104px" loading="lazy"></span>
+          <span class="client"><img src="/images/Red_bulL.svg" alt="Red Bull" style="--w:110px" loading="lazy"></span>
+          <span class="client"><img src="/images/HitachI.svg" alt="Hitachi" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/LEGALON.svg" alt="LegalOn" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/FITBIT.svg" alt="Fitbit" style="--w:104px" loading="lazy"></span>
+          <span class="client"><img src="/images/Adobe.svg" alt="Adobe" style="--w:100px" loading="lazy"></span>
+        </div>
+        <div class="logo-marquee__set" aria-hidden="true">
+          <span class="client"><img src="/images/Walmart.svg" alt="" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/Trident.svg" alt="" style="--w:142px" loading="lazy"></span>
+          <span class="client"><img src="/images/YLOH.svg" alt="" style="--w:104px" loading="lazy"></span>
+          <span class="client"><img src="/images/Red_bulL.svg" alt="" style="--w:110px" loading="lazy"></span>
+          <span class="client"><img src="/images/HitachI.svg" alt="" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/LEGALON.svg" alt="" style="--w:128px" loading="lazy"></span>
+          <span class="client"><img src="/images/FITBIT.svg" alt="" style="--w:104px" loading="lazy"></span>
+          <span class="client"><img src="/images/Adobe.svg" alt="" style="--w:100px" loading="lazy"></span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Selected projects -->
@@ -228,40 +254,21 @@
 
   <!-- Clients + offerings -->
   <section class="section offer" data-bg="#a999eb" data-fg="#171916">
-    <p class="section-tag">これまでのクライアント</p>
-    <div class="clients">
-      <span class="client"><img src="/images/Walmart.svg" alt="Walmart" style="--w:128px" loading="lazy"></span>
-      <span class="client"><img src="/images/Trident.svg" alt="Trident" style="--w:142px" loading="lazy"></span>
-      <span class="client"><img src="/images/YLOH.svg" alt="YLOH" style="--w:104px" loading="lazy"></span>
-      <span class="client"><img src="/images/Red_bulL.svg" alt="Red Bull" style="--w:110px" loading="lazy"></span>
-      <span class="client"><img src="/images/HitachI.svg" alt="Hitachi" style="--w:128px" loading="lazy"></span>
-      <span class="client"><img src="/images/LEGALON.svg" alt="LegalOn" style="--w:128px" loading="lazy"></span>
-      <span class="client"><img src="/images/FITBIT.svg" alt="Fitbit" style="--w:104px" loading="lazy"></span>
-      <span class="client"><img src="/images/Adobe.svg" alt="Adobe" style="--w:100px" loading="lazy"></span>
-    </div>
-
     <div id="services">
       <p class="section-tag offer__index">サービス</p>
       <div class="offer__grid">
         <div class="offer__copy">
-          <h2 class="t-h2-md" data-split>成長するビジネスのために、ブランド、ウェブサイト、アプリをデザインします。</h2>
-          <p class="t-body-lg">新しいブランドを立ち上げる。既存のブランドを磨く。経験豊富なデザインの支援を、いつでも頼れる状態にする。どのサービスも、スコープと価格が明確です。</p>
-          <a class="action" href="#contact">最適なサービスを見つける <span class="icon icon--arrow" aria-hidden="true"></span></a>
+          <h2 class="t-h2-md" data-split>成長するビジネスが、個性あるブランド、デジタル体験、そして持続する認知を築けるよう支援します。</h2>
+          <a class="action" href="services/">サービスを見る <span class="icon icon--arrow" aria-hidden="true"></span></a>
         </div>
-        <div class="accordion" data-accordion>
-          <div class="accordion__item">
-            <button class="accordion__button" type="button" aria-expanded="true" aria-controls="offer-1"><span class="accordion__num">01</span><span class="accordion__title">ブランドを立ち上げる</span><span class="icon icon--plus" aria-hidden="true"></span></button>
-            <p class="accordion__panel" id="offer-1">戦略、ネーミング、ビジュアルアイデンティティ、そしてデジタル上の拠点。確かな立ち上げのための土台をつくります。</p>
-          </div>
-          <div class="accordion__item">
-            <button class="accordion__button" type="button" aria-expanded="false" aria-controls="offer-2"><span class="accordion__num">02</span><span class="accordion__title">ブランドを磨く</span><span class="icon icon--plus" aria-hidden="true"></span></button>
-            <p class="accordion__panel" id="offer-2" hidden>既存のブランド、ウェブサイト、プロダクトに、明快さと一貫性をもたらします。</p>
-          </div>
-          <div class="accordion__item">
-            <button class="accordion__button" type="button" aria-expanded="false" aria-controls="offer-3"><span class="accordion__num">03</span><span class="accordion__title">走り続ける</span><span class="icon icon--plus" aria-hidden="true"></span></button>
-            <p class="accordion__panel" id="offer-3" hidden>経験豊富なデザインの支援を、必要なときに。ビジネスとともに成長する、距離の近いクリエイティブパートナーシップです。</p>
-          </div>
-        </div>
+        <ul class="accordion offer__services">
+          <li class="accordion__item"><a class="accordion__button" href="services/branding/"><span class="accordion__num">01</span><span class="accordion__title"><span class="offer__name">ブランディング</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          <li class="accordion__item"><a class="accordion__button" href="services/websites/"><span class="accordion__num">02</span><span class="accordion__title"><span class="offer__name">ウェブサイト</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          <li class="accordion__item"><a class="accordion__button" href="services/digital-product-design/"><span class="accordion__num">03</span><span class="accordion__title"><span class="offer__name">デジタルプロダクト<wbr>デザイン</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          <li class="accordion__item"><a class="accordion__button" href="services/design-systems/"><span class="accordion__num">04</span><span class="accordion__title"><span class="offer__name">デザインシステム</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          <li class="accordion__item"><a class="accordion__button" href="services/growth-marketing/"><span class="accordion__num">05</span><span class="accordion__title"><span class="offer__name">グロースマーケティング</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+          <li class="accordion__item"><a class="accordion__button" href="services/globalization/"><span class="accordion__num">06</span><span class="accordion__title"><span class="offer__name">グローバル展開</span></span><span class="icon icon--arrow" aria-hidden="true"></span></a></li>
+        </ul>
       </div>
     </div>
   </section>

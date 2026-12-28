@@ -1,5 +1,8 @@
 {
   "redirects": [
+    { "source": "/ja/services/marketing", "destination": "/ja/services/growth-marketing/", "permanent": true },
+    { "source": "/ja/services/marketing/", "destination": "/ja/services/growth-marketing/", "permanent": true },
+    { "source": "/ja/services/marketing/index.html", "destination": "/ja/services/growth-marketing/", "permanent": true },
     { "source": "/services/marketing", "destination": "/services/growth-marketing/", "permanent": true },
     { "source": "/services/marketing/", "destination": "/services/growth-marketing/", "permanent": true },
     { "source": "/services/marketing/index.html", "destination": "/services/growth-marketing/", "permanent": true },

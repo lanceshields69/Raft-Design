@@ -310,18 +310,19 @@
     ['websites', 'Websites', 'ウェブサイト'],
     ['digital-products', 'Digital Product Design', 'デジタルプロダクトデザイン'],
     ['design-systems', 'Design Systems', 'デザインシステム'],
-    ['marketing', 'Growth Marketing', 'マーケティング'],
+    ['marketing', 'Growth Marketing', 'グロースマーケティング'],
     ['globalization', 'Globalization', 'グローバル展開'],
   ];
   // Pages under /services/. Anything not listed jumps to its section on the Services page.
   const root = ja ? '/ja/services/' : '/services/';
   const pages = {
     branding: root + 'branding/',
+    websites: root + 'websites/',
     'digital-products': root + 'digital-product-design/',
-    marketing: root + (ja ? 'marketing/' : 'growth-marketing/'),
+    'design-systems': root + 'design-systems/',
+    marketing: root + 'growth-marketing/',
     globalization: root + 'globalization/',
   };
-  if (!ja) { pages['design-systems'] = '/services/design-systems/'; pages.websites = '/services/websites/'; }
 
   const menu = document.createElement('nav');
   menu.className = 'services-menu';

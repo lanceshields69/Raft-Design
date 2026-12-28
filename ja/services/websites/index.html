@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<title>ロサンゼルスのウェブサイトデザイン・開発｜Raft</title>
+<meta name="description" content="Raftは、成長するビジネスのウェブサイトをデザインし、構築します。コンテンツとデザインから、開発、CMSの設定、検索対策まで。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Barlow&family=Barlow+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/projects.css">
+<link rel="stylesheet" href="/css/studio.css">
+<link rel="stylesheet" href="/css/offerings.css">
+<link rel="stylesheet" href="/services/design-systems/mock.css">
+<link rel="stylesheet" href="/css/tnav.css">
+<link rel="stylesheet" href="/css/ja.css?v=1">
+<style>
+/* Revision 2. Content is visible on load: the site-wide page fade is switched off and no scroll reveals are loaded. */
+main { animation: none; }
+
+/* Section spacing comes from .of-section, the same as /services/. One heading style. */
+.of-section h2.of-h2-sm, .sv-panel h3.of-h2-sm { margin-top: 0; }
+.of-section .of-pillars { margin-top: var(--space-12); }
+.sv-wide { margin-top: var(--space-8); }
+.sv-parts { margin-top: var(--space-12); }
+.sv-duo { margin-top: var(--space-12); }
+.sv-cases { margin-top: var(--space-8); }
+.sv-table { margin-top: var(--space-8); }
+.st-cards--3 { padding-top: var(--space-8); }
+
+/* Hero */
+.sv-hero__inner { gap: var(--space-6); padding-block: var(--space-16); }
+@media (min-width: 50rem) { .sv-hero__inner { padding-block: var(--space-24); } }
+.sv-hero h1 { max-width: none; font-weight: 400; }
+/* Figma "H1 tag" (Raft - V2, node 108:173) */
+.sv-hero h1 .sv-tag { display: table; margin-bottom: var(--space-4); padding: var(--space-1) var(--space-3); border-radius: 4px; background: #aea1f2; color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 32px; letter-spacing: 0; }
+.sv-hero h1 .t-display { display: block; max-width: 12em; text-wrap: balance; }
+.sv-hero__lead { max-width: 34em; }
+.sv-showcase { padding-bottom: var(--space-4); }
+.sv-brands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sv-brands li:first-child { grid-column: 1 / -1; }
+@media (min-width: 50rem) {
+  .sv-brands { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--col-gap); }
+  .sv-brands li:first-child { grid-column: auto; }
+}
+.sv-brands img { aspect-ratio: 1000 / 683; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+
+/* What you get */
+.sv-part__visual { min-height: min-content; gap: var(--space-3); background: var(--color-paper); }
+.sv-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.sv-swatches .sv-chip { aspect-ratio: auto; height: var(--space-8); margin-bottom: var(--space-1); }
+.sv-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.sv-mosaic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+.sv-part__visual:has(.sv-mosaic) { padding: var(--space-3); gap: 0; }
+@media (min-width: 50rem) { .sv-part__visual:has(.sv-mosaic) { aspect-ratio: auto; align-self: stretch; } }
+
+/* Written rule beside DESIGN.md */
+.sv-rules { list-style: none; margin: 0; padding: 0; }
+.sv-rules li { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr); align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-rules .sv-chip { margin: 0; }
+.sv-duo__pane { justify-content: flex-start; }
+
+/* Case studies: screen plus specimen */
+.sv-case--low { padding-top: 0; }
+.sv-case__media { aspect-ratio: 3 / 2; margin-bottom: var(--space-3); }
+.sv-case__media img { object-position: top; }
+.sv-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); background: var(--color-paper); border-radius: var(--radius-media); }
+.sv-spec > :last-child { grid-column: 1 / -1; }
+.sv-spec .sv-chips { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-spec .sv-chip { width: var(--space-12); height: var(--space-12); aspect-ratio: auto; margin: 0; }
+.sv-spec__aa { font-size: var(--fs-media); line-height: 1.1; }
+.sv-barlow { font-family: 'Barlow', var(--font-sans); }
+.sv-barlow-c { font-family: 'Barlow Condensed', var(--font-sans); font-weight: 600; }
+.sv-spec__buttons { display: block; width: min(100%, 360px); height: auto; margin-top: var(--space-2); }
+.sv-panel img { aspect-ratio: 16 / 9; }
+.sv-wide--full img { aspect-ratio: auto; }
+.sv-case .action { justify-self: start; align-self: start; }
+@media (min-width: 50rem) { .sv-case { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
+@media (max-width: 49.99rem) { .sv-part__visual { aspect-ratio: auto; } }
+/* Lime section: fades in with the page color, as on /services/ */
+#ai .sv-duo__pane { background: var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+.sv-spec__type { display: block; width: auto; height: calc(var(--fs-media) * .68); margin-block: calc(var(--fs-media) * .21); }
+.sv-yloh-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-yloh-buttons img { width: 160px; max-width: 100%; height: auto; }
+.sv-todo { border: 1px dashed var(--rule); padding: var(--space-2) var(--space-3); margin-block: var(--space-2); }
+.sv-slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-media); }
+.sv-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-slides img { opacity: 0; transition: opacity 800ms ease; }
+.sv-slides img:first-child { opacity: 1; }
+.sv-slides.is-running img { opacity: 0; }
+.sv-slides.is-running img.is-on { opacity: 1; }
+</style>
+<style>
+/* Page tint and pill color, as given for this page */
+body { --bg: #f2f0ff; }
+.sv-mist:not(section), section .sv-mist:not(section) { background: var(--color-paper); }
+section.sv-mist { background: transparent; }
+/* No borders around boxes. Color swatches keep theirs, or the white ones would disappear. */
+.sv-fig img, .sv-brands img, .sv-mosaic img, .sv-duo__pane, .sv-slides, .sv-slides img, .sv-note, .sv-panel img { border: 0; }
+</style>
+<style>
+/* NEW on this page: desktop + phone device pairs. No existing block shows one screen at two widths. */
+.sw-devices { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8) var(--col-gap); padding-inline: var(--gutter); }
+.sw-pair { margin: 0; display: grid; grid-template-columns: minmax(0, 1440fr) minmax(0, 340fr); gap: var(--space-2); align-items: end; }
+.sw-pair figcaption { grid-column: 1 / -1; }
+.sw-pair img, .sw-pair .sv-ph { display: block; width: 100%; height: auto; border-radius: var(--radius-media); }
+.sw-desk { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-phone { aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+.sw-pair img.sw-phone[src*="tnc-phone"] { aspect-ratio: auto; }
+.sw-pair .sv-ph { padding: var(--space-1); }
+@media (min-width: 50rem) { .sw-devices--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Hero slideshow: the Design Systems page cross-fade, with video. */
+.sw-slides { position: relative; aspect-ratio: 8 / 5; overflow: hidden; border-radius: var(--radius-media); background: #ececec; }
+.sw-slides > * { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; opacity: 0; transition: opacity 800ms ease; }
+.sw-slides > video { object-position: top; }  /* square source: show the hero */
+.sw-slides > :first-child { opacity: 1; }
+.sw-slides.is-running > * { opacity: 0; }
+.sw-slides.is-running > .is-on { opacity: 1; }
+/* Case studies: same format as the Design Systems page. */
+.sv-cases { margin-top: var(--space-8); }
+.sv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--space-4); margin: var(--space-6) 0 var(--space-12); }
+.sv-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-stats dd { margin: 0; font-size: 40px; line-height: 1; letter-spacing: -.04em; }
+.sv-case--low { padding-top: 0; }
+.sv-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); background: var(--color-paper); border-radius: var(--radius-media); }
+.sv-spec > :last-child { grid-column: 1 / -1; }
+.sv-spec .sv-chips { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-spec .sv-chip { width: var(--space-12); height: var(--space-12); aspect-ratio: auto; margin: 0; }
+.sv-case .action { justify-self: start; align-self: start; }
+@media (min-width: 50rem) { .sv-case { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .sv-case__text { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; } }
+.sw-type { display: block; width: 100%; height: auto; margin-top: var(--space-2); border-radius: 4px; }
+.sw-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.sw-buttons img { display: block; max-width: 100%; height: auto; }
+.sw-credit { margin-top: var(--space-4); }
+/* Hero spacing: the same as the Design Systems page. */
+.sv-hero__inner { gap: var(--space-6); padding-block: var(--space-16); }
+@media (min-width: 50rem) { .sv-hero__inner { padding-block: var(--space-24); } }
+.sv-hero__inner { padding-bottom: calc(clamp(64px, 8vw, 128px) + 120px); } /* same as About */
+.sv-hero__lead { max-width: 34em; }
+.sv-hero h1 .t-display { max-width: 13em; }
+/* How it works: a drawing over each step; "From you" lines start level across the row. */
+.sv-step > img { display: block; width: 100%; height: auto; margin-bottom: var(--space-6); border-radius: 4px; }
+.sw-from { margin-top: var(--space-4); }
+@media (min-width: 64rem) { #how .sv-step { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { #how .st-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sv-how__intro { margin-top: var(--space-6); max-width: 34em; }
+/* What you get: one screen per part */
+.sw-visual { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; margin-bottom: var(--space-4); border-radius: var(--radius-media); }
+.sv-parts .sv-ph, .sw-ph { aspect-ratio: 4 / 3; margin-bottom: var(--space-4); align-content: center; }
+.sw-ph { margin: 0; }
+.sw-note { margin-top: var(--space-8); }
+.sw-run { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--col-gap); margin-top: var(--space-12); }
+@media (min-width: 50rem) { .sw-run { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw-run .sw-ph { aspect-ratio: 16 / 10; }
+.sw-run img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-every { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-12); }
+@media (min-width: 50rem) { .sw-every { max-width: 1100px; margin-inline: auto; } }
+.sw-case { margin-top: var(--space-8); }
+.sw-case__text { margin-top: var(--space-8); }
+.sw-four { grid-template-columns: minmax(0, 1fr); }
+.sw-more { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16) var(--col-gap); margin-top: var(--space-16); }
+@media (min-width: 50rem) { .sw-more { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sw-shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.sw-credit { margin-bottom: var(--space-4); color: var(--muted); }
+@media (min-width: 50rem) { .sw-four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>
+<link rel="canonical" href="https://raftdesign.studio/ja/services/websites/">
+<link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/websites/">
+<link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/websites/">
+<link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/websites/">
+<meta property="og:site_name" content="Raft Design">
+<meta property="og:title" content="ウェブサイト｜Raft Design">
+<meta property="og:description" content="Raftは、成長するビジネスのウェブサイトをデザインし、構築します。コンテンツとデザインから、開発、CMSの設定、検索対策まで。">
+<meta property="og:image" content="https://raftdesign.studio/images/share/websites.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="ウェブサイト：選ばれるためのウェブサイト">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://raftdesign.studio/ja/services/websites/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ウェブサイト｜Raft Design">
+<meta name="twitter:description" content="Raftは、成長するビジネスのウェブサイトをデザインし、構築します。コンテンツとデザインから、開発、CMSの設定、検索対策まで。">
+<meta name="twitter:image" content="https://raftdesign.studio/images/share/websites.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "ウェブサイト",
+  "serviceType": "ウェブサイト",
+  "url": "https://raftdesign.studio/ja/services/websites/",
+  "description": "Raftは、成長するビジネスのウェブサイトをデザインし、構築します。コンテンツとデザインから、開発、CMSの設定、検索対策まで。",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://raftdesign.studio/#organization",
+    "name": "Raft Design",
+    "url": "https://raftdesign.studio/"
+  },
+  "areaServed": [
+    "US",
+    "JP"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "サービス",
+      "item": "https://raftdesign.studio/ja/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ウェブサイト",
+      "item": "https://raftdesign.studio/ja/services/websites/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "ウェブサイトの費用はいくらですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ページの種類の数、すでにあるコンテンツの量、連携が必要なシステムによって変わります。最初の打ち合わせのあとに範囲と費用を決めます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "期間はどのくらいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "規模とコンテンツでスケジュールが決まります。範囲が固まった時点で日程を合意します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どのプラットフォームを使いますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "多くの場合はWordPressで、オンラインショップにはWooCommerceを使います。誰が更新するか、何を販売するかに合わせて選びます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "リニューアルで検索順位は下がりませんか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "古いURLが使えなくなると、順位が下がることがあります。公開前にすべて対応表を作ってリダイレクトし、公開後に確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "自分たちでサイトを編集できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。日々の更新内容に合わせて編集画面を設定し、チームの皆さまに使い方をご説明します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ほかの言語に対応できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。最初から計画に組み込めます。新しい市場への取り組み方は、グローバリゼーションのページをご覧ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ホスティングも対応していますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "選定をお手伝いし、安全で迷わず更新できるように設定します。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-work page-offerings" id="top">
+<div class="site-header" data-site-header>
+  <header class="header">
+    <a class="logo" href="/ja/" aria-label="Raft ホーム">RAFT</a>
+    <nav class="nav-main" aria-label="メインナビゲーション">
+      <a class="nav-link" href="/ja/projects/">プロジェクト</a>
+      <a class="nav-link" href="/ja/services/" aria-current="page">サービス</a>
+      <a class="nav-link" href="/ja/about/">Raftについて</a>
+    </nav>
+    <div class="header__end"><a class="nav-link nav-cta" href="/ja/contact/">お問い合わせ</a>
+<div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/services/websites/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <nav class="nav-mobile" id="mobile-nav" aria-label="モバイルナビゲーション" hidden>
+    <a class="nav-link" href="/ja/projects/">プロジェクト</a>
+      <a class="nav-link" href="/ja/services/" aria-current="page">サービス</a>
+      <a class="nav-link" href="/ja/about/">Raftについて</a>
+    <a class="nav-link" href="/ja/contact/">お問い合わせ</a>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/services/websites/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div>
+  </nav>
+</div>
+<main>
+<section class="sv-hero" id="hero" data-bg="#f2f0ff" data-fg="#171916">
+<div class="header-spacer" aria-hidden="true"></div>
+<div class="sv-hero__inner">
+<h1><span class="sv-tag">ウェブサイト</span> <span class="t-display">選ばれるためのウェブサイト</span></h1>
+<p class="t-statement sv-hero__lead">成長するビジネスのウェブサイトを、最初のコンテンツ計画から、公開後にチームが使う編集画面まで、デザインし構築します。</p>
+</div>
+</section>
+<section class="sv-showcase" data-bg="#f2f0ff" data-fg="#171916" style="padding-inline:0">
+<div style="padding-inline:var(--gutter)"><div class="sw-slides" data-hero-slides><video src="/images/svc-trident.mp4" aria-label="動いているTrident Rubberのウェブサイト" muted playsinline preload="auto" width="1280" height="720"></video><img src="/images/walnuts-2.webp" alt="California Walnutsのレシピページ" width="1600" height="1200"><img src="/images/walnuts-3.webp" alt="California Walnutsのウェブサイトのページ" width="1600" height="1200" loading="lazy"><img src="/images/walnuts-4.webp" alt="California Walnutsのレシピ詳細ページ" width="1600" height="1200" loading="lazy"><img src="/images/TNC-3.jpg" alt="デスクトップとモバイルに表示したThat’s Not Coolのウェブサイト" width="1600" height="1200" loading="lazy"><img src="/images/TNC-5.jpg" alt="That’s Not Coolのキャンペーングラフィック" width="1600" height="1200" loading="lazy"><img src="/images/TNC-4.jpg" alt="That’s Not Coolのモバイルとデスクトップのページ" width="1600" height="1200" loading="lazy"></div></div>
+</section>
+<nav class="tnav" aria-labelledby="tnav-t" data-tnav><div class="tnav__in"><p class="tnav__t" id="tnav-t">このページの内容</p><ol><li><a href="#when"><span class="n">01</span>必要になるとき</a></li><li><a href="#work"><span class="n">02</span>事例</a></li><li><a href="#get"><span class="n">03</span>お届けするもの</a></li><li><a href="#search"><span class="n">04</span>検索</a></li><li><a href="#how"><span class="n">05</span>進め方</a></li><li><a href="#start"><span class="n">06</span>始め方</a></li><li><a href="#faq"><span class="n">07</span>よくある質問</a></li></ol><span class="tnav__bar" aria-hidden="true"></span></div></nav>
+<section class="of-section " id="when" data-bg="#f2f0ff" data-fg="#171916">
+<div class="sv-pair">
+<figure class="sv-fig sv-pair__media"><img src="/assets/websites/trident-megamenu.webp" alt="製品カテゴリを表示した、Trident Rubberのナビゲーションメニュー" width="1600" height="902" loading="lazy"><figcaption class="sv-cap t-small">Trident Rubber：製品ナビゲーション</figcaption></figure>
+<div><h2 class="of-h2-sm sv-flush">必要になるとき</h2><ul class="sv-rows t-body-lg"><li>お客様から、ウェブサイトの印象よりずっと良い会社だと言われます。</li><li>スマートフォンでサイトが使いにくい。</li><li>あなたが扱うものを探す人が、先に競合を見つけます。</li><li>開発者がいないと、チームで更新できません。</li><li>製品、拠点、言語が増えるのに、うまく掲載できる場所がありません。</li></ul></div>
+</div>
+</section>
+<section class="of-section " id="work" data-bg="#f2f0ff" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">事例</h2>
+<div class="sv-cases"><article class="sv-case"><figure class="sv-fig sv-case__media"><img src="/assets/websites/walnuts-desktop.webp" alt="くるみとケールのサラダが載った、California Walnutsのホームページ" width="1370" height="856" loading="lazy"></figure><div class="sv-spec"><div><p class="t-label">書体</p><img class="sw-type" src="/assets/websites/walnuts-type.webp" alt="California Walnutsの見出し書体：For the best simple meal ever" width="890" height="74" loading="lazy"></div><div><p class="t-label">カラー</p><div class="sv-chips" role="img" aria-label="くるみ色の茶とゴールド"><span class="sv-chip" style="background:#63301a"></span><span class="sv-chip" style="background:#eeb80b"></span></div></div><div><p class="t-label">コンポーネント</p><div class="sw-buttons"><img src="/assets/websites/walnuts-button-recipes.webp" alt="ゴールドの「View Recipes」ボタン" width="151" height="46" loading="lazy"><img src="/assets/websites/walnuts-button-subscribe.webp" alt="茶色の「Subscribe」ボタン" width="131" height="34" loading="lazy"></div></div></div><h3 class="project-card__title sv-case__name">California Walnuts</h3><p class="t-statement">まったく異なる読者に向けた、1つのサイト</p><div class="sv-case__text"><p class="t-body sv-case__body">家庭で料理する人、医療・栄養の専門家、外食産業、生産者、業界関係者が、同じサイトを訪れます。それぞれが必要な情報にたどり着けるように、構成とビジュアルシステムを刷新しました。Raft設立前に所属したスタジオで、創業者がリードしたプロジェクトです。</p><dl class="sv-stats"><div><dt class="t-small">ウェブサイトのアクセス増加</dt><dd>120%</dd></div><div><dt class="t-small">1つのサイトで応える読者層</dt><dd>5</dd></div></dl></div><a class="action" href="/ja/projects/california-walnuts/">California Walnutsの事例を読む <span class="icon icon--arrow" aria-hidden="true"></span></a></article><article class="sv-case sv-case--low"><figure class="sv-fig sv-case__media"><img src="/assets/websites/tnc-desktop.webp" alt="That’s Not Coolのホームページ" style="object-position:25% top" width="1440" height="800" loading="lazy"></figure><div class="sv-spec"><div><p class="t-label">書体</p><img class="sw-type" src="/assets/websites/tnc-type.webp" alt="That’s Not Coolの見出し書体：1 in 4 dating teens is abused through technology" width="965" height="135" loading="lazy"></div><div><p class="t-label">カラー</p><div class="sv-chips" role="img" aria-label="ネイビー、ティール、イエロー"><span class="sv-chip" style="background:#183058"></span><span class="sv-chip" style="background:#386060"></span><span class="sv-chip" style="background:#f0f808"></span></div></div><div><p class="t-label">コンポーネント</p><div class="sw-buttons"><img src="/assets/websites/tnc-buttons.webp" alt="カテゴリボタン：See All、Cool School、A Better Me" width="387" height="41" loading="lazy"></div></div></div><h3 class="project-card__title sv-case__name">That’s Not Cool</h3><p class="t-statement">深刻な問題を、10代自身の言葉で</p><div class="sv-case__text"><p class="t-body sv-case__body">Futures Without Violenceは、10代がデジタル上の人間関係にひそむ有害な行動に気づけるよう、支援したいと考えていました。新しいサイトでは、共有しやすい調査結果と、10代自身がつくったストーリーを組み合わせました。Raft設立前に所属したスタジオで、創業者がリードしたプロジェクトです。</p><dl class="sv-stats"><div><dt class="t-small">ウェブサイトのアクセス増加</dt><dd>230%</dd></div><div><dt class="t-small">SNSでのシェア増加</dt><dd>155%</dd></div><div><dt class="t-small">Webby賞</dt><dd>1</dd></div></dl></div><a class="action" href="/ja/projects/thats-not-cool/">That’s Not Coolの事例を読む <span class="icon icon--arrow" aria-hidden="true"></span></a></article></div>
+</section>
+<section class="of-section " id="get" data-bg="#f2f0ff" data-fg="#171916">
+<div><h2 class="of-h2-sm sv-flush">最初の構成案から公開まで</h2></div>
+<ul class="sv-parts"><li><img class="sw-visual" src="/assets/websites/sitemap.webp" alt="誰のためのサイトか、何をする必要があるか、ページ構成を示すTrident Rubberのサイトマップ" width="1200" height="900" loading="lazy"><h3 class="t-lead">コンテンツ戦略</h3><p class="t-body">誰のためのサイトか、何を知る必要があるか、ページ構成</p></li><li><img class="sw-visual" src="/assets/websites/part-design.webp" alt="Trident Rubberのホームページデザイン" width="1200" height="900" loading="lazy"><h3 class="t-lead">ウェブデザイン</h3><p class="t-body">ブランドに基づく、デスクトップとスマートフォンのレイアウト</p></li><li><img class="sw-visual" src="/assets/websites/trident-hose-finder.webp" alt="「Long runs and bends」を選んだTridentのホース検索ツール" width="1200" height="900" loading="lazy"><h3 class="t-lead">インタラクティブな体験</h3><p class="t-body">製品検索、モーション、選ぶ助けになるツール</p></li><li><img class="sw-visual" src="/assets/websites/part-content.webp" alt="Trident Rubberの「Expert Advice」ページ" width="1200" height="900" loading="lazy"><h3 class="t-lead">コンテンツ制作</h3><p class="t-body">ページの原稿、画像の方向性、サイトを満たす素材</p></li><li><img class="sw-visual" src="/assets/websites/part-build.webp" alt="ドイツ語版ホームページに開いたTrident Rubberの言語メニュー" width="1200" height="900" loading="lazy"><h3 class="t-lead">フロントエンド・バックエンド開発</h3><p class="t-body">速くてレスポンシブなページと、それを支える仕組み</p></li><li><img class="sw-visual" src="/assets/websites/cms.webp" alt="Trident Rubberの製品カテゴリを編集するWordPressの画面" width="1600" height="1192" loading="lazy"><h3 class="t-lead">CMSの実装</h3><p class="t-body">チームに合わせて設定した編集画面と、使い方の説明</p></li></ul>
+<p class="t-lead sw-note">創業者が手がけたウェブサイトは、Webby賞を受賞しています。</p>
+</section>
+<section class="of-section " id="search" data-bg="#f2f0ff" data-fg="#171916">
+<div class="sv-pair sv-pair--flip">
+<div><h2 class="of-h2-sm sv-flush">見つかるようにつくる</h2><p class="t-body-lg sv-gap">今は、検索エンジンだけでなく、AIツールにも質問する時代です。すべてのページに、明確な構成、実際の質問へのわかりやすい答え、機械が読み取る構造化データを用意します。読み込みの速さも保ちます。順位を約束できる人はいませんが、理解されやすいサイトはつくれます。</p></div>
+<figure class="sv-fig "><img src="/assets/websites/trident-faqs.webp" alt="Trident Rubberのよくある質問ページ" width="1600" height="1000" loading="lazy"><figcaption class="sv-cap t-small">Trident Rubber：よくある質問ページ</figcaption></figure>
+</div>
+</section>
+<section class="of-section " id="how" data-bg="#f2f0ff" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">進め方</h2>
+<p class="t-body-lg sv-how__intro">ウェブサイトは4つのステップで進みます。各ステップで成果物をご覧いただけるので、直しやすいうちに方向を変えられます。</p>
+<ol class="st-cards sv-ol sw-four"><li class="st-card sv-step"><img src="/assets/websites/how-plan.svg" alt="サイト構成図の線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">01</span><h3>計画する</h3><p>事業を理解し、サイトが果たすべき役割を合意します。お客様はどんな人か、購入前に何を尋ねるか、今のサイトはどこで期待を裏切っているかを話し合います。競合と、人が何を検索しているかも調べます。このステップの終わりには、サイトマップ、ページごとの構成案、明確な作業範囲が揃います。</p><p class="sw-from">ご用意いただくもの：数回の打ち合わせの時間と、現行サイトやアクセス解析の閲覧権限。</p></li><li class="st-card sv-step"><img src="/assets/websites/how-design.svg" alt="ページデザインの線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">02</span><h3>デザインする</h3><p>早い段階で、実際の内容が入ったページをご覧いただきます。通常はホームページと、サービスまたは製品のページなど、最も重要なページから始め、スマートフォンとデスクトップを同時にデザインします。方向性が固まったら、サイト全体に展開します。</p><p class="sw-from">ご用意いただくもの：率直なフィードバックと、最終判断ができる方。</p></li><li class="st-card sv-step"><img src="/assets/websites/how-build.svg" alt="サイトを組み立てている線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">03</span><h3>構築する</h3><p>サイトを開発し、実機で検証し、チームが使う編集画面を設定します。あわせて、表示速度、フォーム、基本的なアクセシビリティを確認します。非公開のリンクをお渡しするので、ほかの人が見る前に実際に操作して確かめられます。</p><p class="sw-from">ご用意いただくもの：確定原稿と写真、事実関係の確認。</p></li><li class="st-card sv-step"><img src="/assets/websites/how-launch.svg" alt="公開されるサイトの線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">04</span><h3>公開する</h3><p>古いURLをリダイレクトし、検索の設定を確認して、サイトを公開します。その後、チームの皆さまに更新方法をご説明します。使われ方を見ながらページの改善をお手伝いすることも、社内で運用していただくこともできます。</p></li></ol>
+</section>
+<section class="of-section " id="start" data-bg="#f2f0ff" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">始め方</h2>
+<table class="sv-table"><thead><tr><th scope="col" class="t-label">まずはここから</th><th scope="col" class="t-label">こんなときに</th></tr></thead><tbody><tr><th scope="row" class="t-statement">ウェブサイト診断</th><td class="t-body-lg">サイトはあるが、何が足を引っ張っているのかわからない</td></tr><tr><th scope="row" class="t-statement">新規ウェブサイト</th><td class="t-body-lg">今のサイトが事業に合わなくなった</td></tr><tr><th scope="row" class="t-statement">継続サポート</th><td class="t-body-lg">サイトに大きな問題はなく、着実に改善したい</td></tr></tbody></table>
+</section>
+<section class="of-section of-faq" id="faq" data-bg="#f2f0ff" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm sv-flush">よくある質問</h2></div>
+<div class="sv-body sv-body--flush"><div class="of-accordion" data-accordion><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-1"><span class="accordion__num" aria-hidden="true">01</span><span class="accordion__title">ウェブサイトの費用はいくらですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-1"><p>ページの種類の数、すでにあるコンテンツの量、連携が必要なシステムによって変わります。最初の打ち合わせのあとに範囲と費用を決めます。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-2"><span class="accordion__num" aria-hidden="true">02</span><span class="accordion__title">期間はどのくらいですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-2"><p>規模とコンテンツでスケジュールが決まります。範囲が固まった時点で日程を合意します。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-3"><span class="accordion__num" aria-hidden="true">03</span><span class="accordion__title">どのプラットフォームを使いますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-3"><p>多くの場合はWordPressで、オンラインショップにはWooCommerceを使います。誰が更新するか、何を販売するかに合わせて選びます。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-4"><span class="accordion__num" aria-hidden="true">04</span><span class="accordion__title">リニューアルで検索順位は下がりませんか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-4"><p>古いURLが使えなくなると、順位が下がることがあります。公開前にすべて対応表を作ってリダイレクトし、公開後に確認します。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-5"><span class="accordion__num" aria-hidden="true">05</span><span class="accordion__title">自分たちでサイトを編集できますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-5"><p>はい。日々の更新内容に合わせて編集画面を設定し、チームの皆さまに使い方をご説明します。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-6"><span class="accordion__num" aria-hidden="true">06</span><span class="accordion__title">ほかの言語に対応できますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-6"><p>はい。最初から計画に組み込めます。新しい市場への取り組み方は、 <a href="/ja/services/globalization/">グローバリゼーション</a> のページをご覧ください。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-7"><span class="accordion__num" aria-hidden="true">07</span><span class="accordion__title">ホスティングも対応していますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-7"><p>選定をお手伝いし、安全で迷わず更新できるように設定します。</p></div></div></div></div>
+</div>
+</section>
+<section class="of-section sv-ruled" id="closing" data-bg="#f2f0ff" data-fg="#171916">
+<h2 class="t-h2-cta sv-close__h">事業にふさわしいウェブサイトを</h2><p class="t-lead sv-gap">今のサイトをお送りいただき、うまくいっていない点を聞かせてください。</p><a class="action sv-gap" href="/ja/contact/">相談する <span class="icon icon--arrow" aria-hidden="true"></span></a>
+</section>
+<section class="sv-related" aria-label="関連サービス" data-bg="#f2f0ff" data-fg="#171916"><ul><li><a class="sv-panel sv-mist" href="/ja/services/branding/"><img src="/assets/design-systems/panel-branding.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">ブランディング</h3><p class="t-body-lg">ウェブサイトの土台となる、アイデンティティとボイス。</p><span class="action">ブランディングのサービスを見る <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li><li><a class="sv-panel sv-mist" href="/ja/services/growth-marketing/"><img src="/images/walnuts-3.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">グロースマーケティング</h3><p class="t-body-lg">人をサイトに呼び込む、検索、コンテンツ、キャンペーン。</p><span class="action">グロースマーケティングのサービスを見る <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li></ul></section>
+</main>
+<footer class="work-footer work-footer--bar sv-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
+<div class="work-footer__bar">
+    <a class="logo" href="#top" aria-label="Raft、ページの先頭へ">RAFT</a>
+    <span>© 2026 Raft Design LLC</span>
+    <span>Hollywood, Los Angeles, CA.</span>
+    <a class="action" href="/ja/privacy/">プライバシーポリシー</a>
+    <a class="action" href="#top">ページの先頭へ <span class="icon icon--arrow" aria-hidden="true"></span></a>
+  </div>
+</footer>
+<script>document.querySelectorAll('[data-accordion] .accordion__button').forEach(function(b,i){if(i){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;}});</script>
+<script src="/js/home.js" defer></script>
+<script src="/js/tnav.js" defer></script>
+<script>
+/* Cross-fade every 2.5s; a video holds for 5s. Runs only while on screen. With reduced motion on, the first slide stays. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-hero-slides]').forEach(function (box) {
+  var slides = box.children, i = 0, timer = null;
+  Array.prototype.forEach.call(slides, function (el) { if (el.tagName === 'IMG') el.loading = 'eager'; });
+  function play(el) { if (el.tagName !== 'VIDEO') return; el.currentTime = 0; var p = el.play(); if (p) p.catch(function () {}); }
+  function wait() { timer = setTimeout(next, slides[i].tagName === 'VIDEO' ? 5000 : 2500); }
+  function next() {
+    var n = (i + 1) % slides.length, old = slides[i];
+    if (slides[n].tagName === 'IMG' && !slides[n].complete) return wait();
+    old.classList.remove('is-on'); slides[n].classList.add('is-on'); play(slides[n]); i = n;
+    setTimeout(function () { if (old.tagName === 'VIDEO' && slides[i] !== old) old.pause(); }, 800);
+    wait();
+  }
+  slides[0].classList.add('is-on'); box.classList.add('is-running');
+  new IntersectionObserver(function (es) {
+    clearTimeout(timer);
+    if (es[0].isIntersecting) { play(slides[i]); wait(); } else if (slides[i].tagName === 'VIDEO') slides[i].pause();
+  }, { threshold: .25 }).observe(box);
+});
+</script>
+</body>
+</html>

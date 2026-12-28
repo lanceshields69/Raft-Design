@@ -319,3 +319,22 @@ a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color
 .soon__hero { display: flex; flex-direction: column; min-height: 80vh; min-height: 80dvh; padding-inline: var(--gutter); }
 .soon__title { margin: auto 0; max-width: 12em; font-size: clamp(44px, 8vw, 128px); font-weight: 400; line-height: 1.04; letter-spacing: -.05em; text-wrap: balance; }
 html[lang="ja"] .soon__title { font-size: clamp(32px, 5.4vw, 88px); line-height: 1.4; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ---- Client logo marquee (home): two identical sets scroll right to left, so the loop has no seam ---- */
+.logo-marquee { position: relative; margin-top: var(--space-24); }
+.logo-marquee__view { display: flex; margin: var(--space-12) calc(-1 * var(--gutter)) 0; overflow: hidden; }
+.logo-marquee__set { display: flex; flex: none; min-width: 100%; align-items: center; justify-content: space-around; animation: logo-scroll 40s linear infinite; }
+.logo-marquee .client { flex: none; width: 260px; height: 110px; }
+.logo-marquee .client img { width: calc(var(--w, 120px) * 1.6); max-width: 220px; }
+@keyframes logo-scroll { to { transform: translateX(-100%); } }
+.logo-marquee:hover .logo-marquee__set, .logo-marquee__pause[aria-pressed='true'] ~ .logo-marquee__view .logo-marquee__set { animation-play-state: paused; }
+/* The pause button shows when reached by keyboard. */
+.logo-marquee__pause { position: absolute; top: 0; right: 0; opacity: 0; font-size: var(--fs-small); text-decoration: underline; }
+.logo-marquee__pause:focus-visible { opacity: 1; }
+@media (max-width: 49.99rem) { .logo-marquee { margin-top: var(--space-16, 64px); } .logo-marquee .client { width: 180px; height: 80px; } .logo-marquee .client img { width: calc(var(--w, 120px) * 1.1); max-width: 150px; } .logo-marquee__set { animation-duration: 28s; } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee__view { margin-inline: 0; }
+  .logo-marquee__set { flex: 1; min-width: 0; flex-wrap: wrap; animation: none; }
+  .logo-marquee__set[aria-hidden], .logo-marquee__pause { display: none; }
+}
+.about:has(.logo-marquee) { padding-bottom: 48px; }

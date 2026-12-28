@@ -110,3 +110,5 @@
 .sv-panel img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-media); }
 .sv-panel img { height: auto; }
 .of-section h2 { text-wrap: balance; }
+/* Phones: half the space between the hero text and the slideshow (184px to 92px) */
+@media (max-width: 49.99rem) { .sv-hero .sv-hero__inner { padding-bottom: 92px; } }

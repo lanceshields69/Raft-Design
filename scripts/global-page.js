@@ -147,6 +147,8 @@ function headCommon(c, o) {
     .concat(reg.extraCss || [], ['/css/jcta.css', '/css/global.css?v=12', '/css/tnav.css']);
   const fonts = (reg.fontLinks || []).map((h) => `  <link rel="stylesheet" href="${attr(h)}">`).join('\n');
   const self = url(c, o.path);
+  const share = attr(c.site + (o.share || '/images/social.jpg'));
+  const shareMeta = (name, value) => (o.share ? `\n  <meta property="og:image:${name}" content="${attr(value)}">` : '');
   const ld = o.jsonld.map((j) => `  <script type="application/ld+json">\n${JSON.stringify(j, null, 2)}\n</script>`).join('\n');
   return `<!doctype html>
 <html lang="${attr(reg.htmlLang)}">
@@ -171,14 +173,14 @@ ${alts}
   <meta property="og:site_name" content="Raft Design">
   <meta property="og:title" content="${attr(o.ogTitle)}">
   <meta property="og:description" content="${attr(o.description)}">
-  <meta property="og:image" content="${attr(c.site + '/images/social.jpg')}">
+  <meta property="og:image" content="${share}">${shareMeta('width', '1200')}${shareMeta('height', '627')}${shareMeta('alt', o.ogTitle)}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${attr(reg.ogLocale)}">
   <meta property="og:url" content="${attr(self)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${attr(o.ogTitle)}">
   <meta name="twitter:description" content="${attr(o.description)}">
-  <meta name="twitter:image" content="${attr(c.site + '/images/social.jpg')}">
+  <meta name="twitter:image" content="${share}">
 ${ld}
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
@@ -458,6 +460,8 @@ ${L.faq.items.map((it, i) => `          <div class="accordion__item">
 
   const head = headCommon(c, {
     pathOf: (l) => l.path, path: reg.path, title: L.meta.title, description: L.meta.description, ogTitle: L.meta.ogTitle, jsonld,
+    // The share image has English text on it, so other languages keep the default.
+    share: c.code === 'en' ? '/images/share/globalization.jpg' : undefined,
   });
 
   return `${head}

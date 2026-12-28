@@ -1,5 +1,8 @@
 {
   "redirects": [
+    { "source": "/services/marketing", "destination": "/services/growth-marketing/", "permanent": true },
+    { "source": "/services/marketing/", "destination": "/services/growth-marketing/", "permanent": true },
+    { "source": "/services/marketing/index.html", "destination": "/services/growth-marketing/", "permanent": true },
     { "source": "/services/ai-interfaces-agents", "destination": "/services/digital-product-design/", "permanent": true },
     { "source": "/services/ai-interfaces-agents/", "destination": "/services/digital-product-design/", "permanent": true },
     { "source": "/services/ai-interfaces-agents/index.html", "destination": "/services/digital-product-design/", "permanent": true },

@@ -187,8 +187,6 @@ a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color
 .offer__name { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px; transition: background-size var(--wipe-time) var(--wipe-ease); }
 .offer__services a:hover .offer__name, .offer__services a:focus-visible .offer__name { background-size: 100% 2px; }
 .offer__services a:hover .icon, .offer__services a:focus-visible .icon { transform: translateX(4px) rotate(45deg); }
-.offer__index-link .icon { width: .9em; height: .9em; margin-left: .25em; vertical-align: -.1em; }
-.offer__index-link:hover, .offer__index-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .offer__name { transition: none; } .offer__services a:hover .icon { transform: none; } }
 
 /* ---- Press ---- */

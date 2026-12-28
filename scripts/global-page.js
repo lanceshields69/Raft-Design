@@ -461,7 +461,7 @@ ${L.faq.items.map((it, i) => `          <div class="accordion__item">
   const head = headCommon(c, {
     pathOf: (l) => l.path, path: reg.path, title: L.meta.title, description: L.meta.description, ogTitle: L.meta.ogTitle, jsonld,
     // The share image has English text on it, so other languages keep the default.
-    share: c.code === 'en' ? '/images/share/globalization.jpg' : undefined,
+    share: c.code === 'en' ? '/images/share/globalization.jpg' : c.code === 'ja' ? '/images/share/ja/globalization.jpg' : undefined,
   });
 
   return `${head}

@@ -182,6 +182,14 @@ a.lang-switch__btn:hover > span, a.lang-switch__btn:focus-visible > span { color
 .offer__copy .action { margin-top: 40px; }
 .accordion { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (min-width: 50rem) { .offer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 80px; } }
+/* Services list: each row links to its page, with the same underline as other links. */
+.offer__services { list-style: none; margin: 0; padding: 0; }
+.offer__name { background: linear-gradient(currentColor, currentColor) no-repeat left bottom / 0 2px; transition: background-size var(--wipe-time) var(--wipe-ease); }
+.offer__services a:hover .offer__name, .offer__services a:focus-visible .offer__name { background-size: 100% 2px; }
+.offer__services a:hover .icon, .offer__services a:focus-visible .icon { transform: translateX(4px) rotate(45deg); }
+.offer__index-link .icon { width: .9em; height: .9em; margin-left: .25em; vertical-align: -.1em; }
+.offer__index-link:hover, .offer__index-link:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .offer__name { transition: none; } .offer__services a:hover .icon { transform: none; } }
 
 /* ---- Press ---- */
 .press { padding-block: 96px; }

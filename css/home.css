@@ -338,3 +338,7 @@ html[lang="ja"] .soon__title { font-size: clamp(32px, 5.4vw, 88px); line-height:
   .logo-marquee__set[aria-hidden], .logo-marquee__pause { display: none; }
 }
 .about:has(.logo-marquee) { padding-bottom: 48px; }
+
+/* Section titles: light bordered tag (Figma "H1 tag", node 136:5322) */
+.section-tag { width: fit-content; align-self: start; justify-self: start; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 4px; font-size: 16px; font-weight: 600; line-height: 32px; }
+.work__head .section-tag { padding-top: 4px; }

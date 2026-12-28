@@ -83,3 +83,5 @@ html[lang="ja"] .about__p, html[lang="ja"] .about__list { font-size: clamp(18px,
 .ja-banner__cta:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 html[lang="ja"] .accordion__num { white-space: nowrap; }
 html[lang="ja"] .offer__name { word-break: keep-all; }
+/* Phones: size an 11-character headline line so it does not wrap again */
+@media (max-width: 49.99rem) { html[lang="ja"] .sv-hero h1 .t-display.ja-fit { font-size: calc((100vw - 2 * var(--gutter)) / 11.3); white-space: nowrap; } }

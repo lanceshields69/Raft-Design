@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<title>UI/UXデザインシステム｜Raft</title>
+<meta name="description" content="Raftは、スタートアップ向けに、ブランドとプロダクトのデザインシステムを構築します。チームにもAIツールにも、すぐに使える形で。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Barlow&family=Barlow+Condensed:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@400;500&display=swap">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/projects.css">
+<link rel="stylesheet" href="/css/studio.css">
+<link rel="stylesheet" href="/css/offerings.css">
+<link rel="stylesheet" href="/services/design-systems/mock.css">
+<link rel="stylesheet" href="/css/tnav.css">
+<link rel="stylesheet" href="/css/ja.css?v=1">
+<style>
+/* Revision 2. Content is visible on load: the site-wide page fade is switched off and no scroll reveals are loaded. */
+main { animation: none; }
+
+/* Section spacing comes from .of-section, the same as /services/. One heading style. */
+.of-section h2.of-h2-sm, .sv-panel h3.of-h2-sm { margin-top: 0; }
+.of-section .of-pillars { margin-top: var(--space-12); }
+.sv-wide { margin-top: var(--space-8); }
+.sv-parts { margin-top: var(--space-12); }
+.sv-duo { margin-top: var(--space-12); }
+.sv-cases { margin-top: var(--space-8); }
+.sv-table { margin-top: var(--space-8); }
+.st-cards--3 { padding-top: var(--space-8); }
+
+#when .sv-gains { margin-top: var(--space-16); }
+.sv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: var(--space-4); margin: var(--space-6) 0 var(--space-12); }
+.sv-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-1); padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-stats dd { margin: 0; font-size: 40px; line-height: 1; letter-spacing: -.04em; }
+/* Hero */
+.sv-hero__inner { gap: var(--space-6); padding-block: var(--space-16); }
+@media (min-width: 50rem) { .sv-hero__inner { padding-block: var(--space-24); } }
+.sv-hero__inner { padding-bottom: calc(clamp(64px, 8vw, 128px) + 120px); } /* same as About */
+.sv-hero h1 { max-width: none; font-weight: 400; }
+/* Figma "H1 tag" (Raft - V2, node 108:173) */
+.sv-hero h1 .sv-tag { display: table; margin-bottom: var(--space-4); padding: var(--space-1) var(--space-3); border-radius: 4px; background: var(--color-lime); color: var(--color-ink); font-size: 16px; font-weight: 600; line-height: 32px; letter-spacing: 0; }
+.sv-hero h1 .t-display { display: block; max-width: 12em; text-wrap: balance; }
+@media (min-width: 50rem) { .sv-hero h1 .t-display { max-width: none; white-space: nowrap; } }
+.sv-hero__lead { max-width: 34em; }
+.sv-showcase { padding-bottom: var(--space-4); }
+
+/* What you get */
+.sv-part__visual { min-height: min-content; gap: var(--space-3); background: var(--color-paper); }
+.sv-swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
+.sv-swatches .sv-chip { aspect-ratio: auto; height: var(--space-8); margin-bottom: var(--space-1); }
+.sv-mosaic { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.sv-mosaic img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border: 1px solid var(--rule); }
+.sv-part__visual:has(.sv-mosaic) { padding: var(--space-3); gap: 0; }
+@media (min-width: 50rem) { .sv-part__visual:has(.sv-mosaic) { aspect-ratio: auto; align-self: stretch; } }
+
+/* Written rule beside DESIGN.md */
+.sv-rules { list-style: none; margin: 0; padding: 0; }
+.sv-rules li { display: grid; grid-template-columns: var(--space-16) minmax(0, 1fr); align-items: center; gap: var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+.sv-rules .sv-chip { margin: 0; }
+.sv-duo__pane { justify-content: flex-start; }
+.sv-duo__col { display: flex; flex-direction: column; min-width: 0; }
+.sv-duo__col > .sv-duo__pane { flex: 1; }
+.sv-duo__col > .of-links { font-size: 24px; }
+.sv-how__intro { margin-top: var(--space-6); max-width: 34em; }
+.sv-step > img { display: block; width: 100%; height: auto; margin-bottom: var(--space-6); border-radius: var(--radius-media); }
+#how .sv-step > img { border: 2px solid var(--color-ink); border-radius: 4px; } /* corners as on the About drawings */
+
+/* Case studies: screen plus specimen */
+.sv-case--low { padding-top: 0; }
+.sv-case__media { aspect-ratio: 3 / 2; margin-bottom: var(--space-3); }
+.sv-case__media img { object-position: top; }
+.sv-spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-6); background: var(--color-paper); border-radius: var(--radius-media); }
+.sv-spec > :last-child { grid-column: 1 / -1; }
+.sv-spec .sv-chips { display: flex; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-spec .sv-chip { width: var(--space-12); height: var(--space-12); aspect-ratio: auto; margin: 0; }
+.sv-spec__aa { font-size: var(--fs-media); line-height: 1.1; }
+.sv-barlow { font-family: 'Barlow', var(--font-sans); }
+.sv-barlow-c { font-family: 'Barlow Condensed', var(--font-sans); font-weight: 600; }
+.sv-spec__buttons { display: block; width: min(100%, 360px); height: auto; margin-top: var(--space-2); }
+.sv-panel img { aspect-ratio: 16 / 9; }
+.sv-wide--full img { aspect-ratio: auto; }
+.sv-case .action { justify-self: start; align-self: start; }
+@media (min-width: 50rem) { .sv-case { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 0; align-content: start; } .sv-case__text { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; } }
+@media (max-width: 49.99rem) { .sv-part__visual { aspect-ratio: auto; } }
+/* Lime section: fades in with the page color, as on /services/ */
+#ai .sv-duo__pane { background: var(--color-paper); }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+.sv-spec__type { display: block; width: auto; height: calc(var(--fs-media) * .68); margin-block: calc(var(--fs-media) * .21); }
+.sv-yloh-buttons { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.sv-yloh-buttons img { width: 160px; max-width: 100%; height: auto; }
+.sv-todo { border: 1px dashed var(--rule); padding: var(--space-2) var(--space-3); margin-block: var(--space-2); }
+.sv-slides { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-media); }
+.sv-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sv-slides img { opacity: 0; transition: opacity 800ms ease; }
+.sv-slides img:first-child { opacity: 1; }
+.sv-slides.is-running img { opacity: 0; }
+.sv-slides.is-running img.is-on { opacity: 1; }
+.sv-slides--hero { aspect-ratio: 8 / 5; }
+</style>
+<style>
+/* Green tint: page = 20% lime over white darkened 2%, AI section = 50% */
+body { --bg: #f2f6e0; }
+.sv-mist:not(section), section .sv-mist:not(section) { background: var(--color-paper); }
+section.sv-mist { background: transparent; }
+/* No borders around boxes. Color swatches keep theirs, or the white ones would disappear. */
+.sv-fig img, .sv-mosaic img, .sv-duo__pane, .sv-slides, .sv-slides img, .sv-note, .sv-panel img { border: 0; }
+</style>
+<link rel="canonical" href="https://raftdesign.studio/ja/services/design-systems/">
+<link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/design-systems/">
+<link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/design-systems/">
+<link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/design-systems/">
+<meta property="og:site_name" content="Raft Design">
+<meta property="og:title" content="デザインシステム｜Raft Design">
+<meta property="og:description" content="Raftは、スタートアップ向けに、ブランドとプロダクトのデザインシステムを構築します。チームにもAIツールにも、すぐに使える形で。">
+<meta property="og:image" content="https://raftdesign.studio/images/share/design-systems.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="デザインシステム：拡張できるデザインシステム">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://raftdesign.studio/ja/services/design-systems/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="デザインシステム｜Raft Design">
+<meta name="twitter:description" content="Raftは、スタートアップ向けに、ブランドとプロダクトのデザインシステムを構築します。チームにもAIツールにも、すぐに使える形で。">
+<meta name="twitter:image" content="https://raftdesign.studio/images/share/design-systems.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "デザインシステム",
+  "serviceType": "デザインシステム",
+  "url": "https://raftdesign.studio/ja/services/design-systems/",
+  "description": "Raftは、スタートアップ向けに、ブランドとプロダクトのデザインシステムを構築します。チームにもAIツールにも、すぐに使える形で。",
+  "provider": {
+    "@type": "Organization",
+    "@id": "https://raftdesign.studio/#organization",
+    "name": "Raft Design",
+    "url": "https://raftdesign.studio/"
+  },
+  "areaServed": [
+    "US",
+    "JP"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "サービス",
+      "item": "https://raftdesign.studio/ja/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "デザインシステム",
+      "item": "https://raftdesign.studio/ja/services/design-systems/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "デザインシステムとは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "チームが一貫したものづくりをするための、ブランドのルール、デザインの値、コンポーネント、指針をまとめた共通の仕組みです。見た目と動きの両方を扱います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ブランドガイドラインとの違いは何ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ブランドガイドラインは、ブランドの見え方と語り口を説明します。デザインシステムは、それに加えて、実際につくるための部品をチームに提供します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "スタジオに依頼するか、社内で採用するか、テンプレートキットを買うか、どれがよいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "テンプレートキットは、個性を出すのは後でよい初期の検証に向いています。社内採用は、システムに日々の手入れが必要になった段階で意味を持ちます。その担当者がいない時点で、きちんと整えたい場合はスタジオが適しています。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AIツールはデザインシステムを使えますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。ルールをDESIGN.mdというファイルに書き出し、AIツールに文脈として読み込ませられるようにします。できあがったものは、引き続きチームで確認します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "先にリブランディングが必要ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。今あるブランドの上に構築できます。製品で使うと破綻する部分があれば、構築前にお伝えします。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "私たちには、まだ早いでしょうか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会社の名前でものをつくる人が2人以上いるなら、早くはありません。基礎から小さく始め、製品の成長に合わせてコンポーネントを足していきます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "費用と期間は何で決まりますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "製品の数、コンポーネントの数、すでにあるものの量、コードまで関わるかどうかで決まります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Figmaだけで作業するのですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "いいえ。デザインはFigmaで行い、エンジニアもAIツールも使えるようにシステムを整えます。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="page-work page-offerings" id="top">
+<div class="site-header" data-site-header>
+  <header class="header">
+    <a class="logo" href="/ja/" aria-label="Raft ホーム">RAFT</a>
+    <nav class="nav-main" aria-label="メインナビゲーション">
+      <a class="nav-link" href="/ja/projects/">プロジェクト</a>
+      <a class="nav-link" href="/ja/services/" aria-current="page">サービス</a>
+      <a class="nav-link" href="/ja/about/">Raftについて</a>
+    </nav>
+    <div class="header__end"><a class="nav-link nav-cta" href="/ja/contact/">お問い合わせ</a>
+<div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/services/design-systems/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="メニューを開く" data-menu-toggle><span class="menu-icon" aria-hidden="true"><i></i><i></i></span></button>
+  </header>
+  <nav class="nav-mobile" id="mobile-nav" aria-label="モバイルナビゲーション" hidden>
+    <a class="nav-link" href="/ja/projects/">プロジェクト</a>
+      <a class="nav-link" href="/ja/services/" aria-current="page">サービス</a>
+      <a class="nav-link" href="/ja/about/">Raftについて</a>
+    <a class="nav-link" href="/ja/contact/">お問い合わせ</a>
+    <div class="lang-switch" role="group" aria-label="言語"><a class="lang-switch__btn" lang="en" hreflang="en" href="/services/design-systems/" aria-label="English"><span><i>A</i></span></a><span class="lang-switch__btn is-active" lang="ja" aria-current="true"><span><i>あ</i></span></span></div>
+  </nav>
+</div>
+<main>
+<section class="sv-hero" id="hero" data-bg="#f2f6e0" data-fg="#171916">
+<div class="header-spacer" aria-hidden="true"></div>
+<div class="sv-hero__inner">
+<h1><span class="sv-tag">デザインシステム</span> <span class="t-display">拡張できるデザインシステム</span></h1>
+<p class="t-statement sv-hero__lead">ブランド、プロダクト、コードをひとつにつなぐ、拡張可能なデザインシステムを構築します。チームがより良い体験を、より速くつくり、AIを活かした働き方を取り入れられるようにします。</p>
+</div>
+</section>
+<section class="sv-showcase" data-bg="#f2f6e0" data-fg="#171916">
+<div class="sv-slides sv-slides--hero" data-fades><img src="/images/Raft-Express-Photos-system.webp" alt="Adobe Express Photosのデザインシステム：アシスタントパネル、アイコン、コンポーネント" width="2500" height="1563"><img src="/images/Raft-Trident-system.webp" alt="Trident Rubberのデザインシステム：ウェブサイトのカード、ボタン、製品モジュール" width="2500" height="1563" loading="lazy"><img src="/images/Raft-YLOH-system.webp" alt="YLOHのデザインシステム：書体、カラー、ウェブページ、ブランド画像" width="2500" height="1563" loading="lazy"><img src="/images/Raft-foundations.webp" alt="Raftのデザインシステム：ロゴタイプ、カラー、書体、ウェブページ" width="2500" height="1563" loading="lazy"></div>
+</section>
+<nav class="tnav" aria-labelledby="tnav-t" data-tnav><div class="tnav__in"><p class="tnav__t" id="tnav-t">このページの内容</p><ol><li><a href="#when"><span class="n">01</span>必要になるとき</a></li><li><a href="#work"><span class="n">02</span>事例</a></li><li><a href="#get"><span class="n">03</span>お届けするもの</a></li><li><a href="#ai"><span class="n">04</span>AI</a></li><li><a href="#who"><span class="n">05</span>Raftが選ばれる理由</a></li><li><a href="#how"><span class="n">06</span>進め方</a></li><li><a href="#start"><span class="n">07</span>始め方</a></li><li><a href="#faq"><span class="n">08</span>よくある質問</a></li></ol><span class="tnav__bar" aria-hidden="true"></span></div></nav>
+<section class="of-section " id="when" data-bg="#f2f6e0" data-fg="#171916">
+<div class="sv-pair">
+<figure class="sv-fig sv-pair__media"><img src="/assets/design-systems/trident-industries.webp" alt="Trident Rubberの業界別ページ" width="1200" height="820" loading="lazy"><figcaption class="sv-cap t-small">Trident Rubber：業界別ページ</figcaption></figure>
+<div><h2 class="of-h2-sm sv-flush">必要になるとき</h2><p class="t-lead sv-gap">最初にロゴができ、次にサイト、アプリ、そして打ち合わせの前夜に誰かがつくった資料。並べると、別々の会社のように見えます。デザインシステムは、それを一度で解決します。</p><ul class="sv-rows t-body-lg"><li>資金調達をしたのに、ブランドが目指す姿に追いついていません。</li><li>マーケティングサイトと製品が、無関係に見えます。</li><li>デザイナーやエンジニアを採用するのに、渡せるものがありません。</li><li>AIツールがつくる画面は、惜しいけれど、どこか自社らしくありません。</li></ul></div>
+</div>
+<div class="of-pillars sv-gains"><div><h3>議論を減らし、速くリリース</h3></div><div><h3>ロードマップに合わせて設計</h3></div><div><h3>チーム全員の共通言語</h3></div></div>
+</section>
+<section class="of-section " id="work" data-bg="#f2f6e0" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">事例</h2>
+<div class="sv-cases"><article class="sv-case "><figure class="sv-fig sv-case__media"><img src="/assets/design-systems/trident-product.webp" alt="仕様表を載せたTrident Rubberの製品ページ" width="1200" height="800" loading="lazy"></figure><div class="sv-spec"><div><p class="t-label">書体</p><p class="sv-spec__aa sv-barlow-c">Aa</p><p class="t-small sv-barlow">Barlow SemiBold CondensedとBarlow</p></div><div><p class="t-label">カラー</p><div class="sv-chips" role="img" aria-label="白と黒"><span class="sv-chip" style="background:#000000"></span><span class="sv-chip sv-chip--paper"></span></div></div><div><p class="t-label">コンポーネント</p><img class="sv-spec__buttons" src="/assets/design-systems/trident-buttons.webp" alt="Trident Rubberのボタン：Where to Buy、Get a catalog、Download data sheet" width="534" height="80" loading="lazy"></div></div><h3 class="project-card__title sv-case__name">Trident Rubber</h3><p class="t-statement">ボートからデータセンターまで、ひとつのビジュアル言語</p><div class="sv-case__text"><p class="t-body sv-case__body">Tridentは主にボートオーナーに販売してきましたが、トラック運送会社、産業分野の買い手、新しい国々にも届けたいと考えていました。色は製品が担えるように白と黒の配色をつくり、書体を1ファミリーに統一し、幅広い製品群に対応するテンプレートを設計しました。</p><dl class="sv-stats"><div><dt class="t-small">製品</dt><dd>110</dd></div><div><dt class="t-small">言語</dt><dd>7</dd></div><div><dt class="t-small">地図に掲載する代理店</dt><dd>135</dd></div><div><dt class="t-small">Expert Adviceの記事</dt><dd>13</dd></div><div><dt class="t-small">よくある質問</dt><dd>32</dd></div></dl></div><a class="action action--sm" href="/ja/projects/trident-rubber/">Trident Rubberの事例を読む <span class="icon icon--arrow" aria-hidden="true"></span></a></article><article class="sv-case sv-case--low"><figure class="sv-fig sv-case__media"><img src="/assets/design-systems/yloh-home.webp" alt="「Your body is a temple」の見出しがあるYLOH Studioのホームページ" width="890" height="593" loading="lazy"></figure><div class="sv-spec"><div><p class="t-label">書体</p><img class="sv-spec__type" src="/images/Bero.svg" alt="Beroで組んだ「Aa」" width="119" height="74"><p class="t-small">Bero BoldとFigtree</p></div><div><p class="t-label">カラー</p><div class="sv-chips" role="img" aria-label="クリームとダークブラウン"><span class="sv-chip" style="background:#332820"></span><span class="sv-chip" style="background:#EDE4D8"></span></div></div><div><p class="t-label">コンポーネント</p><div class="sv-yloh-buttons"><img src="/assets/design-systems/yloh-button-dark.png" alt="茶色の塗りボタン" width="220" height="44" loading="lazy"><img src="/assets/design-systems/yloh-button-sand.png" alt="サンドカラーの塗りボタン" width="220" height="44" loading="lazy"><img src="/assets/design-systems/yloh-button-outline.png" alt="枠線ボタン" width="220" height="44" loading="lazy"></div></div></div><h3 class="project-card__title sv-case__name">YLOH Studio</h3><p class="t-statement">敷居を感じさせない上質さ</p><div class="sv-case__text"><p class="t-body sv-case__body">通りから見ると、YLOHは敷居が高く感じられることがありました。中に入ると、温かく誰でも受け入れる場所です。私たちはその両方が伝わるサイトをデザインし、講師と生徒を前面に据えました。温かみのある黄褐色と茶色が、クラス、会員制度、予約、ショップを通してブランドを表現します。</p><dl class="sv-stats"><div><dt class="t-small">利用した会員数</dt><dd>5,000</dd></div><div><dt class="t-small">1日あたりのクラス予約数</dt><dd>18</dd></div><div><dt class="t-small">ピラティス講師</dt><dd>10</dd></div><div><dt class="t-small">製品</dt><dd>12</dd></div></dl></div></article></div>
+</section>
+<section class="of-section " id="get" data-bg="#f2f6e0" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm">ロゴからコードまで、ひとつのシステム</h2></div>
+<div class="sv-body"><p class="t-lead">現在の状況に合わせて範囲を決めます。初期のチームなら、基礎と少数のコンポーネントで足りることもあります。成長中のプロダクトチームには、通常ひと通りが必要です。</p></div>
+</div>
+<ul class="sv-parts"><li><div class="sv-part__visual"><span class="logo" aria-hidden="true">RAFT</span><ul class="sv-swatches"><li><span class="sv-chip sv-chip--ink"></span><span class="t-label">ink<br>#171916</span></li><li><span class="sv-chip sv-chip--paper"></span><span class="t-label">paper<br>#FFFFFF</span></li><li><span class="sv-chip sv-chip--mist"></span><span class="t-label">mist<br>#F4F4F4</span></li><li><span class="sv-chip sv-chip--lime"></span><span class="t-label">lime<br>#D7E97B</span></li><li><span class="sv-chip sv-chip--lilac"></span><span class="t-label">lilac<br>#A999EB</span></li></ul><p class="t-small">Aa Instrument Sans</p></div><h3 class="t-lead">ブランドの基礎</h3><p class="t-body">ロゴ、色、書体、レイアウトのルール</p></li><li><div class="sv-part__visual"><p class="t-label">Raftのボイス</p><p class="t-statement">平易に、率直に、短い文で。</p><p class="t-small">私たちは、ブランド、ウェブサイト、アプリをデザインします。</p></div><h3 class="t-lead">ボイス</h3><p class="t-body">語り口と、チームがそのまま使える例文</p></li><li><div class="sv-part__visual"><dl class="sv-tokens t-small"><div><dt>--color-ink</dt><dd>#171916</dd></div><div><dt>--font-sans</dt><dd>Instrument Sans</dd></div><div><dt>--space-6</dt><dd>24px</dd></div><div><dt>--radius-media</dt><dd>12px</dd></div><div><dt>--tap</dt><dd>44px</dd></div></dl></div><h3 class="t-lead">デザイントークン</h3><p class="t-body">ブランドの判断を、デザインとコードで共有する値に</p></li><li><div class="sv-part__visual"><ul class="sv-states"><li><span class="t-label">通常</span><span class="action action--sm">相談する <span class="icon icon--arrow" aria-hidden="true"></span></span></li><li><span class="t-label">ホバー</span><span class="action action--sm sv-is-hover">相談する <span class="icon icon--arrow" aria-hidden="true"></span></span></li><li><span class="t-label">フォーカス</span><span class="action action--sm sv-is-focus">相談する <span class="icon icon--arrow" aria-hidden="true"></span></span></li></ul></div><h3 class="t-lead">コンポーネント</h3><p class="t-body">UIとUXの部品、パターン、状態</p></li><li><div class="sv-part__visual"><div class="sv-mosaic"><img src="/assets/design-systems/tpl-home.webp" alt="Trident Rubberのホームページ" width="600" height="450" loading="lazy"><img src="/assets/design-systems/tpl-product.webp" alt="Trident Rubberの製品ページ" width="600" height="450" loading="lazy"><img src="/assets/design-systems/tpl-article.webp" alt="Trident Rubberの記事ページ" width="600" height="450" loading="lazy"><img src="/assets/design-systems/tpl-support.webp" alt="Trident Rubberのサポートページ" width="600" height="450" loading="lazy"></div></div><h3 class="t-lead">テンプレート</h3><p class="t-body">プレゼン資料、提案書、マーケティング、ウェブページ</p></li><li><div class="sv-part__visual"><p class="t-label">見出し</p><p class="t-statement">ウェイトは400〜500。太字は使いません。</p><p class="t-small">力強さは、大きさと、ごく詰めた字間から生まれます。</p></div><h3 class="t-lead">ガイドライン</h3><p class="t-body">各部品をいつ、なぜ使うか</p></li></ul>
+</section>
+<section class="of-section " id="ai" data-bg="#ebf4bd" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm">人にもAIにも向けて</h2></div>
+<div class="sv-body"><p class="t-body-lg">ブランドガイドラインの多くは、人が読むために書かれています。私たちは、AIツールが使える形でも書きます。DESIGN.mdというファイルに、色、書体、余白、レイアウトのルールを構造化された文脈としてまとめます。チームがすでに使っているツールに読み込ませると、できあがるものは最初からブランドにずっと近づきます。</p><p class="t-lead">判断するのは、あくまで人です。システムは、より良い最初の案を届けます。</p></div>
+</div>
+<div class="sv-duo">
+<div class="sv-duo__col"><figure class="sv-duo__pane"><figcaption class="t-label">文章のガイドライン</figcaption><ul class="sv-rules"><li><span class="sv-chip sv-chip--ink"></span><span><span class="t-lead">インク</span><br><span class="t-body">明るい背景の標準の文字色。純粋な黒は使いません。</span></span></li><li><span class="sv-chip sv-chip--paper"></span><span><span class="t-lead">ペーパー</span><br><span class="t-body">標準のページ背景。</span></span></li><li><span class="sv-chip sv-chip--mist"></span><span><span class="t-lead">ミスト</span><br><span class="t-body">控えめな切り替えの背景（実績）。</span></span></li><li><span class="sv-chip sv-chip--lime"></span><span><span class="t-lead">ライム</span><br><span class="t-body">象徴となるセクションの色（紹介）。</span></span></li></ul></figure><ul class="of-links"><li><a href="/design-system-deck/">Raft ブランド・デザインガイドライン <span class="icon icon--arrow" aria-hidden="true"></span></a></li></ul></div>
+<div class="sv-duo__col"><figure class="sv-duo__pane sv-mist"><figcaption class="t-label">DESIGN.md</figcaption><pre class="sv-code t-body-lg" tabindex="0"><code>colors:
+  ink: "#171916"
+  paper: "#FFFFFF"
+  mist: "#F4F4F4"
+  lime: "#D7E97B"</code></pre></figure><ul class="of-links"><li><a href="/DESIGN.md">Raft DESIGN.md <span class="icon icon--arrow" aria-hidden="true"></span></a></li></ul></div>
+</div>
+</section>
+<section class="of-section sv-ruled" id="who" data-bg="#f2f6e0" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm">戦略、デザイン、コードを、ひとつの対話で</h2></div>
+<div class="sv-body"><p class="t-statement">ブランドとプロダクトの考え方を同じテーブルに持ち寄り、必要に応じて専門家が加わります。部署から部署へたらい回しにすることはありません。</p></div>
+</div>
+</section>
+<section class="of-section " id="how" data-bg="#f2f6e0" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">進め方</h2>
+<p class="t-body-lg sv-how__intro">デザインシステムは、今あるものから始まります。3つのステップで進め、何かをつくる前に範囲を合意します。</p>
+<ol class="st-cards st-cards--3 sv-ol"><li class="st-card sv-step"><img src="/assets/design-systems/how-audit.svg" alt="虫眼鏡で紙を確かめる手の線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">01</span><h3>診断する</h3><p>ロゴデータ、ブランドガイドライン、デザインファイル、ウェブサイトや営業資料など、これまで発信してきたものを集めます。それを公開中の製品と比べ、色、書体、ボタン、レイアウトがずれている箇所を記録します。何を残し、何から直すかの明確なリストができるので、根拠をもって作業を始められます。</p></li><li class="st-card sv-step"><img src="/assets/design-systems/how-build.svg" alt="ブロックを積み上げて構造をつくる人の線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">02</span><h3>構築する</h3><p>まず基礎（ロゴの使い方、色、書体、余白）を定めます。次に、ボタン、フォーム、ページレイアウト、資料など、チームがすぐに使うコンポーネントとテンプレートをデザインします。形になる過程をご覧いただき、実際の画面で試していただきます。最初の部品が定着してから、追加していきます。</p></li><li class="st-card sv-step"><img src="/assets/design-systems/how-handover.svg" alt="箱を手渡す人の線画" width="257" height="162" loading="lazy"><span class="st-num" aria-hidden="true">03</span><h3>引き渡す</h3><p>デザインファイル、ガイドライン、全体の仕組みの説明をお渡しします。ガイドラインには、各部品を使う場面と、新しい要件が出たときの変え方を記します。製品の成長に合わせて伴走することも、社内で引き継いでいただくこともできます。</p></li></ol>
+</section>
+<section class="of-section  sv-mist" id="start" data-bg="#f2f6e0" data-fg="#171916">
+<h2 class="of-h2-sm sv-flush">始め方</h2>
+<table class="sv-table"><thead><tr><th scope="col" class="t-label">まずはここから</th><th scope="col" class="t-label">こんなときに</th></tr></thead><tbody><tr><th scope="row" class="t-statement">デザインシステム診断</th><td class="t-body-lg">ブランドと製品はあり、直すべき点を知りたい</td></tr><tr><th scope="row" class="t-statement">基礎構築スプリント</th><td class="t-body-lg">初期段階で、土台をきちんと整えたい</td></tr><tr><th scope="row" class="t-statement">継続サポート</th><td class="t-body-lg">システムはあるが、製品の変化に追いつかせたい</td></tr></tbody></table>
+</section>
+<section class="of-section of-faq" id="faq" data-bg="#f2f6e0" data-fg="#171916">
+<div class="of-split">
+<div><h2 class="of-h2-sm sv-flush">よくある質問</h2></div>
+<div class="sv-body sv-body--flush"><div class="of-accordion" data-accordion><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-1"><span class="accordion__num" aria-hidden="true">01</span><span class="accordion__title">デザインシステムとは何ですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-1"><p>チームが一貫したものづくりをするための、ブランドのルール、デザインの値、コンポーネント、指針をまとめた共通の仕組みです。見た目と動きの両方を扱います。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-2"><span class="accordion__num" aria-hidden="true">02</span><span class="accordion__title">ブランドガイドラインとの違いは何ですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-2"><p>ブランドガイドラインは、ブランドの見え方と語り口を説明します。デザインシステムは、それに加えて、実際につくるための部品をチームに提供します。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-3"><span class="accordion__num" aria-hidden="true">03</span><span class="accordion__title">スタジオに依頼するか、社内で採用するか、テンプレートキットを買うか、どれがよいですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-3"><p>テンプレートキットは、個性を出すのは後でよい初期の検証に向いています。社内採用は、システムに日々の手入れが必要になった段階で意味を持ちます。その担当者がいない時点で、きちんと整えたい場合はスタジオが適しています。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-4"><span class="accordion__num" aria-hidden="true">04</span><span class="accordion__title">AIツールはデザインシステムを使えますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-4"><p>はい。ルールをDESIGN.mdというファイルに書き出し、AIツールに文脈として読み込ませられるようにします。できあがったものは、引き続きチームで確認します。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-5"><span class="accordion__num" aria-hidden="true">05</span><span class="accordion__title">先にリブランディングが必要ですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-5"><p>いいえ。今あるブランドの上に構築できます。製品で使うと破綻する部分があれば、構築前にお伝えします。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-6"><span class="accordion__num" aria-hidden="true">06</span><span class="accordion__title">私たちには、まだ早いでしょうか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-6"><p>会社の名前でものをつくる人が2人以上いるなら、早くはありません。基礎から小さく始め、製品の成長に合わせてコンポーネントを足していきます。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-7"><span class="accordion__num" aria-hidden="true">07</span><span class="accordion__title">費用と期間は何で決まりますか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-7"><p>製品の数、コンポーネントの数、すでにあるものの量、コードまで関わるかどうかで決まります。</p></div></div><div class="accordion__item"><h3><button class="accordion__button" type="button" aria-expanded="true" aria-controls="faq-8"><span class="accordion__num" aria-hidden="true">08</span><span class="accordion__title">Figmaだけで作業するのですか？</span><span class="icon icon--plus" aria-hidden="true"></span></button></h3><div class="of-panel" id="faq-8"><p>いいえ。デザインはFigmaで行い、エンジニアもAIツールも使えるようにシステムを整えます。</p></div></div></div></div>
+</div>
+</section>
+<section class="of-section sv-ruled" id="closing" data-bg="#f2f6e0" data-fg="#171916">
+<h2 class="t-h2-cta sv-close__h">ブランドとプロダクトを、ひとつに</h2><p class="t-lead sv-gap">何をつくっていて、どこに一貫性のなさを感じるかを聞かせてください。</p><a class="action sv-gap" href="/ja/contact/">相談する <span class="icon icon--arrow" aria-hidden="true"></span></a>
+</section>
+<section class="sv-related" aria-label="関連サービス" data-bg="#f2f6e0" data-fg="#171916"><ul><li><a class="sv-panel sv-mist" href="/ja/services/branding/"><img src="/assets/design-systems/panel-branding.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">ブランディング</h3><p class="t-body-lg">システムの土台となる、アイデンティティとボイス。</p><span class="action">ブランディングのサービスを見る <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li><li><a class="sv-panel sv-mist" href="/ja/services/digital-product-design/"><img src="/assets/design-systems/panel-digital.webp" alt="" width="1000" height="563" loading="lazy"><h3 class="of-h2-sm sv-flush">デジタルプロダクト</h3><p class="t-body-lg">システムを活かして設計する、アプリと製品体験。</p><span class="action">デジタルプロダクトのサービスを見る <span class="icon icon--arrow" aria-hidden="true"></span></span></a></li></ul></section>
+</main>
+<footer class="work-footer work-footer--bar sv-footer" id="contact" data-bg="#111210" data-fg="#f4f3ed">
+<div class="work-footer__bar">
+    <a class="logo" href="#top" aria-label="Raft、ページの先頭へ">RAFT</a>
+    <span>© 2026 Raft Design LLC</span>
+    <span>Hollywood, Los Angeles, CA.</span>
+    <a class="action" href="/ja/privacy/">プライバシーポリシー</a>
+    <a class="action" href="#top">ページの先頭へ <span class="icon icon--arrow" aria-hidden="true"></span></a>
+  </div>
+</footer>
+<script>document.querySelectorAll('[data-accordion] .accordion__button').forEach(function(b,i){if(i){b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).hidden=true;}});</script>
+<script src="/js/home.js" defer></script>
+<script src="/js/tnav.js" defer></script>
+<script>
+/* Slideshow: cross-fade every 2.5s. With reduced motion on, the first image stays. */
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-fades]').forEach(function (box) {
+  var imgs = box.querySelectorAll('img'), i = 0;
+  imgs.forEach(function (im) { im.loading = 'eager'; });
+  imgs[0].classList.add('is-on'); box.classList.add('is-running');
+  setInterval(function () {
+    var next = (i + 1) % imgs.length;
+    if (!imgs[next].complete) return;
+    imgs[i].classList.remove('is-on'); imgs[next].classList.add('is-on'); i = next;
+  }, 2500);
+});
+</script>
+</body>
+</html>

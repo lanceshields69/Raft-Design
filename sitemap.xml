@@ -297,37 +297,102 @@
 
   <url>
     <loc>https://raftdesign.studio/services/design-systems/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/design-systems/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/design-systems/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/design-systems/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/services/design-systems/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/design-systems/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/design-systems/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/design-systems/" />
   </url>
 
   <url>
     <loc>https://raftdesign.studio/services/branding/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/branding/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/branding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/branding/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/services/branding/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/branding/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/branding/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/branding/" />
   </url>
 
   <url>
     <loc>https://raftdesign.studio/services/digital-product-design/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/digital-product-design/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/digital-product-design/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/digital-product-design/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/services/digital-product-design/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/digital-product-design/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/digital-product-design/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/digital-product-design/" />
   </url>
 
   <url>
     <loc>https://raftdesign.studio/services/growth-marketing/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/growth-marketing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/growth-marketing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/growth-marketing/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/services/growth-marketing/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/growth-marketing/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/growth-marketing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/growth-marketing/" />
   </url>
 
   <url>
     <loc>https://raftdesign.studio/services/websites/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/websites/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/websites/" />
+  </url>
+
+  <url>
+    <loc>https://raftdesign.studio/ja/services/websites/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://raftdesign.studio/services/websites/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://raftdesign.studio/ja/services/websites/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raftdesign.studio/services/websites/" />
   </url>
 
   <url>
